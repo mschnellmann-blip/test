@@ -1,0 +1,388 @@
+{%- comment -%}theme-check-disable SchemaJsonFormat{%- endcomment -%}
+<div class="color-{{ section.settings.color_scheme }} gradient {{ section.settings.line_separator }} {{ section.settings.visibility }}">
+  <div class="section__inner {{ section.settings.top_padding }} {{ section.settings.bottom_padding }}
+    {% unless section.settings.full_width %} page-width{% endunless %}
+    {% if settings.animations_reveal_on_scroll and section.index > 1 %} scroll-trigger animate--fade-in{% endif %}"
+  >
+    <style>
+      /* Grundlegendes CSS für die Tabelle (kann für beide Tabellen gleich sein) */
+      .empty-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        margin-bottom: 30px;
+        font-family: Arial, sans-serif;
+      }
+
+      .empty-table th,
+      .empty-table td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: left;
+      }
+
+      .empty-table th {
+        background-color: #f2f2f2;
+        font-weight: bold;
+        color: #333;
+      }
+
+      /* ANPASSUNG FÜR DIE WECHSELNDEN ZEILENFARBEN */
+      .empty-table tbody tr:nth-child(odd) {
+        background-color: #ffffff;
+      }
+
+      .empty-table tbody tr:nth-child(even) {
+        background-color: #f9f9f9;
+      }
+
+      .empty-table tbody tr:hover {
+        background-color: #e9e9e9;
+      }
+
+      /* Stil für das Auswahlfeld */
+      .table-filter-select {
+        margin-bottom: 15px;
+        padding: 8px;
+        box-sizing: border-box;
+      }
+
+      /* ANPASSUNG FÜR DEN UMBEGENDEN CONTAINER */
+      .page-width {
+        max-width: 1200px; /* PASSE DIESEN WERT AN DIE BREITE DEINER ANDEREN SEITENELEMENTE AN */
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+    </style>
+
+    <div class="page-width">
+      <h2>AP RACING Bremsscheibenkits, bitte wählen Sie Ihr Fahrzeug aus:</h2>
+
+      <select id="apRacingFilterSelect" class="table-filter-select">
+        <option value="">Alle Fahrzeuge anzeigen</option>
+        {% assign all_vehicle_types = "" %}
+        {% for product in collections['ap-racing-bremsscheibenkits'].products %}
+          {% assign product_vehicle_types = product.metafields.custom.fahrzeugtyp.value | default: array %}
+          {% if product_vehicle_types.size > 0 %}
+            {% for vehicle_type_item in product_vehicle_types %}
+              {% unless vehicle_type_item == blank %}
+                {% assign all_vehicle_types = all_vehicle_types | append: vehicle_type_item | downcase | append: "," %}
+              {% endunless %}
+            {% endfor %}
+          {% endif %}
+        {% endfor %}
+
+        {% assign unique_values_array = all_vehicle_types | split: "," | uniq | sort %}
+
+        {% for value in unique_values_array %}
+          {% unless value == "" %}
+            <option value="{{ value | escape }}">{{ value | capitalize }}</option>
+          {% endunless %}
+        {% endfor %}
+      </select>
+
+      <table class="empty-table" id="apRacingFilterableTable">
+        <thead>
+          <tr>
+            <th id="apRacingColumnHeader">Fahrzeug</th>
+            <th>Best. Nr.</th>
+            <th>Modell</th>
+            <th>Achse</th>
+            <th>Scheibenmass</th>
+          </tr>
+        </thead>
+        <tbody id="apRacingTableBody">
+          {%- assign json_rows = '' -%}
+
+          {% for product in collections['ap-racing-bremsscheibenkits'].products %}
+            {% assign current_vehicle_types = product.metafields.custom.fahrzeugtyp.value | default: array %}
+            {% assign current_models = product.metafields.custom.modell.value | default: array %}
+            {% assign bestellnummer_value = product.metafields.custom.bestellnummer.value | default: '' %}
+            {% assign achse_value = product.metafields.custom.achse.value | default: '' %}
+            {% assign scheibenmass_value = product.metafields.custom.scheibenmass.value | default: '' %}
+
+            {% if achse_value.first %}
+              {% assign achse_value_final = achse_value.first %}
+            {% else %}
+              {% assign achse_value_final = achse_value %}
+            {% endif %}
+
+            {% if current_vehicle_types.size > 0 and current_vehicle_types.first != blank %}
+              {% assign temp_vehicle_types_for_string = '' %}
+              {% for item in current_vehicle_types %}
+                {% unless item == blank %}
+                  {% assign temp_vehicle_types_for_string = temp_vehicle_types_for_string | append: item | downcase | append: ',' %}
+                {% endunless %}
+              {% endfor %}
+              {% assign vehicle_types_string = temp_vehicle_types_for_string | remove_last: ',' %}
+
+              {% assign models_string = current_models | join: "," | strip %}
+              {% assign original_model_html = current_models | join: ", " | strip %}
+
+              {% assign original_vehicle_html = current_vehicle_types | join: ", " %}
+              {% assign sort_key_vehicle_type = current_vehicle_types.first | default: '' | downcase %}
+
+              {% capture row_json %}
+                {
+                  "sort_key": {{ sort_key_vehicle_type | json }},
+                  "product_url": {{ product.url | json }},
+                  "bestellnummer": {{ bestellnummer_value | json }},
+                  "achse": {{ achse_value_final | json }},
+                  "vehicle_types_string": {{ vehicle_types_string | json }},
+                  "models_string": {{ models_string | json }},
+                  "original_vehicle_html": {{ original_vehicle_html | json }},
+                  "original_model_html": {{ original_model_html | json }},
+                  "scheibenmass": {{ scheibenmass_value | json }}
+                }
+              {% endcapture %}
+
+              {%- assign json_rows = json_rows | append: row_json | append: '###JSON_SEPARATOR###' -%}
+            {% endif %}
+          {% endfor %}
+
+          {%- assign json_rows_array = json_rows | split: '###JSON_SEPARATOR###' -%}
+          {%- assign products_data_final = json_rows_array | compact | join: ',' -%}
+        </tbody>
+      </table>
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const filterSelectAP = document.getElementById('apRacingFilterSelect');
+        const tableBodyAP = document.getElementById('apRacingTableBody');
+        const firstColumnHeaderAP = document.getElementById('apRacingColumnHeader');
+
+        // Capture the raw string from Liquid.
+        const rawJsonString = `{{ products_data_final | default: '' }}`;
+
+        // *** NEU: Hinzugefügter Console.log für Debugging des rohen Strings ***
+        console.log('Raw JSON String from Liquid:', rawJsonString);
+
+        // Ensure the string is valid JSON by wrapping in brackets if not empty
+        let jsonToParse = rawJsonString ? `[${rawJsonString}]` : '[]';
+
+        // Important: Replace all occurrences of \" and \\ (double backslashes)
+        // that Liquid's `json` filter might introduce, to correctly form the JSON string.
+        jsonToParse = jsonToParse.replace(/\\"/g, '"'); // Replace escaped double quotes \" with "
+        jsonToParse = jsonToParse.replace(/\\\\/g, '\\'); // Replace double backslashes \\ with single \
+
+        // *** NEU: Hinzugefügter Console.log für Debugging des bereinigten Strings vor Parse ***
+        console.log('JSON String before parsing (after JS replace):', jsonToParse);
+
+        let allTableData = [];
+        try {
+          // Finally, parse the cleaned JSON string
+          allTableData = JSON.parse(jsonToParse);
+        } catch (e) {
+          console.error('FEHLER BEIM PARSEN DES JSON-STRINGS:', e);
+          console.error('Der problematische JSON-String war (ungeparst):', jsonToParse);
+          allTableData = [];
+        }
+
+        console.log('Parsed Table Data:', allTableData);
+
+        function renderTable(dataToRender) {
+          tableBodyAP.innerHTML = ''; // Clear previous rows
+
+          dataToRender.sort((a, b) => {
+            const keyA = a.sort_key.toLowerCase();
+            const keyB = b.sort_key.toLowerCase();
+            if (keyA < keyB) return -1;
+            if (keyA > keyB) return 1;
+            return 0;
+          });
+
+          dataToRender.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.dataset.firstColValue = row.vehicle_types_string;
+            tr.dataset.models = row.models_string;
+            tr.dataset.originalVehicleHtml = row.original_vehicle_html;
+            tr.dataset.originalModelHtml = row.original_model_html;
+            tr.dataset.scheibenmass = row.scheibenmass;
+
+
+            tr.innerHTML = `
+              <td>${row.original_vehicle_html}</td>
+              <td>
+                ${row.bestellnummer === 'Auf Anfrage'
+                  ? `<a href="https://mq1488-mm.myshopify.com/pages/contact/kontakt">${row.bestellnummer}</a>`
+                  : `<a href="${row.product_url}">${row.bestellnummer}</a>`}
+              </td>
+              <td>${row.original_model_html}</td>
+              <td>${row.achse}</td>
+              <td>${row.scheibenmass}</td>
+            `;
+            tableBodyAP.appendChild(tr);
+          });
+        }
+
+        function setFilterSelectWidthAP() {
+          if (firstColumnHeaderAP) {
+            const headerWidth = firstColumnHeaderAP.offsetWidth;
+            filterSelectAP.style.width = `${headerWidth}px`;
+          }
+        }
+
+        function filterTableAP() {
+          const selectedValue = filterSelectAP.value.toLowerCase().trim();
+          let filteredData = [];
+
+          if (selectedValue === "") {
+            filteredData = allTableData;
+          } else {
+            filteredData = allTableData.filter(row => {
+              const vehicleTypes = (row.vehicle_types_string || '').split(',').filter(item => item !== '');
+              return vehicleTypes.includes(selectedValue);
+            });
+          }
+          renderTable(filteredData);
+        }
+
+        setFilterSelectWidthAP();
+        window.addEventListener('resize', setFilterSelectWidthAP);
+        filterSelectAP.addEventListener('change', filterTableAP);
+
+        filterTableAP();
+      });
+    </script>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "AP Bremsscheiben Tabelle",
+  "tag": "section",
+  "class": "section section-ap-racing-table",
+  "disabled_on": {
+    "groups": ["aside"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "default": true,
+      "label": "Full width"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "line_separator",
+      "options": [
+        {
+          "value": "",
+          "label": "Off"
+        },
+        {
+          "value": "border-top",
+          "label": "Top"
+        },
+        {
+          "value": "border-bottom",
+          "label": "Bottom"
+        },
+        {
+          "value": "border-top border-bottom",
+          "label": "Both"
+        }
+      ],
+      "default": "",
+      "label": "Line separator"
+    },
+    {
+      "type": "header",
+      "content": "Advanced"
+    },
+    {
+      "type": "select",
+      "id": "top_padding",
+      "options": [
+        {
+          "value": "pt-0",
+          "label": "0"
+        },
+        {
+          "value": "pt-s05",
+          "label": "0.5"
+        },
+        {
+          "value": "pt-s",
+          "label": "1"
+        },
+        {
+          "value": "pt-s15",
+          "label": "1.5"
+        },
+        {
+          "value": "pt-s2",
+          "label": "2"
+        }
+      ],
+      "default": "pt-0",
+      "label": "Top section spacing"
+    },
+    {
+      "type": "select",
+      "id": "bottom_padding",
+      "options": [
+        {
+          "value": "pb-0",
+          "label": "0"
+        },
+        {
+          "value": "pb-s05",
+          "label": "0.5"
+        },
+        {
+          "value": "pb-s",
+          "label": "1"
+        },
+        {
+          "value": "pb-s15",
+          "label": "1.5"
+        },
+        {
+          "value": "pb-s2",
+          "label": "2"
+        }
+      ],
+      "default": "pb-0",
+      "label": "Bottom section spacing"
+    },
+    {
+      "type": "select",
+      "id": "visibility",
+      "options": [
+        {
+          "value": "visible-xs",
+          "label": "Mobile"
+        },
+        {
+          "value": "hidden-xs",
+          "label": "Desktop"
+        },
+        {
+          "value": "",
+          "label": "Both"
+        }
+      ],
+      "default": "",
+      "info": "Lots of hidden content could be harmful for SEO.",
+      "label": "Show on"
+    }
+  ],
+  "presets": [
+    {
+      "name": "AP Racing Bremsscheibenkit Tabelle"
+    }
+  ]
+}
+{% endschema %}

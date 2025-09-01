@@ -1,0 +1,139 @@
+<div class="page-width">
+  <table style="width: 100%; border-collapse: collapse; table-layout: fixed;">
+    <thead>
+      <tr>
+        <th style="background-color: #f2f2f2; padding: 10px; text-align: left; border: 1px solid #ddd; width: 20%;">Fahrzeugtyp</th>
+        <th style="background-color: #f2f2f2; padding: 10px; text-align: left; border: 1px solid #ddd; width: 20%;">Modell</th>
+        <th style="background-color: #f2f2f2; padding: 10px; text-align: left; border: 1px solid #ddd; width: 20%;">Jahrgang</th>
+        <th style="background-color: #f2f2f2; padding: 10px; text-align: left; border: 1px solid #ddd; width: 20%;">Bremsscheiben Ø 405mm vorne (für 19“ oder 20“ Räder)</th>
+        <th style="background-color: #f2f2f2; padding: 10px; text-align: left; border: 1px solid #ddd; width: 20%;">Bremsscheiben Ø 380mm vorne (für 18“ Räder)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% assign pfc_collection = collections['pfc-bremsanlagen'] %}
+      {% for product in pfc_collection.products %}
+        <tr>
+          <td style="padding: 10px; border: 1px solid #ddd; width: 20%;">
+  {% if product.metafields.custom.fahrzeugtyp.value != blank %}
+    {% for value in product.metafields.custom.fahrzeugtyp.value %}
+      {{ value }}<br>
+    {% endfor %}
+  {% else %}
+    Nicht angegeben
+  {% endif %}
+</td>
+          <td style="padding: 10px; border: 1px solid #ddd; width: 20%;">
+            {% assign modell_values = product.metafields.custom.modell | default: '' | replace: '"', '' | replace: '[', '' | replace: ']', '' | split: ',' %}
+            {% for value in modell_values %}
+              {% assign clean_value = value | strip | trim %}
+              {% if clean_value != blank %}
+                {{ clean_value }}<br>
+              {% endif %}
+            {% endfor %}
+          </td>
+          <td style="padding: 10px; border: 1px solid #ddd; width: 20%;">
+            {% assign jahrgang_values = product.metafields.custom.jahrgang | default: '' | replace: '"', '' | replace: '[', '' | replace: ']', '' | split: ',' %}
+            {% for value in jahrgang_values %}
+              {% assign clean_value = value | strip | trim %}
+              {% if clean_value != blank %}
+                {{ clean_value }}<br>
+              {% endif %}
+            {% endfor %}
+          </td>
+          <td style="padding: 10px; border: 1px solid #ddd; width: 20%;">
+            {% comment %} Holt die SKU aus dem Metafeld. Prüft auf das neue Format "SKU/R". {% endcomment %}
+            {% assign bremse_405_sku_string = product.metafields.custom.bremse_405 | default: '' | strip | trim %}
+            {% assign link_url_405 = false %}
+            {% assign display_text_405 = bremse_405_sku_string %}
+
+            {% if bremse_405_sku_string != blank %}
+              {% if bremse_405_sku_string contains '/' %}
+                {% assign parts = bremse_405_sku_string | split: '/' %}
+                {% assign base_sku = parts.first | strip %}
+                {% comment %} Sucht nach dem Produkt mit der Basis-SKU {% endcomment %}
+                {% for p in collections['pfc-bremsanlagen'].products %}
+                  {% for variant in p.variants %}
+                    {% if variant.sku == base_sku %}
+                      {% assign link_url_405 = p.url %}
+                      {% break %}
+                    {% endif %}
+                  {% endfor %}
+                  {% if link_url_405 %}
+                    {% break %}
+                  {% endif %}
+                {% endfor %}
+              {% else %}
+                {% comment %} Normale, nicht kombinierte SKU-Logik {% endcomment %}
+                {% for p in collections['pfc-bremsanlagen'].products %}
+                  {% for variant in p.variants %}
+                    {% if variant.sku == bremse_405_sku_string %}
+                      {% assign link_url_405 = variant.url %}
+                      {% break %}
+                    {% endif %}
+                  {% endfor %}
+                  {% if link_url_405 %}
+                    {% break %}
+                  {% endif %}
+                {% endfor %}
+              {% endif %}
+
+              {% if link_url_405 %}
+                <a href="{{ link_url_405 }}">{{ display_text_405 }}</a>
+              {% else %}
+                Produkt nicht gefunden
+              {% endif %}
+            {% else %}
+              Nicht verfügbar
+            {% endif %}
+          </td>
+          <td style="padding: 10px; border: 1px solid #ddd; width: 20%;">
+            {% comment %} Holt die SKU aus dem Metafeld. Prüft auf das neue Format "SKU/R". {% endcomment %}
+            {% assign bremse_380_sku_string = product.metafields.custom.bremse_380 | default: '' | strip | trim %}
+            {% assign link_url_380 = false %}
+            {% assign display_text_380 = bremse_380_sku_string %}
+
+            {% if bremse_380_sku_string != blank %}
+              {% if bremse_380_sku_string contains '/' %}
+                {% assign parts = bremse_380_sku_string | split: '/' %}
+                {% assign base_sku = parts.first | strip %}
+                {% comment %} Sucht nach dem Produkt mit der Basis-SKU {% endcomment %}
+                {% for p in collections['pfc-bremsanlagen'].products %}
+                  {% for variant in p.variants %}
+                    {% if variant.sku == base_sku %}
+                      {% assign link_url_380 = p.url %}
+                      {% break %}
+                    {% endif %}
+                  {% endfor %}
+                  {% if link_url_380 %}
+                    {% break %}
+                  {% endif %}
+                {% endfor %}
+              {% else %}
+                {% comment %} Normale, nicht kombinierte SKU-Logik {% endcomment %}
+                {% for p in collections['pfc-bremsanlagen'].products %}
+                  {% for variant in p.variants %}
+                    {% if variant.sku == bremse_380_sku_string %}
+                      {% assign link_url_380 = variant.url %}
+                      {% break %}
+                    {% endif %}
+                  {% endfor %}
+                  {% if link_url_380 %}
+                    {% break %}
+                  {% endif %}
+                {% endfor %}
+              {% endif %}
+
+              {% if link_url_380 %}
+                <a href="{{ link_url_380 }}">{{ display_text_380 }}</a>
+              {% else %}
+                Produkt nicht gefunden
+              {% endif %}
+            {% else %}
+              Nicht verfügbar
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

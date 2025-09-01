@@ -1,0 +1,20 @@
+[
+{%- for product_id in collection.products | map: 'id' -%}
+  {%- assign product = all_products[product_id] -%}
+  {
+    "title": {{ product.title | json }},
+    "url": {{ product.url | json }},
+    "bestellnummer": {{ product.metafields.custom.bestellnummer.value | default: "Auf Anfrage" | json }}, {# Assuming bestellnummer is a single text field #}
+    "fahrzeugtyp": {{ product.metafields.custom.fahrzeugtyp | json }},
+    "modell": {{ product.metafields.custom.modell | json }},
+    "jahrgang": {{ product.metafields.custom.jahrgang | json }},
+    // Füge diese Zeilen hinzu, um die Bremsen-Metafelder zu exportieren:
+    "bremse_405": {{ product.metafields.custom.bremse_405.value | json }},
+    "bremse_380": {{ product.metafields.custom.bremse_380.value | json }}
+    // Wenn Achse und Scheibenmass nicht benötigt werden, können diese Zeilen entfernt werden:
+    // "achse": {{ product.metafields.custom.achse | json }},
+    // "scheibenmass": {{ product.metafields.custom.scheibenmass | json }}
+  }
+  {%- unless forloop.last -%},{%- endunless -%}
+{%- endfor -%}
+]

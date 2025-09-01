@@ -1,0 +1,17 @@
+{%- layout none -%}
+[
+  {%- paginate collection.products by 50 -%}
+    {%- for product in collection.products -%}
+      {
+        "title": {{ product.title | json }},
+        "url": {{ product.url | json }},
+        "bestellnummer": {{ product.metafields.custom.bestellnummer | default: "Auf Anfrage" | json }},
+        "fahrzeugtyp": {{ product.metafields.custom.fahrzeugtyp.value | json }},
+        "modell": {{ product.metafields.custom.modell.value | json }},
+        "jahrgang": {{ product.metafields.custom.jahrgang.value | json }},
+        "achse": {{ product.metafields.custom.achse.value | json }},
+        "scheibenmass": {{ product.metafields.custom.scheibenmass.value | json }}
+      }{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  {%- endpaginate -%}
+]
