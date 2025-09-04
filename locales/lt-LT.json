@@ -398,7 +398,9 @@
         "no_rates": "Mes nesiunčiame į šią paskirties vietą.",
         "single_rate": "Yra viena pristatymo kaina:",
         "multiple_rates": "Yra keletas pristatymo tarifų:",
-        "error": "Prisitaikykite pagal šiuos nustatymus:"
+        "error": "Prisitaikykite pagal šiuos nustatymus:",
+        "street_address": "Gatvės adresas",
+        "city": "Miestas"
       }
     },
     "footer": {
@@ -493,6 +495,9 @@
     "compare": {
       "product_page_link": "Skaityti daugiau",
       "buy": "Pirkti"
+    },
+    "contact": {
+      "date_is_in_past": "Nepasirinkote praeities datos."
     }
   },
   "localization": {

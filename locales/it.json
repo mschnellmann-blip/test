@@ -388,7 +388,9 @@
         "no_rates": "Non effettuiamo spedizioni verso questa destinazione.",
         "single_rate": "C'è una tariffa di spedizione:",
         "multiple_rates": "Ci sono più tariffe di spedizione:",
-        "error": "Si prega di regolare quanto segue:"
+        "error": "Si prega di regolare quanto segue:",
+        "street_address": "Indirizzo",
+        "city": "Città"
       }
     },
     "footer": {
@@ -481,6 +483,9 @@
     "compare": {
       "product_page_link": "Scopri di più",
       "buy": "Acquista"
+    },
+    "contact": {
+      "date_is_in_past": "Non puoi scegliere una data passata."
     }
   },
   "localization": {

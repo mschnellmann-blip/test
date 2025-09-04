@@ -388,6 +388,8 @@
         "link_title": "Shipping calculator",
         "country": "Country",
         "zip": "Zip/Postal code",
+        "street_address": "Street Address",
+        "city": "City",
         "province": "Province",
         "submit": "Get rates",
         "no_rates": "We do not ship to this destination.",
@@ -477,6 +479,9 @@
     "compare": {
       "product_page_link": "Learn more",
       "buy": "Buy"
+    },
+    "contact": {
+      "date_is_in_past": "You can't pick a past date."
     }
   },
   "localization": {

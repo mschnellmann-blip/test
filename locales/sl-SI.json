@@ -398,7 +398,9 @@
         "no_rates": "Ne dostavljamo na to destinacijo.",
         "single_rate": "Obstaja ena dostavna stopnja:",
         "multiple_rates": "Obstajajo različne poštnine:",
-        "error": "Prosimo, prilagodite naslednje:"
+        "error": "Prosimo, prilagodite naslednje:",
+        "street_address": "Ulica in hišna številka",
+        "city": "Mesto"
       }
     },
     "footer": {
@@ -493,6 +495,9 @@
     "compare": {
       "product_page_link": "Poišči več",
       "buy": "Kupi"
+    },
+    "contact": {
+      "date_is_in_past": "Ne morete izbrati preteklega datuma."
     }
   },
   "localization": {

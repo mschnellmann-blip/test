@@ -38,7 +38,9 @@
 %}
 
 {%- if block.type == '@app' -%}
-  {% render block %}
+  {% if settings.enable_instant_page %}<div data-no-instant>{% endif %}
+    {% render block %}
+  {% if settings.enable_instant_page %}</div>{% endif %}
 
 {%- elsif block.type == 'product_badges' -%}
   {%- capture badges -%}
@@ -46,7 +48,7 @@
   {%- endcapture -%}
 
   {%- if badges != blank -%}
-    <div{% if block.settings.show_in_quickbuy != true %} class="quick-add-hidden"{% endif %}>{{ badges }}</div>
+    <div{% if block.settings.stock_visibility contains 'variant' %} visible-{{ block.settings.stock_visibility }}{% endif %}{% if block.settings.show_in_quickbuy != true %} class="quick-add-hidden"{% endif %}>{{ badges }}</div>
   {%- endif -%}
 
 {%- elsif block.type == 'text' -%}
@@ -207,7 +209,7 @@
         <div class="content-truncator__wrapper{% if is_collapsed %} is-expandable{% endif %} overflow-hidden" style="max-height: {{ block.settings.max_height }}px">
     {% endif %}
 
-    <div class="content-truncator__content product__description rte {{ block.settings.text_size }}{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}" {{ block.shopify_attributes }}>
+    <div class="content-truncator__content product__description rte {{ block.settings.text_size }}{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if block.settings.stock_visibility contains 'variant' %} visible-{{ block.settings.stock_visibility }}{% endif %}{% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}" {{ block.shopify_attributes }}>
       {%- if block.settings.max_words > 0 -%}
         {{ product.description | strip_html | escape | truncatewords: block.settings.max_words }}
       {%- else -%}
@@ -236,22 +238,6 @@
     {{- product.selected_or_first_available_variant.sku -}}
   </p>
 
-  <p class="product__lieferfrist t3" id="Lieferfrist-template--{{ section.id }}" role="status" {% if product.selected_or_first_available_variant.metafields.custom.lieferzeit == blank %}hidden{% endif %}>
-    {%- assign lieferzeit_value = product.selected_or_first_available_variant.metafields.custom.lieferzeit -%}
-    {% if lieferzeit_value %}
-      <span>Lieferzeit: </span>
-      {% assign lieferzeit_class = '' %}
-      {% if lieferzeit_value contains '1-3 Tage' %}
-        {% assign lieferzeit_class = 'lieferzeit--green' %}
-      {% elsif lieferzeit_value contains 'ca. 2-3 Wochen' %}
-        {% assign lieferzeit_class = 'lieferzeit--orange' %}
-      {% elsif lieferzeit_value contains 'über 3 Wochen' %}
-        {% assign lieferzeit_class = 'lieferzeit--red' %}
-      {% endif %}
-      <span class="lieferzeit-value {{ lieferzeit_class }}">{{ lieferzeit_value }}</span>
-    {% endif %}
-  </p>
-
 {%- elsif block.type == 'barcode' -%}
   <p
     class="product__barcode {{ block.settings.text_size }} no-js-hidden{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.sku.size == 0 %} visibility-hidden{% endif %}"
@@ -268,7 +254,7 @@
 
 {%- elsif block.type == 'collapsible_tab' -%}
   {%- if request.design_mode or block.settings.content != blank or block.settings.page.content != blank or block.settings.content_embed != blank -%}
-    <custom-accordion class="product__accordion accordion {{ block.settings.line_separator }}{% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}" {{ block.shopify_attributes }}>
+    <custom-accordion class="product__accordion accordion {{ block.settings.line_separator }}{% if block.settings.stock_visibility contains 'variant' %} visible-{{ block.settings.stock_visibility }}{% endif %}{% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}" {{ block.shopify_attributes }}>
       <details id="Details-{{ block.id }}-{{ section.id }}"{% if block.settings.row_open %} open{% endif %}>
         <summary>
           <div class="summary__title">
@@ -322,12 +308,17 @@
         {%- for i in (1..15) -%}
           {%- liquid
             assign is_variant_metafield = false
+            assign variant_metafield_has_values = false
             assign value_key = "value_" | append: i
             assign label_key = "label_" | append: i
             assign value = block.settings[value_key]
-            assign escaped_value = value | strip_html
 
             if value contains '.'
+              if value contains '[' and value contains ']'
+                assign is_variant_metafield = true
+              endif
+              assign value = value | replace: '[', '' | replace: ']', ''
+              assign escaped_value = value | strip_html
               assign namespace = escaped_value | split: '.' | first
               assign key = escaped_value | split: '.' | last
               assign metafield = product.metafields[namespace][key]
@@ -336,7 +327,7 @@
               else
                 for variant in product.variants
                   if variant.metafields[namespace][key] != blank
-                    assign is_variant_metafield = true
+                    assign variant_metafield_has_values = true
                     break
                   endif
                 endfor
@@ -344,26 +335,28 @@
             endif
           -%}
 
-          {%- if block.settings[label_key] != blank or value != blank or is_variant_metafield -%}
-            {%- if is_variant_metafield == false and value == blank and block.settings.hide_if_cell2_empty -%}
+          {%- if block.settings[label_key] != blank or value != blank or variant_metafield_has_values -%}
+            {%- if variant_metafield_has_values == false and value == blank and block.settings.hide_if_cell2_empty -%}
             {%- else -%}
-              <tr>
-                <th class="rte text-{{ block.settings.label_alignment }}">
-                  {{ block.settings[label_key] | default: block.settings.value_when_empty }}
-                </th>
-                <td class="rte metafield-csv-lists text-{{ block.settings.value_alignment }}">
-                  {%- if is_variant_metafield -%}
-                    {%- for variant in product.variants -%}
-                      {%- assign metafield = variant.metafields[namespace][key] -%}
-                      <span data-variant-data-product-id="{{ product.id }}" data-variant-data-variant-id="{{ variant.id }}" {% if variant != product.selected_or_first_available_variant %} class="hidden"{% endif %}>
-                        {{ metafield | metafield_tag | default: block.settings.value_when_empty }}
-                      </span>
-                    {%- endfor -%}
-                  {%- else -%}
-                    {{ value | default: block.settings.value_when_empty }}
-                  {%- endif -%}
-                </td>
-              </tr>
+              {%- unless is_variant_metafield and variant_metafield_has_values == false -%}
+                <tr>
+                  <th class="rte text-{{ block.settings.label_alignment }}">
+                    {{ block.settings[label_key] | default: block.settings.value_when_empty }}
+                  </th>
+                  <td class="rte metafield-csv-lists text-{{ block.settings.value_alignment }}">
+                    {%- if variant_metafield_has_values -%}
+                      {%- for variant in product.variants -%}
+                        {%- assign metafield = variant.metafields[namespace][key] -%}
+                        <span data-variant-data-product-id="{{ product.id }}" data-variant-data-variant-id="{{ variant.id }}" {% if variant != product.selected_or_first_available_variant %} class="hidden"{% endif %}>
+                          {{ metafield | metafield_tag | default: block.settings.value_when_empty }}
+                        </span>
+                      {%- endfor -%}
+                    {%- else -%}
+                      {{ value | default: block.settings.value_when_empty }}
+                    {%- endif -%}
+                  </td>
+                </tr>
+              {%- endunless -%}
             {%- endif -%}
           {%- endif -%}
         {%- endfor -%}
@@ -372,7 +365,7 @@
   {%- endcapture -%}
 
   {%- if block.settings.show_as_collapsible -%}
-    <custom-accordion class="product__accordion accordion {{ block.settings.line_separator }}{% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}" {{ block.shopify_attributes }}>
+    <custom-accordion class="product__accordion accordion {{ block.settings.line_separator }}{% if block.settings.stock_visibility contains 'variant' %} visible-{{ block.settings.stock_visibility }}{% endif %}{% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}" {{ block.shopify_attributes }}>
       <details id="Details-{{ block.id }}-{{ section.id }}"{% if block.settings.row_open %} open{% endif %}>
         <summary>
           <div class="summary__title">
@@ -410,7 +403,7 @@
       </details>
     </custom-accordion>
   {%- else -%}
-    <div class="{% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}" {{ block.shopify_attributes }}>
+    <div class="{% if block.settings.stock_visibility contains 'variant' %} visible-{{ block.settings.stock_visibility }}{% endif %}{% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}" {{ block.shopify_attributes }}>
       {%- if block.settings.heading -%}
         <{{ block.settings.heading_tag }} class="mt-0 mb-1 text-body font-{{ block.settings.row_heading_weight }} text-body flex items-center gap-1 {{ block.settings.row_heading_size }}">
           {% if block.settings.image != blank %}
@@ -687,7 +680,14 @@
 
 {%- elsif block.type == 'variant_picker' -%}
   {%- unless is_featured and product == blank -%}
-    {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
+    {%- liquid
+      if is_featured
+        assign update_url = false
+      else
+        assign update_url = true
+      endif
+    -%}
+    {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id, update_url: update_url %}
   {%- endunless -%}
 
 {%- elsif block.type == 'buy_buttons' -%}
@@ -785,7 +785,7 @@
     </p>
   {%- endif -%}
 
-{%- elsif block.type == 'image' or block.type == 'icon' or block.type == 'stat' or block.type == 'discount' or block.type == 'countdown' -%}
+{%- elsif block.type == 'image' or block.type == 'image_single' or block.type == 'icon' or block.type == 'icon_with_text' or block.type == 'stat' or block.type == 'discount' or block.type == 'countdown' -%}
   {% render 'standard-blocks', section_name: section_name, block: block %}
 
 {%- elsif block.type == 'spacer' -%}
@@ -803,6 +803,7 @@
   -%}
   <div class="spacer-container {{ class }} m-0
     {% if block.settings.full_width %}spacer-container--full-width{% endif %}
+    {% if block.settings.stock_visibility contains 'variant' %} visible-{{ block.settings.stock_visibility }}{% endif %}
     {% if info_color_scheme != blank and line_color_scheme != blank %}spacer-container--inherit-color{% endif %}"
       style="{% if line_color_scheme != blank %}--spacer-color: {{ line_color_scheme.settings.background.red }},{{ line_color_scheme.settings.background.green }},{{ line_color_scheme.settings.background.blue }}{% endif %}"
   >
@@ -850,7 +851,7 @@
 
 {%- elsif block.type == 'notification_message' -%}
   {%- if request.design_mode or block.settings.message != blank -%}
-    <div class="{% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}" {{ block.shopify_attributes }}>
+    <div class="{% if block.settings.stock_visibility contains 'variant' %} visible-{{ block.settings.stock_visibility }}{% endif %}{% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}" {{ block.shopify_attributes }}>
       {%- render 'notification-message',
         id: block.id,
         icon: block.settings.icon,
@@ -884,7 +885,7 @@
 
 {%- elsif block.type == 'promo' -%}
   {%- if request.design_mode or block.settings.promo_text != blank or block.settings.promo_image != blank -%}
-    <div class="{{ block.settings.visibility }} {% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}" {{ block.shopify_attributes }} style="{% if block.settings.promo_image_overlay_opacity %}--overlay-opacity: {{ block.settings.promo_image_overlay_opacity | divided_by: 100.0 }};{% endif %}">
+    <div class="{{ block.settings.visibility }} {% if block.settings.stock_visibility contains 'variant' %} visible-{{ block.settings.stock_visibility }}{% endif %}{% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}" {{ block.shopify_attributes }} style="{% if block.settings.promo_image_overlay_opacity %}--overlay-opacity: {{ block.settings.promo_image_overlay_opacity | divided_by: 100.0 }};{% endif %}">
       {%- liquid
         if section.settings.media_size == 'small'
           assign image_width = 750
@@ -929,7 +930,7 @@
           {% if block.settings.card_shadow %} card--shadow{% endif %}
           {% if image != blank %} banner--desktop-transparent banner--mobile-transparent{% endif %}
           {% if block.settings.text_padding == 0 %} focus-inner-inset{% endif %}
-          {% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}"
+          {% if block.settings.stock_visibility contains 'variant' %} visible-{{ block.settings.stock_visibility }}{% endif %}{% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}"
         {{ block.shopify_attributes }} style="padding: {{ block.settings.text_padding }}em;{% if block.settings.image_overlay_opacity %}--overlay-opacity: {{ block.settings.image_overlay_opacity | divided_by: 100.0 }};{% endif %}"
     >
       {%- if image != blank -%}
@@ -1041,7 +1042,7 @@
         {% if block.settings.card_shadow %} card--shadow{% endif %}
         {% if image != blank %} banner--desktop-transparent banner--mobile-transparent{% endif %}
         {% if block.settings.text_padding == 0 %} focus-inner-inset{% endif %}
-        {% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}"
+        {% if block.settings.stock_visibility contains 'variant' %} visible-{{ block.settings.stock_visibility }}{% endif %}{% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}"
       {{ block.shopify_attributes }} style="padding: {{ block.settings.text_padding }}em;{% if block.settings.image_overlay_opacity %}--overlay-opacity: {{ block.settings.image_overlay_opacity | divided_by: 100.0 }};{% endif %}"
   >
     {%- if image != blank -%}
@@ -1294,7 +1295,7 @@
   </div>
 
 {%- elsif block.type == 'score' and block.settings.score != blank or block.settings.score_2 != blank -%}
-  <div class="product-key-info product-key-info--score {{ block.settings.visibility }} {{ block.settings.bottom_padding }} {{ block.settings.top_margin }} {{ block.settings.bottom_margin }}{% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}" {{ block.shopify_attributes }}>
+  <div class="product-key-info product-key-info--score {{ block.settings.visibility }} {{ block.settings.bottom_padding }} {{ block.settings.top_margin }} {{ block.settings.bottom_margin }}{% if block.settings.stock_visibility contains 'variant' %} visible-{{ block.settings.stock_visibility }}{% endif %}{% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}" {{ block.shopify_attributes }}>
     {%- liquid
       assign is_second_score = false
       if block.settings.score_2 != blank
@@ -1358,7 +1359,7 @@
   </div>
 
 {%- elsif block.type == 'nutri_score' and block.settings.score != blank -%}
-  <div class="product__nutri-score{% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}" {{ block.shopify_attributes }}>
+  <div class="product__nutri-score{% if block.settings.stock_visibility contains 'variant' %} visible-{{ block.settings.stock_visibility }}{% endif %}{% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}" {{ block.shopify_attributes }}>
     {%- if block.settings.label -%}
       <div class="mt-0 mb-05 {{ block.settings.label_text_size }} font-{{ block.settings.label_text_weight }}">
         {{ block.settings.label }}
@@ -1376,7 +1377,7 @@
   </div>
 
 {%- elsif block.type == 'key_info' and block.settings.title != blank or block.settings.content != blank or block.settings.title_2 != blank or block.settings.content_2 != blank -%}
-  <div class="product-key-info {{ block.settings.visibility }} {{ block.settings.bottom_padding }} {{ block.settings.top_margin }} {{ block.settings.bottom_margin }}{% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}" {{ block.shopify_attributes }}>
+  <div class="product-key-info {{ block.settings.visibility }} {{ block.settings.bottom_padding }} {{ block.settings.top_margin }} {{ block.settings.bottom_margin }}{% if block.settings.stock_visibility contains 'variant' %} visible-{{ block.settings.stock_visibility }}{% endif %}{% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}" {{ block.shopify_attributes }}>
     {%- liquid
       assign is_first_info = false
       if block.settings.title != blank or block.settings.content != blank
@@ -1446,7 +1447,7 @@
 {%- elsif block.type == 'product_icons' and product.metafields.custom.icons -%}
   <link rel="stylesheet" href="{{ 'component-card.css' | asset_url }}" media="print" onload="this.media='all'">
 
-  <div class="flex flex-wrap {% if block.settings.text != 'none' and block.settings.product_icons_background == false %}gap-15{% else %}gap-075{% endif %}{% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}" {{ block.shopify_attributes }}>
+  <div class="flex flex-wrap {% if block.settings.text != 'none' and block.settings.product_icons_background == false %}gap-15{% else %}gap-075{% endif %}{% if block.settings.stock_visibility contains 'variant' %} visible-{{ block.settings.stock_visibility }}{% endif %}{% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}" {{ block.shopify_attributes }}>
     {%- for icon in product.metafields.custom.icons.value -%}
       <div class="flex items-center gap-05{% if block.settings.text == 'below' %} flex-col{% endif %}{% if block.settings.product_icons_background %} product__icons--with-background p-075 pl-15 pr-15{% endif %}">
         {%- assign image_height = block.settings.product_icons_size | divided_by: icon.aspect_ratio -%}
@@ -1542,7 +1543,7 @@
 
 {%- elsif block.type == 'product_group' -%}
   {% if block.settings.products != blank %}
-    <div class="product__group {% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}" {{ block.shopify_attributes }}>
+    <div class="product__group {% if block.settings.stock_visibility contains 'variant' %} visible-{{ block.settings.stock_visibility }}{% endif %}{% if block.settings.show_in_quickbuy != true %} quick-add-hidden{% endif %}" {{ block.shopify_attributes }}>
       {{ 'component-swatch-input.css' | asset_url | stylesheet_tag }}
       {%- if block.settings.label -%}
         <div role="heading" class="variant-form__label flex w-full items-center m-0 font-{{ block.settings.label_text_weight }} {{ block.settings.label_text_size }} {{ block.settings.label_text_transform }}">

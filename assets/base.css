@@ -721,6 +721,10 @@ summary::-webkit-details-marker {
   transition: visibility var(--duration-default) ease;
 }
 
+.drawer .slideshow__slide {
+  visibility: inherit;
+}
+
 @media screen and (max-width: 749px) and (hover: none) and (pointer: coarse) {
   .custom-tab,
   .no-movement-mobile {
@@ -1632,7 +1636,7 @@ quick-add-bulk .loading__spinner .spinner {
   box-sizing: border-box;
   transition: box-shadow var(--duration-short) ease;
   border-radius: var(--inputs-radius);
-  height: 5.5rem;
+  height: 4.5rem;
   min-height: calc(var(--inputs-border-width) * 2);
   min-width: calc(7rem + (var(--inputs-border-width) * 2));
   position: relative;
@@ -2329,18 +2333,21 @@ body:not(.drawer--open) .disclosure--opens-on-hover:hover .icon-caret {
   z-index: 1;
 }
 
-.section-content > * {
+.section-content > *, .block-grid-item__inner > * {
   margin-top: var(--section-content-gap, 1.8rem);
   margin-bottom: var(--section-content-gap, 1.8rem);
   overflow-wrap: break-word;
 }
 
-.section-content > *:first-child {
+.section-content > *:first-child, .block-grid-item__inner > *:first-child {
   margin-top: 0;
 }
 
 .section-content > *:last-child,
-.section-content > *:last-child > *:only-child {
+.section-content > *:last-child > *:only-child,
+.block-grid-item__inner > *:last-child,
+.block-grid-item__inner > *:last-child > *:only-child
+{
   margin-bottom: 0;
 }
 
@@ -2421,6 +2428,11 @@ body:not(.drawer--open) .disclosure--opens-on-hover:hover .icon-caret {
 
 .shopify-section-group-header-group {
   z-index: 4;
+}
+
+.shopify-section-group-footer-group {
+  position: relative;
+  z-index: 1;
 }
 
 .section-header ~ .shopify-section-group-header-group {
@@ -2606,6 +2618,12 @@ body:not(.drawer--open) .disclosure--opens-on-hover:hover .icon-caret {
     grid-area: navigation;
     display: flex !important;
     z-index: 4;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .header--keep-mobile-search .header__search-bar {
+    z-index: 1;
   }
 }
 
@@ -3099,7 +3117,6 @@ header-menu.open::before {
 .gradient {
   background: rgb(var(--color-background));
   background: var(--gradient-background);
-  background-attachment: fixed;
 }
 
 .icon {
@@ -3548,8 +3565,10 @@ header-menu.open::before {
     0 0 121px rgba(var(--color-accent),.2);
 }
 
-.italics-glow_pulsating em {
-  animation: pulsate 1.7s infinite alternate;
+@media screen and (min-width: 750px) {
+  .italics-glow_pulsating em {
+    animation: pulsate 1.7s infinite alternate;
+  }
 }
 
 .italics-outline em,
@@ -3814,6 +3833,10 @@ header-menu.open::before {
     padding: 0;
   }
 
+  .xs\:p-mobile {
+    padding: var(--px-mobile);
+  }
+
   .xs\:pl-mobile {
     padding-left: var(--px-mobile);
   }
@@ -3861,6 +3884,10 @@ header-menu.open::before {
 
 .p-4 {
   padding: 4rem;
+}
+
+.p-5 {
+  padding: 5rem;
 }
 
 .pt-0 {
@@ -4136,11 +4163,11 @@ header-menu.open::before {
   margin-bottom: 2rem !important;
 }
 
-.last-child-inner\:mb-0:last-child > * {
+.last-child-inner\:mb-0 > *:last-child {
   margin-bottom: 0 !important;
 }
 
-.last-child-inner\:mt-0:last-child > * {
+.last-child-inner\:mt-0 > *:last-child {
   margin-top: 0 !important;
 }
 
@@ -4172,6 +4199,10 @@ header-menu.open::before {
 
 .rounded-none {
   border-radius: 0 !important;
+}
+
+.bg-scroll {
+  background-attachment: scroll !important;
 }
 
 /* TW - Flex */
@@ -4346,6 +4377,30 @@ header-menu.open::before {
 
   .md\:mb-0 {
     margin-bottom: 0 !important;
+  }
+
+  .md\:p-1 {
+    padding: 1rem;
+  }
+
+  .md\:p-15 {
+    padding: 1.5rem;
+  }
+
+  .md\:p-2 {
+    padding: 2rem;
+  }
+
+  .md\:p-3 {
+    padding: 3rem;
+  }
+
+  .md\:p-4 {
+    padding: 4rem;
+  }
+
+  .md\:p-5 {
+    padding: 5rem;
   }
 
   .md\:pl-0 {
@@ -4648,6 +4703,10 @@ header-menu.open::before {
   white-space: nowrap;
 }
 
+.whitespace-normal {
+  white-space: normal;
+}
+
 .font-bold {
   font-weight: bold;
 }
@@ -4766,6 +4825,16 @@ header-menu.open::before {
   padding-right: max(calc(var(--responsive-padding-x) * 0.5), 3.5rem);
 }
 
+.responsive-padding-y-extreme {
+  padding-top: calc(var(--responsive-padding-y) * 0.5) !important;
+  padding-bottom: calc(var(--responsive-padding-y) * 0.5) !important;
+}
+
+.responsive-padding-x-extreme {
+  padding-left: max(calc(var(--responsive-padding-x) * 0.4), 3.5rem);
+  padding-right: max(calc(var(--responsive-padding-x) * 0.4), 3.5rem);
+}
+
 @media screen and (min-width: 750px) {
   .md\:card--shadow {
     box-shadow: 0 0 1px 1px rgba(0, 15, 30, 0.01), 0 2px 7px 0 rgba(0, 15, 30, 0.03), 0 1px 3px 0 rgba(0, 15, 30, 0.01);
@@ -4782,6 +4851,16 @@ header-menu.open::before {
 
   .md\:h-full {
     height: 100%;
+  }
+
+  .md\:responsive-padding-y-extreme {
+    padding-top: calc(var(--responsive-padding-y) * 0.5) !important;
+    padding-bottom: calc(var(--responsive-padding-y) * 0.5) !important;
+  }
+
+  .md\:responsive-padding-x-extreme {
+    padding-left: max(calc(var(--responsive-padding-x) * 0.4), 3.5rem);
+    padding-right: max(calc(var(--responsive-padding-x) * 0.4), 3.5rem);
   }
 
   .md\:responsive-padding-y {
@@ -4818,12 +4897,24 @@ header-menu.open::before {
     max-width: 84rem;
   }
 
+  .max-w-l1 {
+    max-width: 108rem;
+  }
+
+  .max-w-l2 {
+    max-width: 138rem;
+  }
+
   .max-w-xl {
     max-width: 100%;
   }
 
   .md\:h-auto {
     height: auto;
+  }
+
+  .md\:min-h-browser-full {
+    min-height: calc(100vh - var(--header-height-live, 0px));
   }
 
   .section:has(.md\:stick-to-header) {
@@ -4859,6 +4950,32 @@ header-menu.open::before {
 
   .responsive-margin-bottom {
     margin-bottom: var(--responsive-margin-bottom);
+  }
+
+  .md\:responsive-padding-y-extreme,
+  .responsive-padding-y-extreme {
+    padding-top: calc(var(--responsive-padding-y) * 0.7);
+    padding-bottom: calc(var(--responsive-padding-y) * 0.7);
+  }
+
+  .md\:responsive-padding-x-extreme,
+  .responsive-padding-x-extreme {
+    padding-left: calc(var(--responsive-padding-x) * 0.7);
+    padding-right: calc(var(--responsive-padding-x) * 0.7);
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .md\:responsive-padding-y-extreme,
+  .responsive-padding-y-extreme {
+    padding-top: var(--responsive-padding-y);
+    padding-bottom: var(--responsive-padding-y);
+  }
+
+  .md\:responsive-padding-x-extreme,
+  .responsive-padding-x-extreme {
+    padding-left: var(--responsive-padding-x);
+    padding-right: var(--responsive-padding-x);
   }
 }
 
@@ -5471,7 +5588,7 @@ select.nice__select {
 
 .nice-select .current {
   overflow: hidden;
-  max-height: none;
+  max-height: 2.1em;
 }
 
 .nice-select.disabled {
@@ -5583,225 +5700,11 @@ animated-list {
   transition: opacity var(--al-leave-speed), visibility var(--al-leave-speed), transform var(--al-leave-speed);
   transform: translateY(35px);
 }
-/* Angepasste CSS-Regeln für Ignite Theme: NUR Produktbeschreibung volle Breite UNTER Bild/Warenkorb, ausgerichtet */
-@media screen and (min-width: 750px) {
 
-  /* 2. Den äußeren Container der Produktbeschreibung ansprechen */
-  product-info#ProductMediaInfo-template--24497707811152__main.product__media-submedia-wrapper.product__info-container.block {
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    float: none !important;
-    clear: both !important;
-    margin-top: 50px !important;
-    box-sizing: border-box !important;
-    grid-column: 1 / -1 !important;
-  }
-
-  /* 3. Den inneren Produkt-Info-Panel innerhalb dieses Beschreibungs-Blocks */
-  product-info#ProductMediaInfo-template--24497707811152__main .product__info-container.product__info-panel {
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    padding-left: var(--page-width-spacing, 2rem) !important;
-    padding-right: var(--page-width-spacing, 2rem) !important;
-  }
-
-  /* 4. Den direkten Container des Produkttextes selbst */
-  product-info#ProductMediaInfo-template--24497707811152__main .content-truncator__content.product__description.rte {
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
-
-  /* 5. Die inneren "sqrallwaysboxed" Container des Textes */
-  product-info#ProductMediaInfo-template--24497707811152__main .sqrallwaysboxed {
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
-
-}
-/* Angepasste CSS-Regeln für Ignite Theme: Produktbeschreibung volle Breite
-   HINWEIS: Diese Version verwendet allgemeine Klassen anstelle von spezifischen IDs */
-@media screen and (min-width: 750px) {
-
-  /* 1. Den äußeren Container der Produktbeschreibung ansprechen */
-  .product__media-submedia-wrapper.product__info-container.block {
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    float: none !important;
-    clear: both !important;
-    margin-top: 50px !important;
-    box-sizing: border-box !important;
-    grid-column: 1 / -1 !important;
-  }
-
-  /* 2. Den inneren Produkt-Info-Panel */
-  .product__media-submedia-wrapper .product__info-container.product__info-panel {
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    padding-left: var(--page-width-spacing, 2rem) !important;
-    padding-right: var(--page-width-spacing, 2rem) !important;
-  }
-
-  /* 3. Den direkten Container des Produkttextes selbst */
-  .product__description.rte {
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
-
-  /* 4. Die inneren "sqrallwaysboxed" Container des Textes */
-  .product__media-submedia-wrapper .sqrallwaysboxed {
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
-/* ----------------------------- */
-/* ----------------------------- */
-/* Tabellen-Styling Ignite Theme */
-/* ----------------------------- */
-
-/* Basis für alle Tabellen */
-table.paragraphtable {
-  width: 100% !important;
-  border-collapse: collapse;
-  font-size: 16px;
-  margin-bottom: 1.5rem;
-}
-
-/* Zellen */
-table.paragraphtable th,
-table.paragraphtable td {
-  border: 1px solid #ccc;
-  padding: 8px;
-  text-align: left;
-  vertical-align: top;
-  word-wrap: break-word;
-  overflow-wrap: anywhere;
-}
-
-table.paragraphtable p { margin: 0; }
-
-/* ========== 2 Spalten: technische Daten → 50/50 ========== */
-table.paragraphtable.spec-table { table-layout: fixed; }
-table.paragraphtable.spec-table.cols-2 td:nth-child(1),
-table.paragraphtable.spec-table.cols-2 th:nth-child(1),
-table.paragraphtable.spec-table.cols-2 td:nth-child(2),
-table.paragraphtable.spec-table.cols-2 th:nth-child(2) { width: 50% !important; }
-
-/* ========== Mehrspaltige Listen: gleichmäßig verteilen ========== */
-table.paragraphtable.list-table { table-layout: fixed; }
-
-/* 3 Spalten */
-table.paragraphtable.list-table.cols-3 td,
-table.paragraphtable.list-table.cols-3 th { width: 33.3333% !important; }
-
-/* 4 Spalten */
-table.paragraphtable.list-table.cols-4 td,
-table.paragraphtable.list-table.cols-4 th { width: 25% !important; }
-
-/* 5 Spalten */
-table.paragraphtable.list-table.cols-5 td,
-table.paragraphtable.list-table.cols-5 th { width: 20% !important; }
-
-/* 6 Spalten */
-table.paragraphtable.list-table.cols-6 td,
-table.paragraphtable.list-table.cols-6 th { width: 16.6667% !important; }
-
-/* Nur für Produkt-Info Tabellen */
-.product-info-section {
-  margin-bottom: 2rem;
-}
-
-.product-info-section h2 {
-  text-align: left;   /* Titel linksbündig */
-  margin-bottom: 1rem;
-}
-
-.product-info-section .table-container {
-  overflow-x: auto; /* falls Tabelle breiter als Bildschirm */
-}
-
-/* Tabellen-Styling */
-.product-info-section .product-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 15px;
-  table-layout: fixed; /* gleiche Spaltenbreite */
-}
-
-.product-info-section .product-table th,
-.product-info-section .product-table td {
-  border: 1px solid #ccc;
-  padding: 8px;
-  text-align: left;
-  vertical-align: top;
-  word-wrap: break-word;
-}
-
-/* Kopfzeile */
-.product-info-section .product-table thead th {
-  background: #f8f8f8;
-  font-weight: 600;
-}
-
-/* Gleichmäßige Spaltenbreiten je nach Anzahl */
-.product-info-section .product-table.cols-2 th,
-.product-info-section .product-table.cols-2 td { width: 50%; }
-
-.product-info-section .product-table.cols-3 th,
-.product-info-section .product-table.cols-3 td { width: 33.333%; }
-
-.product-info-section .product-table.cols-4 th,
-.product-info-section .product-table.cols-4 td { width: 25%; }
-
-.product-info-section .product-table.cols-5 th,
-.product-info-section .product-table.cols-5 td { width: 20%; }
-
-.product-info-section .product-table.cols-6 th,
-.product-info-section .product-table.cols-6 td { width: 16.666%; }
-
-/* Häkchen-Symbole mit CSS generieren */
-.product-table td.check-vorderachse:not(:empty)::before,
-.product-table td.check-hinterachse:not(:empty)::before {
-  content: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 64.00 64.00" xml:space="preserve"><path fill="green" d="M 22.1823,43.9663L 9.29537,31.0794L 5.00024,35.376L 22.1823,52.5565L 59.0002,15.7386L 54.7036,11.4434L 22.1823,43.9663 Z"></path></svg>');
-  display: block;
-  text-align: center;
-}
-
-/* Accordion Styling nur für die Hersteller-Zeilen */
-.product-info-section details summary {
-  display: block;
-  font-weight: 600;
-  text-align: left;
-  padding: 8px 12px;
-  background: #f9f9f9;       /* wie Tabellenkopf */
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  cursor: pointer;
-  margin-bottom: 6px;
-}
-
-/* Hover-Effekt */
-.product-info-section details summary:hover {
-  background: #ececec;
-}
-
-/* Wenn geöffnet */
-.product-info-section details[open] summary {
-  background: #dfe9f7;
-}
-
-/* Abstand zwischen den Hersteller-Boxen */
-.product-info-section details:not(:last-of-type) {
-  margin-bottom: 1rem; /* ca. 16px */
-}
-
-/* Extra-Abstand nur wenn ein Hersteller geöffnet ist */
-.product-info-section details[open] .table-container {
-  margin-bottom: 1.5rem; /* z. B. 24px */
+/* Time of day visibility */
+html.its-morning .hidden-morning,
+html.its-afternoon .hidden-afternoon,
+html.its-evening .hidden-evening,
+html.its-night .hidden-night {
+  display: none !important;
 }

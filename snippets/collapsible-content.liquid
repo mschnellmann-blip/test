@@ -57,7 +57,7 @@
     endif
   -%}
 
-  <div class="section__inner {{ section.settings.line_separator }} {{ section.settings.top_padding }} {{ section.settings.bottom_padding }} gradient color-{{ section.settings.section_color_scheme }} {{ section.settings.visibility }}">
+  <div class="section__inner {{ section.settings.line_separator }} {{ section.settings.top_padding }} {{ section.settings.bottom_padding }} gradient color-{{ section.settings.section_color_scheme }} {{ section.settings.visibility }} {%- render 'class-time-of-day-to-show' -%}">
     {% capture header_content %}
       {%- if section.settings.button_label != blank or section.settings.show_search_box -%}
         {% capture additional %}

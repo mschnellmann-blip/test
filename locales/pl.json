@@ -398,7 +398,9 @@
         "no_rates": "Nie wysyłamy do tego miejsca docelowego.",
         "single_rate": "Jest jedna stawka wysyłki:",
         "multiple_rates": "Istnieje wiele stawek przesyłki:",
-        "error": "Proszę dostosować następujące elementy:"
+        "error": "Proszę dostosować następujące elementy:",
+        "street_address": "Adres ulicy",
+        "city": "Miasto"
       }
     },
     "footer": {
@@ -493,6 +495,9 @@
     "compare": {
       "product_page_link": "Dowiedz się więcej",
       "buy": "Kup"
+    },
+    "contact": {
+      "date_is_in_past": "Nie możesz wybrać daty z przeszłości."
     }
   },
   "localization": {

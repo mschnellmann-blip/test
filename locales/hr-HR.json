@@ -388,7 +388,9 @@
         "no_rates": "Ne šaljemo na ovu odredišnu adresu.",
         "single_rate": "Postoji jedna cijena dostave:",
         "multiple_rates": "Postoje više cijena dostave:",
-        "error": "Molimo prilagodite sljedeće:"
+        "error": "Molimo prilagodite sljedeće:",
+        "street_address": "Adresa",
+        "city": "Grad"
       }
     },
     "footer": {
@@ -481,6 +483,9 @@
     "compare": {
       "product_page_link": "Saznajte više",
       "buy": "Kupi"
+    },
+    "contact": {
+      "date_is_in_past": "Ne možete odabrati prošli datum."
     }
   },
   "localization": {

@@ -99,7 +99,7 @@
             {%- if availability.available -%}
               {%- render 'icon', icon: 'check_mark_circle', size: 16 -%}
               {{ 'products.product.pickup_availability.pick_up_available' | t }},
-              {{ availability.pick_up_time | downcase }}
+              {{ availability.pick_up_time }}
             {%- endif -%}
           </p>
         </li>

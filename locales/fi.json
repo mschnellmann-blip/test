@@ -378,7 +378,9 @@
         "no_rates": "Emme toimita tähän määränpäähän.",
         "single_rate": "Yksi toimitusmaksu:",
         "multiple_rates": "Useita toimitusmaksuja:",
-        "error": "Ole hyvä ja säädä seuraavaa:"
+        "error": "Ole hyvä ja säädä seuraavaa:",
+        "street_address": "Katuosoite",
+        "city": "Kaupunki"
       }
     },
     "footer": {
@@ -469,6 +471,9 @@
     "compare": {
       "product_page_link": "Lue lisää",
       "buy": "Osta"
+    },
+    "contact": {
+      "date_is_in_past": "Et voi valita menneisyyden päivää."
     }
   },
   "localization": {

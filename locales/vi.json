@@ -378,7 +378,9 @@
         "no_rates": "Chúng tôi không gửi hàng đến địa chỉ này.",
         "single_rate": "Có một mức phí vận chuyển:",
         "multiple_rates": "Có nhiều mức phí vận chuyển khác nhau:",
-        "error": "Vui lòng điều chỉnh những mục sau:"
+        "error": "Vui lòng điều chỉnh những mục sau:",
+        "street_address": "Địa chỉ",
+        "city": "Thành phố"
       }
     },
     "footer": {
@@ -469,6 +471,9 @@
     "compare": {
       "product_page_link": "Học thêm",
       "buy": "Mua"
+    },
+    "contact": {
+      "date_is_in_past": "Bạn không thể chọn một ngày trong quá khứ."
     }
   },
   "localization": {

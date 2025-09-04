@@ -88,6 +88,7 @@ body:has(.sticky-cta) .section-image-hotspots:not(:has(.hotspot--visible)) {
     position: sticky;
     top: calc(var(--header-height-live, 0px) - 1px + calc(var(--spacing-section) * .5));
     z-index: 2;
+    transition: top 0.3s;
   }
 
   .section-featured-product .product__column-sticky {
@@ -1791,4 +1792,14 @@ a.product__text {
     border-top: 1px var(--line-border-style) var(--line-border-color);
     border-left: 0;
   }
+}
+
+/* Visibility by variant */
+.product[data-variant-status='in-stock'] .visible-variant_out_of_stock,
+.product[data-variant-status='in-stock'] .visible-variant_unavailable,
+.product[data-variant-status='out-of-stock'] .visible-variant_in_stock,
+.product[data-variant-status='out-of-stock'] .visible-variant_unavailable,
+.product[data-variant-status='unavailable'] .visible-variant_in_stock,
+.product[data-variant-status='unavailable'] .visible-variant_out_of_stock {
+  display: none !important;
 }

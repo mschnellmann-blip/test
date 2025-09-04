@@ -67,7 +67,7 @@
     endif
   -%}
 
-  <div class="color-{{ section.settings.color_scheme }} isolate gradient {{ section.settings.line_separator }} {{ section.settings.visibility }}">
+  <div class="color-{{ section.settings.color_scheme }} isolate gradient {{ section.settings.line_separator }} {{ section.settings.visibility }} {%- render 'class-time-of-day-to-show' -%}">
 
     <slideshow-component
       class="slider-mobile-gutter
@@ -447,7 +447,7 @@
         },
         {
           "value": "custom",
-          "label": "Custom (set below)"
+          "label": "Custom"
         }
       ],
       "default": "landscape_wide",
@@ -456,6 +456,7 @@
     {
       "type": "range",
       "id": "desktop_section_height",
+      "visible_if": "{{ section.settings.image_ratio == 'custom' }}",
       "min": 200,
       "max": 1000,
       "step": 10,
@@ -466,6 +467,7 @@
     {
       "type": "range",
       "id": "mobile_section_height",
+      "visible_if": "{{ section.settings.image_ratio == 'custom' }}",
       "min": 100,
       "max": 800,
       "step": 20,
@@ -536,6 +538,13 @@
     {
       "type": "header",
       "content": "Advanced"
+    },
+    {
+      "type": "text",
+      "id": "accessibility_info",
+      "label": "Slideshow description",
+      "info": "Describe the slideshow for customers using screen readers.",
+      "default": "Slideshow about our brand"
     },
     {
       "type": "select",
@@ -621,13 +630,48 @@
       "info": "Lots of hidden content could be harmful for SEO.",
       "label": "Show on"
     },
-    {
-      "type": "text",
-      "id": "accessibility_info",
-      "label": "Slideshow description",
-      "info": "Describe the slideshow for customers using screen readers.",
-      "default": "Slideshow about our brand"
-    }
+    
+  {
+    "type": "checkbox",
+    "id": "show_at_specific_time_of_day",
+    "default": false,
+    "label": "Only show at specific times of the day",
+    "info": "Uses the customers' local time. Always shows in Theme Editor."
+  },
+  {
+    "type": "paragraph",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "content": "Lots of hidden content could be harmful for SEO. Don't overuse this."
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_morning",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the morning (5am - 12pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_afternoon",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the afternoon (12pm - 5pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_evening",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the evening (5pm - 9pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_night",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show at night (9pm - 5am)"
+  }
+
   ],
   "blocks": [
     {
@@ -960,7 +1004,7 @@
       },
       {
         "value": "glow_pulsating",
-        "label": "Glow - Pulsating accent color"
+        "label": "Glow - Pulsating accent color (desktop only)"
       }
     ],
     "info": "The colors above can be set in the color schemes. 'Outline' may not work with all fonts.",
@@ -971,6 +1015,14 @@
     "type": "select",
     "id": "heading_size",
     "options": [
+      {
+        "value": "h6",
+        "label": "3XS"
+      },
+      {
+        "value": "h5",
+        "label": "2XS"
+      },
       {
         "value": "h4",
         "label": "XS"
@@ -997,7 +1049,7 @@
       },
       {
         "value": "custom",
-        "label": "Custom (set below)"
+        "label": "Custom"
       }
     ],
     "default": "h3",
@@ -1006,6 +1058,7 @@
   {
     "type": "range",
     "id": "heading_size_custom",
+    "visible_if": "{{ block.settings.heading_size == 'custom' }}",
     "min": 1,
     "max": 9,
     "step": 0.2,
@@ -1016,6 +1069,7 @@
   {
     "type": "range",
     "id": "heading_line_height_custom",
+    "visible_if": "{{ block.settings.heading_size == 'custom' }}",
     "min": 0.4,
     "max": 2,
     "step": 0.1,
@@ -1038,6 +1092,10 @@
       {
         "value": "h3",
         "label": "H3"
+      },
+      {
+        "value": "h4",
+        "label": "H4"
       }
     ],
     "default": "h2",

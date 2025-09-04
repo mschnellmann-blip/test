@@ -1,5 +1,5 @@
 {%- comment -%}theme-check-disable SchemaJsonFormat{%- endcomment -%}
-<div class="color-{{ section.settings.color_scheme }} gradient {{ section.settings.visibility }}">
+<div class="color-{{ section.settings.color_scheme }} gradient bg-scroll {{ section.settings.visibility }} {%- render 'class-time-of-day-to-show' -%}">
   <div class="{% unless section.settings.full_width %} page-width{% endunless %}"
    style="padding-top: {{ section.settings.spacing_top }}rem; padding-bottom: {{ section.settings.spacing_bottom }}rem;"
   >
@@ -98,7 +98,49 @@
       ],
       "default": "",
       "label": "Show on"
-    }
+    },
+    
+  {
+    "type": "checkbox",
+    "id": "show_at_specific_time_of_day",
+    "default": false,
+    "label": "Only show at specific times of the day",
+    "info": "Uses the customers' local time. Always shows in Theme Editor."
+  },
+  {
+    "type": "paragraph",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "content": "Lots of hidden content could be harmful for SEO. Don't overuse this."
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_morning",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the morning (5am - 12pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_afternoon",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the afternoon (12pm - 5pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_evening",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the evening (5pm - 9pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_night",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show at night (9pm - 5am)"
+  }
+
   ],
   "presets": [
     {

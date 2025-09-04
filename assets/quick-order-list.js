@@ -206,6 +206,7 @@ if (!customElements.get('quick-order-list')) {
           fetch(url)
             .then((response) => response.text())
             .then((responseText) => {
+              responseText = responseText.replace(/<template\b[^>]*>|<\/template>/g, '');
               const html = new DOMParser().parseFromString(responseText, 'text/html');
               const sourceQty = html.querySelector(`#${this.quickOrderListId}`);
               if (sourceQty) {

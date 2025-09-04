@@ -46,7 +46,7 @@
     endif
   -%}
 
-  <div class="multicolumn color-{{ section.settings.color_scheme }} gradient {{ section.settings.line_separator }} {{ section.settings.visibility }}">
+  <div class="multicolumn color-{{ section.settings.color_scheme }} gradient {{ section.settings.line_separator }} {{ section.settings.visibility }} {%- render 'class-time-of-day-to-show' -%}">
     <div
       class="section__inner isolate
         {% unless section.settings.full_width_section == false %}{{ section.settings.top_padding }} {{ section.settings.bottom_padding }}{% endunless %}

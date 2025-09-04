@@ -5,7 +5,7 @@
 }
 
 .multicolumn-list__item--empty {
-  display: none;
+  display: list-item;
 }
 
 .multicolumn-list .multicolumn-card__heading {
@@ -64,12 +64,6 @@
 .multicolumn-card__info .icon-wrap {
   margin-left: 0.8rem;
   white-space: nowrap;
-}
-
-@media screen and (min-width: 990px) {
-  .multicolumn-list__item--empty {
-    display: list-item;
-  }
 }
 
 .section-stats .mb--icon-container {

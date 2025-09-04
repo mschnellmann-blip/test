@@ -20,7 +20,7 @@
   assign contact_form_id = section.id | append: '-contact'
 -%}
 
-<div class="section__inner {{ section.settings.line_separator }} {{ section.settings.top_padding }} {{ section.settings.bottom_padding }} gradient color-{{ section.settings.section_color_scheme }} {{ section.settings.visibility }}">
+<div class="section__inner {{ section.settings.line_separator }} {{ section.settings.top_padding }} {{ section.settings.bottom_padding }} gradient color-{{ section.settings.section_color_scheme }} {{ section.settings.visibility }} {%- render 'class-time-of-day-to-show' -%}">
   {% capture header_content %}
     {%- if section.settings.button_label != blank -%}
       {% capture additional_button %}
@@ -182,7 +182,7 @@
                         {%- case block.type -%}
                           {%- when 'name' -%}
                             <input type="text"
-                                   id="{{ contact_form_id }}-{{ field_name | handleize }}"
+                                   id="{{ contact_form_id }}-{{ block.id }}"
                                    class="field__input"
                                    name="contact[{{ field_name }}]"
                                    autocomplete="name"
@@ -193,7 +193,7 @@
                                   aria-required="true"
                                 {%- endif %}
                             >
-                            <label class="field__label" for="{{ contact_form_id }}-{{ field_name | handleize }}">
+                            <label class="field__label" for="{{ contact_form_id }}-{{ block.id }}">
                               {{ field_name }}
                               {%- if block.settings.required -%}
                                 <span aria-hidden="true">*</span>
@@ -220,7 +220,7 @@
 
                           {%- when 'phone' -%}
                             <input type="tel"
-                                   id="{{ contact_form_id }}-{{ field_name | handleize }}"
+                                   id="{{ contact_form_id }}-{{ block.id }}"
                                    class="field__input"
                                    name="contact[{{ field_name }}]"
                                    pattern="[0-9\-]*"
@@ -232,7 +232,7 @@
                                 {%- endif %}
                                    placeholder="{{ field_name }}"
                             >
-                            <label class="field__label" for="{{ contact_form_id }}-{{ field_name | handleize }}">
+                            <label class="field__label" for="{{ contact_form_id }}-{{ block.id }}">
                               {{ field_name }}
                               {%- if block.settings.required -%}
                                 <span aria-hidden="true">*</span>
@@ -241,7 +241,7 @@
 
                           {%- when 'url' -%}
                             <input type="url"
-                                   id="{{ contact_form_id }}-{{ field_name | handleize }}"
+                                   id="{{ contact_form_id }}-{{ block.id }}"
                                    class="field__input"
                                    name="contact[{{ field_name }}]"
                                    value="{{ form[field_name] }}"
@@ -251,7 +251,7 @@
                                 {%- endif %}
                                    placeholder="{{ field_name }}"
                             >
-                            <label class="field__label" for="{{ contact_form_id }}-{{ field_name | handleize }}">
+                            <label class="field__label" for="{{ contact_form_id }}-{{ block.id }}">
                               {{ field_name }}
                               {%- if block.settings.required -%}
                                 <span aria-hidden="true">*</span>
@@ -259,26 +259,89 @@
                             </label>
 
                           {%- when 'date' -%}
-                            <input type="date"
-                                   id="{{ contact_form_id }}-{{ field_name | handleize }}"
+                            {%- liquid
+                              assign allowed_dates = ''
+                              assign error_messages_json = ''
+
+                              if block.settings.enable_validation
+                                if block.settings.can_pick_past == false
+                                  assign allowed_dates = allowed_dates | append: ',future_only'
+                                  assign message = 'sections.contact.date_is_in_past' | t
+                                  assign error_messages_json = error_messages_json | append: ',"future_only": "' | append: message | append: '"'
+                                endif
+                                if block.settings.validation_monday
+                                  assign allowed_dates = allowed_dates | append: ',monday'
+                                else
+                                  assign message = block.settings.validation_monday_error | escape
+                                  assign error_messages_json = error_messages_json | append: ',"monday": "' | append: message | append: '"'
+                                endif
+                                if block.settings.validation_tuesday
+                                  assign allowed_dates = allowed_dates | append: ',tuesday'
+                                else
+                                  assign message = block.settings.validation_tuesday_error | escape
+                                  assign error_messages_json = error_messages_json | append: ',"tuesday": "' | append: message | append: '"'
+                                endif
+                                if block.settings.validation_wednesday
+                                  assign allowed_dates = allowed_dates | append: ',wednesday'
+                                else
+                                  assign message = block.settings.validation_wednesday_error | escape
+                                  assign error_messages_json = error_messages_json | append: ',"wednesday": "' | append: message | append: '"'
+                                endif
+                                if block.settings.validation_thursday
+                                  assign allowed_dates = allowed_dates | append: ',thursday'
+                                else
+                                  assign message = block.settings.validation_thursday_error | escape
+                                  assign error_messages_json = error_messages_json | append: ',"thursday": "' | append: message | append: '"'
+                                endif
+                                if block.settings.validation_friday
+                                  assign allowed_dates = allowed_dates | append: ',friday'
+                                else
+                                  assign message = block.settings.validation_friday_error | escape
+                                  assign error_messages_json = error_messages_json | append: ',"friday": "' | append: message | append: '"'
+                                endif
+                                if block.settings.validation_saturday
+                                  assign allowed_dates = allowed_dates | append: ',saturday'
+                                else
+                                  assign message = block.settings.validation_saturday_error | escape
+                                  assign error_messages_json = error_messages_json | append: ',"saturday": "' | append: message | append: '"'
+                                endif
+                                if block.settings.validation_sunday
+                                  assign allowed_dates = allowed_dates | append: ',sunday'
+                                else
+                                  assign message = block.settings.validation_sunday_error | escape
+                                  assign error_messages_json = error_messages_json | append: ',"sunday": "' | append: message | append: '"'
+                                endif
+
+                                assign allowed_dates = allowed_dates | replace_first: ',', ''
+                                assign error_messages_json = error_messages_json | replace_first: ',', ''
+                              endif
+                            -%}
+
+                            <input type="date{% if block.settings.show_time %}time-local{% endif %}"
+                                   id="{{ contact_form_id }}-{{ block.id }}"
+                                   aria-describedby="{{ contact_form_id }}-{{ block.id }}_error"
                                    class="field__input"
                                    name="contact[{{ field_name }}]"
                                    value="{{ form[field_name] }}"
+                                   {% if block.settings.can_pick_past == false and block.settings.enable_validation == true %}min="{{ 'now' | date: '%Y-%m-%d' }}"{% endif %}
+                                   {% unless allowed_dates == blank %}data-allowed-dates="{{ allowed_dates }}"{% endunless %}
+                                   {% unless allowed_dates == blank %}data-json-error-messages='{ {{ error_messages_json }} }'{% endunless %}
                                 {%- if block.settings.required %}
                                   required
                                   aria-required="true"
                                 {%- endif %}
                                    placeholder="{{ field_name }}"
                             >
-                            <label class="field__label" for="{{ contact_form_id }}-{{ field_name | handleize }}">
+                            <label class="field__label" for="{{ contact_form_id }}-{{ block.id }}">
                               {{ field_name }}
                               {%- if block.settings.required -%}
                                 <span aria-hidden="true">*</span>
                               {%- endif -%}
                             </label>
+                            <lazy-script src="{{ 'date-validation.js' | asset_url }}" defer="defer"></lazy-script>
 
                           {%- when 'textarea' -%}
-                            <textarea id="{{ contact_form_id }}-{{ field_name | handleize }}"
+                            <textarea id="{{ contact_form_id }}-{{ block.id }}"
                                   class="text-area field__input"
                                   name="contact[{{ field_name }}]"
                                   rows="10"
@@ -289,7 +352,7 @@
                                 {%- endif %}>
                             {{- form[field_name] -}}
                           </textarea>
-                          <label class="form__label field__label" for="{{ contact_form_id }}-{{ field_name | handleize }}">
+                          <label class="form__label field__label" for="{{ contact_form_id }}-{{ block.id }}">
                             {{ field_name }}
                             {%- if block.settings.required -%}
                               <span aria-hidden="true">*</span>
@@ -299,7 +362,7 @@
                           {%- when 'custom_text' -%}
                             {%- if block.settings.title != blank -%}
                               <input type="text"
-                                     id="{{ contact_form_id }}-{{ field_name | handleize }}"
+                                     id="{{ contact_form_id }}-{{ block.id }}"
                                      class="field__input"
                                      name="contact[{{ field_name }}]"
                                      value="{{ form[field_name] }}"
@@ -309,7 +372,7 @@
                                   {%- endif %}
                                      placeholder="{{ field_name }}"
                               >
-                              <label class="field__label" for="{{ contact_form_id }}-{{ field_name | handleize }}">
+                              <label class="field__label" for="{{ contact_form_id }}-{{ block.id }}">
                                 {{- field_name -}}
                                 {%- if block.settings.required -%}
                                   <span aria-hidden="true">*</span>
@@ -322,7 +385,7 @@
                               {%- assign options = block.settings.options | newline_to_br | strip_newlines | split: '<br />' -%}
                               <select class="styled-select select__select"
                                       name="contact[{{ field_name }}]"
-                                      id="{{ contact_form_id }}-{{ field_name | handleize }}"
+                                      id="{{ contact_form_id }}-{{ block.id }}"
                                   {%- if block.settings.required %}
                                     aria-required="true"
                                     required
@@ -341,7 +404,7 @@
                               </select>
                               {% render 'icon-caret' %}
 
-                              <label class="visually-hidden" for="{{ contact_form_id }}-{{ field_name | handleize }}">
+                              <label class="visually-hidden" for="{{ contact_form_id }}-{{ block.id }}">
                                 {{- field_name -}}
                               </label>
                             {%- endif -%}
@@ -350,9 +413,9 @@
                             {% if block.settings.required == false %}
                               <input type="hidden" name="contact[{{ field_name }}]" value="{{ block.settings.false_value | escape }}">
                             {% endif %}
-                            <input type="checkbox" id="{{ contact_form_id }}-{{ field_name | handleize }}" class="field__checkbox" name="contact[{{ field_name }}]" value="{{ block.settings.true_value | escape }}"
+                            <input type="checkbox" id="{{ contact_form_id }}-{{ block.id }}" class="field__checkbox" name="contact[{{ field_name }}]" value="{{ block.settings.true_value | escape }}"
                               {% if block.settings.required %} required {% if block.settings.error_message != blank %}oninvalid='this.setCustomValidity("{{ block.settings.error_message }}")' onchange="this.setCustomValidity('')"{% endif %}{% endif %}>
-                            <label for="{{ contact_form_id }}-{{ field_name | handleize }}" class="flex items-center">
+                            <label for="{{ contact_form_id }}-{{ block.id }}" class="flex items-center">
                               {{- field_name -}}
                             </label>
 
@@ -364,13 +427,22 @@
                           <p class="m-0 opacity-60 rte">{{ block.settings.tip }}</p>
                         </div>
                       {%- endif -%}
+
+                      {%- if block.type == 'date' and block.settings.enable_validation -%}
+                        <div class="mt-1 form__error hidden" id="{{ contact_form_id }}-{{ block.id }}_error" role="alert">
+                          <p class="form__message gap-05 m-0">
+                            {% render 'icon-error' %}
+                            <span></span>
+                          </p>
+                        </div>
+                      {%- endif -%}
                     </div>
                   {%- endif -%}
                 {%- endfor -%}
 
                 <div class="grid-span-2">
                   <button type="submit" class="button">
-                    {{ 'templates.contact.form.send' | t }}
+                    {% if section.settings.submit_button_text != blank %}{{ section.settings.submit_button_text }}{% else %}{{ 'templates.contact.form.send' | t }}{% endif %}
                   </button>
 
                   {% if section.settings.show_standard_success_message and form.posted_successfully? or preview_success %}
@@ -413,6 +485,12 @@
       "default": true,
       "label": "Show standard success message",
       "info": "You can add custom success messages by adding \"Heading\" or \"Text\" blocks, and choosing to show them only once the form has been submitted."
+    },
+    {
+      "type": "text",
+      "id": "submit_button_text",
+      "label": "Submit button text",
+      "info": "Leave empty to use the standard theme translation."
     },
     {
       "type": "header",
@@ -658,6 +736,7 @@
   {
     "type": "select",
     "id": "italic_convert",
+    "visible_if": "{{ section.settings.title != blank }}",
     "options": [
       {
         "value": "",
@@ -693,7 +772,7 @@
       },
       {
         "value": "glow_pulsating",
-        "label": "Glow - Pulsating accent color"
+        "label": "Glow - Pulsating accent color (desktop only)"
       }
     ],
     "info": "The colors above can be set in the color schemes. 'Outline' may not work with all fonts.",
@@ -703,6 +782,7 @@
   {
     "type": "select",
     "id": "heading_size",
+    "visible_if": "{{ section.settings.title != blank }}",
     "options": [
       {
         "value": "h4",
@@ -743,6 +823,7 @@
   {
     "type": "select",
     "id": "text_size",
+    "visible_if": "{{ section.settings.text != blank }}",
     "options": [
       {
         "value": "t6",
@@ -989,6 +1070,48 @@
       "info": "Lots of hidden content could be harmful for SEO.",
       "label": "Show on"
     },
+    
+  {
+    "type": "checkbox",
+    "id": "show_at_specific_time_of_day",
+    "default": false,
+    "label": "Only show at specific times of the day",
+    "info": "Uses the customers' local time. Always shows in Theme Editor."
+  },
+  {
+    "type": "paragraph",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "content": "Lots of hidden content could be harmful for SEO. Don't overuse this."
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_morning",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the morning (5am - 12pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_afternoon",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the afternoon (12pm - 5pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_evening",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the evening (5pm - 9pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_night",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show at night (9pm - 5am)"
+  }
+,
     {
       "type": "select",
       "id": "heading_tag",
@@ -1021,7 +1144,7 @@
           "type": "text",
           "id": "title",
           "label": "Label",
-          "info": "Must not be the same as any other form labels.",
+          "info": "Mandatory. Must not be the same as any other form labels.",
           "default": "Name"
         },
         {
@@ -1056,7 +1179,7 @@
           "type": "text",
           "id": "title",
           "label": "Label",
-          "info": "Must not be the same as any other form labels.",
+          "info": "Mandatory. Must not be the same as any other form labels.",
           "default": "Email"
         },
         {
@@ -1080,7 +1203,7 @@
           "type": "text",
           "id": "title",
           "label": "Label",
-          "info": "Must not be the same as any other form labels.",
+          "info": "Mandatory. Must not be the same as any other form labels.",
           "default": "Phone"
         },
         {
@@ -1110,7 +1233,7 @@
           "type": "text",
           "id": "title",
           "label": "Label",
-          "info": "Must not be the same as any other form labels.",
+          "info": "Mandatory. Must not be the same as any other form labels.",
           "default": "URL"
         },
         {
@@ -1140,7 +1263,7 @@
           "type": "text",
           "id": "title",
           "label": "Label",
-          "info": "Must not be the same as any other form labels.",
+          "info": "Mandatory. Must not be the same as any other form labels.",
           "default": "Date"
         },
         {
@@ -1155,10 +1278,160 @@
           "default": false
         },
         {
+          "type": "header",
+          "content": "Validation"
+        },
+        {
           "type": "checkbox",
           "id": "required",
           "label": "Mandatory",
           "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_time",
+          "label": "Allow time to be selected",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_validation",
+          "label": "Only allow certain days to be picked",
+          "info": "The built-in browser date picker doesn't support disabling specific days. Validation will occur after the user selects a date.",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "can_pick_past",
+          "visible_if": "{{ block.settings.enable_validation }}",
+          "label": "Days in the past can be picked",
+          "default": true
+        },
+        {
+          "type": "header",
+          "content": "Validation - Mondays"
+        },
+        {
+          "type": "checkbox",
+          "id": "validation_monday",
+          "visible_if": "{{ block.settings.enable_validation }}",
+          "label": "Mondays can be picked",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "validation_monday_error",
+          "visible_if": "{{ block.settings.validation_monday == false and block.settings.enable_validation }}",
+          "label": "Error message",
+          "default": "Sorry, you can't pick Mondays."
+        },
+        {
+          "type": "header",
+          "content": "Validation - Tuesdays"
+        },
+        {
+          "type": "checkbox",
+          "id": "validation_tuesday",
+          "visible_if": "{{ block.settings.enable_validation }}",
+          "label": "Tuesdays can be picked",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "validation_tuesday_error",
+          "visible_if": "{{ block.settings.validation_tuesday == false and block.settings.enable_validation }}",
+          "label": "Error message",
+          "default": "Sorry, you can't pick Tuesdays."
+        },
+        {
+          "type": "header",
+          "content": "Validation - Wednesdays"
+        },
+        {
+          "type": "checkbox",
+          "id": "validation_wednesday",
+          "visible_if": "{{ block.settings.enable_validation }}",
+          "label": "Wednesdays can be picked",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "validation_wednesday_error",
+          "visible_if": "{{ block.settings.validation_wednesday == false and block.settings.enable_validation }}",
+          "label": "Error message",
+          "default": "Sorry, you can't pick Wednesdays."
+        },
+        {
+          "type": "header",
+          "content": "Validation - Thursdays"
+        },
+        {
+          "type": "checkbox",
+          "id": "validation_thursday",
+          "visible_if": "{{ block.settings.enable_validation }}",
+          "label": "Thursdays can be picked",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "validation_thursday_error",
+          "visible_if": "{{ block.settings.validation_thursday == false and block.settings.enable_validation }}",
+          "label": "Error message",
+          "default": "Sorry, you can't pick Thursdays."
+        },
+        {
+          "type": "header",
+          "content": "Validation - Fridays"
+        },
+        {
+          "type": "checkbox",
+          "id": "validation_friday",
+          "visible_if": "{{ block.settings.enable_validation }}",
+          "label": "Fridays can be picked",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "validation_friday_error",
+          "visible_if": "{{ block.settings.validation_friday == false and block.settings.enable_validation }}",
+          "label": "Error message",
+          "default": "Sorry, you can't pick Fridays."
+        },
+        {
+          "type": "header",
+          "content": "Validation - Saturdays"
+        },
+        {
+          "type": "checkbox",
+          "id": "validation_saturday",
+          "visible_if": "{{ block.settings.enable_validation }}",
+          "label": "Saturdays can be picked",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "validation_saturday_error",
+          "visible_if": "{{ block.settings.validation_saturday == false and block.settings.enable_validation }}",
+          "label": "Error message",
+          "default": "Sorry, you can't pick Saturdays."
+        },
+        {
+          "type": "header",
+          "content": "Validation - Sundays"
+        },
+        {
+          "type": "checkbox",
+          "id": "validation_sunday",
+          "visible_if": "{{ block.settings.enable_validation }}",
+          "label": "Sundays can be picked",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "validation_sunday_error",
+          "visible_if": "{{ block.settings.validation_sunday == false and block.settings.enable_validation }}",
+          "label": "Error message",
+          "default": "Sorry, you can't pick Sundays."
         }
       ]
     },
@@ -1170,7 +1443,7 @@
           "type": "text",
           "id": "title",
           "label": "Label",
-          "info": "Must not be the same as any other form labels.",
+          "info": "Mandatory. Must not be the same as any other form labels.",
           "default": "Message"
         },
         {
@@ -1200,7 +1473,7 @@
           "type": "text",
           "id": "title",
           "label": "Label",
-          "info": "Must not be the same as any other form labels.",
+          "info": "Mandatory. Must not be the same as any other form labels.",
           "default": "Text input"
         },
         {
@@ -1230,7 +1503,7 @@
           "type": "text",
           "id": "title",
           "label": "Label",
-          "info": "Must not be the same as any other form labels.",
+          "info": "Mandatory. Must not be the same as any other form labels.",
           "default": "Dropdown"
         },
         {
@@ -1267,7 +1540,7 @@
           "type": "text",
           "id": "title",
           "label": "Label",
-          "info": "Must not be the same as any other form labels.",
+          "info": "Mandatory. Must not be the same as any other form labels.",
           "default": "Checkbox"
         },
         {
@@ -1323,7 +1596,7 @@
           "type": "text",
           "id": "title",
           "label": "Label",
-          "info": "Must not be the same as any other form labels.",
+          "info": "Mandatory. Must not be the same as any other form labels.",
           "default": "Hidden field"
         },
         {
@@ -1404,7 +1677,7 @@
       },
       {
         "value": "glow_pulsating",
-        "label": "Glow - Pulsating accent color"
+        "label": "Glow - Pulsating accent color (desktop only)"
       }
     ],
     "info": "The colors above can be set in the color schemes. 'Outline' may not work with all fonts.",
@@ -1415,6 +1688,14 @@
     "type": "select",
     "id": "heading_size",
     "options": [
+      {
+        "value": "h6",
+        "label": "3XS"
+      },
+      {
+        "value": "h5",
+        "label": "2XS"
+      },
       {
         "value": "h4",
         "label": "XS"
@@ -1441,7 +1722,7 @@
       },
       {
         "value": "custom",
-        "label": "Custom (set below)"
+        "label": "Custom"
       }
     ],
     "default": "h3",
@@ -1450,6 +1731,7 @@
   {
     "type": "range",
     "id": "heading_size_custom",
+    "visible_if": "{{ block.settings.heading_size == 'custom' }}",
     "min": 1,
     "max": 9,
     "step": 0.2,
@@ -1460,6 +1742,7 @@
   {
     "type": "range",
     "id": "heading_line_height_custom",
+    "visible_if": "{{ block.settings.heading_size == 'custom' }}",
     "min": 0.4,
     "max": 2,
     "step": 0.1,
@@ -1482,6 +1765,10 @@
       {
         "value": "h3",
         "label": "H3"
+      },
+      {
+        "value": "h4",
+        "label": "H4"
       }
     ],
     "default": "h2",
@@ -1611,7 +1898,7 @@
       }
     ],
     "default": "both",
-    "label": "Device visibility"
+    "label": "Show on"
   },
   {
     "type": "color",

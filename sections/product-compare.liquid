@@ -24,7 +24,7 @@
 {%- endif -%}
 
 <product-compare
-    class="{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %} {{ section.settings.visibility }}"
+    class="{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %} {{ section.settings.visibility }} {%- render 'class-time-of-day-to-show' -%}"
     data-search-url="{{ routes.search_url }}?section_id={{ section.id }}&type=product"
     data-products="{{ section.settings.products | map: 'id' | join: ',' }}"
     data-compare-is-loading="{% if request.design_mode and section.settings.products == empty %}false{% else %}true{% endif %}"
@@ -258,6 +258,7 @@
   {
     "type": "select",
     "id": "italic_convert",
+    "visible_if": "{{ section.settings.title != blank }}",
     "options": [
       {
         "value": "",
@@ -293,7 +294,7 @@
       },
       {
         "value": "glow_pulsating",
-        "label": "Glow - Pulsating accent color"
+        "label": "Glow - Pulsating accent color (desktop only)"
       }
     ],
     "info": "The colors above can be set in the color schemes. 'Outline' may not work with all fonts.",
@@ -303,6 +304,7 @@
   {
     "type": "select",
     "id": "heading_size",
+    "visible_if": "{{ section.settings.title != blank }}",
     "options": [
       {
         "value": "h4",
@@ -343,6 +345,7 @@
   {
     "type": "select",
     "id": "text_size",
+    "visible_if": "{{ section.settings.text != blank }}",
     "options": [
       {
         "value": "t6",
@@ -390,17 +393,20 @@
     {
       "type": "url",
       "id": "view_all_link",
+      "visible_if": "{{ section.settings.show_view_all_link }}",
       "label": "View more link"
     },
     {
       "type": "text",
       "id": "view_all_text",
+      "visible_if": "{{ section.settings.show_view_all_link }}",
       "default": "View more",
       "label": "View more text"
     },
     {
       "type": "select",
       "id": "view_all_text_size",
+      "visible_if": "{{ section.settings.show_view_all_link }}",
       "options": [
         {
           "value": "t6",
@@ -561,6 +567,48 @@
       "info": "Lots of hidden content could be harmful for SEO.",
       "label": "Show on"
     },
+    
+  {
+    "type": "checkbox",
+    "id": "show_at_specific_time_of_day",
+    "default": false,
+    "label": "Only show at specific times of the day",
+    "info": "Uses the customers' local time. Always shows in Theme Editor."
+  },
+  {
+    "type": "paragraph",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "content": "Lots of hidden content could be harmful for SEO. Don't overuse this."
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_morning",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the morning (5am - 12pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_afternoon",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the afternoon (12pm - 5pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_evening",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the evening (5pm - 9pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_night",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show at night (9pm - 5am)"
+  }
+,
     {
       "type": "select",
       "id": "heading_tag",
@@ -973,7 +1021,7 @@
             }
           ],
           "default": "",
-          "label": "Device visibility"
+          "label": "Show on"
         }
       ]
     },
@@ -1165,7 +1213,7 @@
             }
           ],
           "default": "",
-          "label": "Device visibility"
+          "label": "Show on"
         }
       ]
     },
@@ -1339,7 +1387,7 @@
             }
           ],
           "default": "",
-          "label": "Device visibility"
+          "label": "Show on"
         }
       ]
     },
@@ -1536,7 +1584,7 @@
             }
           ],
           "default": "",
-          "label": "Device visibility"
+          "label": "Show on"
         }
       ]
     },
@@ -1687,7 +1735,7 @@
             }
           ],
           "default": "",
-          "label": "Device visibility"
+          "label": "Show on"
         }
       ]
     },
@@ -1817,7 +1865,7 @@
             }
           ],
           "default": "",
-          "label": "Device visibility"
+          "label": "Show on"
         }
       ]
     },
@@ -2010,7 +2058,7 @@
             }
           ],
           "default": "",
-          "label": "Device visibility"
+          "label": "Show on"
         }
       ]
     },
@@ -2197,7 +2245,7 @@
             }
           ],
           "default": "",
-          "label": "Device visibility"
+          "label": "Show on"
         }
       ]
     },
@@ -2388,7 +2436,7 @@
             }
           ],
           "default": "",
-          "label": "Device visibility"
+          "label": "Show on"
         }
       ]
     },
@@ -2575,7 +2623,7 @@
             }
           ],
           "default": "",
-          "label": "Device visibility"
+          "label": "Show on"
         }
       ]
     },
@@ -2768,7 +2816,7 @@
             }
           ],
           "default": "",
-          "label": "Device visibility"
+          "label": "Show on"
         }
       ]
     },
@@ -2973,7 +3021,7 @@
             }
           ],
           "default": "",
-          "label": "Device visibility"
+          "label": "Show on"
         }
       ]
     },
@@ -4010,7 +4058,7 @@
             }
           ],
           "default": "",
-          "label": "Device visibility"
+          "label": "Show on"
         }
       ]
     },
@@ -4271,7 +4319,7 @@
             }
           ],
           "default": "",
-          "label": "Device visibility"
+          "label": "Show on"
         }
       ]
     },
@@ -4401,7 +4449,7 @@
             }
           ],
           "default": "",
-          "label": "Device visibility"
+          "label": "Show on"
         }
       ]
     },
@@ -4455,7 +4503,7 @@
       },
       {
         "value": "glow_pulsating",
-        "label": "Glow - Pulsating accent color"
+        "label": "Glow - Pulsating accent color (desktop only)"
       }
     ],
     "info": "The colors above can be set in the color schemes. 'Outline' may not work with all fonts.",
@@ -4466,6 +4514,14 @@
     "type": "select",
     "id": "heading_size",
     "options": [
+      {
+        "value": "h6",
+        "label": "3XS"
+      },
+      {
+        "value": "h5",
+        "label": "2XS"
+      },
       {
         "value": "h4",
         "label": "XS"
@@ -4492,7 +4548,7 @@
       },
       {
         "value": "custom",
-        "label": "Custom (set below)"
+        "label": "Custom"
       }
     ],
     "default": "h3",
@@ -4501,6 +4557,7 @@
   {
     "type": "range",
     "id": "heading_size_custom",
+    "visible_if": "{{ block.settings.heading_size == 'custom' }}",
     "min": 1,
     "max": 9,
     "step": 0.2,
@@ -4511,6 +4568,7 @@
   {
     "type": "range",
     "id": "heading_line_height_custom",
+    "visible_if": "{{ block.settings.heading_size == 'custom' }}",
     "min": 0.4,
     "max": 2,
     "step": 0.1,
@@ -4533,6 +4591,10 @@
       {
         "value": "h3",
         "label": "H3"
+      },
+      {
+        "value": "h4",
+        "label": "H4"
       }
     ],
     "default": "h2",
@@ -4651,7 +4713,7 @@
             }
           ],
           "default": "",
-          "label": "Device visibility"
+          "label": "Show on"
         }
       ]
     },
@@ -4834,7 +4896,7 @@
             }
           ],
           "default": "",
-          "label": "Device visibility"
+          "label": "Show on"
         }
       ]
     },
@@ -4997,7 +5059,7 @@
             }
           ],
           "default": "",
-          "label": "Device visibility"
+          "label": "Show on"
         }
       ]
     },
@@ -5238,7 +5300,7 @@
             }
           ],
           "default": "",
-          "label": "Device visibility"
+          "label": "Show on"
         }
       ]
     },
@@ -5365,7 +5427,7 @@
             }
           ],
           "default": "",
-          "label": "Device visibility"
+          "label": "Show on"
         }
       ]
     },
@@ -5459,6 +5521,26 @@
     "type": "image_picker",
     "id": "image_4",
     "label": "Image 4"
+  },
+  {
+    "type": "url",
+    "id": "image_1_link",
+    "label": "Image 1 link"
+  },
+  {
+    "type": "url",
+    "id": "image_2_link",
+    "label": "Image 2 link"
+  },
+  {
+    "type": "url",
+    "id": "image_3_link",
+    "label": "Image 3 link"
+  },
+  {
+    "type": "url",
+    "id": "image_4_link",
+    "label": "Image 4 link"
   }
 ,
         {
@@ -5572,7 +5654,7 @@
             }
           ],
           "default": "",
-          "label": "Device visibility"
+          "label": "Show on"
         }
       ]
     },
@@ -6463,6 +6545,7 @@
   {
     "type": "select",
     "id": "icon_container",
+    "visible_if": "{{ block.settings.icon != '' }}",
     "options": [
       {
         "value": "none",
@@ -6481,12 +6564,13 @@
         "label": "Square"
       }
     ],
-    "default": "none",
+    "default": "rounded",
     "label": "Icon background"
   },
   {
     "type": "range",
     "id": "icon_size",
+    "visible_if": "{{ block.settings.icon != '' }}",
     "min": 2.4,
     "max": 10,
     "step": 0.2,
@@ -6497,18 +6581,23 @@
   {
     "type": "color",
     "id": "icon_color",
+    "visible_if": "{{ block.settings.icon != '' }}",
     "label": "Icon color",
+    "default": "#ffffff",
     "info": "Set to transparent to use text color."
   },
   {
     "type": "color",
-    "default": "#EDEDED",
     "id": "icon_background_color",
+    "visible_if": "{{ block.settings.icon != '' }}",
+    "default": "#44C3ED",
     "label": "Background color"
   },
   {
     "type": "color_background",
     "id": "background_gradient",
+    "default": "linear-gradient(45deg, rgba(54, 149, 250, 1), rgba(68, 195, 237, 1) 100%)",
+    "visible_if": "{{ block.settings.icon != '' }}",
     "label": "Background gradient",
     "info": "Background gradient replaces background where possible."
   }
@@ -6624,7 +6713,7 @@
             }
           ],
           "default": "",
-          "label": "Device visibility"
+          "label": "Show on"
         }
       ]
     },
@@ -6727,7 +6816,7 @@
       },
       {
         "value": "custom",
-        "label": "Custom (set below)"
+        "label": "Custom"
       }
     ],
     "default": "h0",
@@ -6736,6 +6825,7 @@
   {
     "type": "range",
     "id": "stat_size_custom",
+    "visible_if": "{{ block.settings.stat_size == 'custom' }}",
     "min": 1,
     "max": 13,
     "step": 0.2,
@@ -6872,7 +6962,7 @@
             }
           ],
           "default": "",
-          "label": "Device visibility"
+          "label": "Show on"
         }
       ]
     }

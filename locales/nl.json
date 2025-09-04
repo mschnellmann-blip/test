@@ -378,7 +378,9 @@
         "no_rates": "We verzenden niet naar deze bestemming.",
         "single_rate": "Er is één verzendtarief:",
         "multiple_rates": "Er zijn meerdere verzendtarieven:",
-        "error": "Pas alsjeblieft het volgende aan:"
+        "error": "Pas alsjeblieft het volgende aan:",
+        "street_address": "Straatnaam",
+        "city": "Stad"
       }
     },
     "footer": {
@@ -469,6 +471,9 @@
     "compare": {
       "product_page_link": "Meer informatie",
       "buy": "Kopen"
+    },
+    "contact": {
+      "date_is_in_past": "Je kunt geen datum uit het verleden kiezen."
     }
   },
   "localization": {

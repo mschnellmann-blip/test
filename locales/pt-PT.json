@@ -388,7 +388,9 @@
         "no_rates": "Não fazemos envios para este destino.",
         "single_rate": "Existe uma taxa de envio:",
         "multiple_rates": "Existem várias taxas de envio:",
-        "error": "Por favor, ajuste o seguinte:"
+        "error": "Por favor, ajuste o seguinte:",
+        "street_address": "Morada da Rua",
+        "city": "Cidade"
       }
     },
     "footer": {
@@ -481,6 +483,9 @@
     "compare": {
       "product_page_link": "Saber mais",
       "buy": "Comprar"
+    },
+    "contact": {
+      "date_is_in_past": "Não pode selecionar uma data passada."
     }
   },
   "localization": {

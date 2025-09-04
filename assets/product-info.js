@@ -1,127 +1,125 @@
-class ProductInfo extends HTMLElement {
-  constructor() {
-    super();
-    this.belagsmischungElement = this.querySelector('.product-metafield-belagsmischung');
-    this.lieferzeitElement = this.querySelector('.product-metafield-lieferzeit');
-    this.infoElement = this.querySelector('.product-metafield-info');
-  }
+if (!customElements.get('product-info')) {
+  customElements.define(
+    'product-info',
+    class ProductInfo extends HTMLElement {
+      constructor() {
+        super();
+        this.input = this.querySelector('.quantity__input');
+        this.currentVariant = this.querySelector('.product-variant-id');
+        this.submitButton = this.querySelector('[type="submit"]');
+        this.cleanHiddenProductInfoContainers = this.cleanHiddenProductInfoContainers.bind(this);
+        document.addEventListener('DOMContentLoaded', this.cleanHiddenProductInfoContainers);
+      }
 
-  connectedCallback() {
-    this.setupEventListeners();
-    this.applyInitialStyling(); // direkt beim Laden vorhandene Felder stylen
-    this.updateFromSelect();    // Variantenauswahl direkt setzen
-  }
+      cartUpdateUnsubscriber = undefined;
+      variantChangeUnsubscriber = undefined;
 
-  setupEventListeners() {
-    const variantSelect = document.querySelector('select[name="id"]');
-    if (variantSelect) {
-      variantSelect.addEventListener('change', () => {
-        this.updateFromSelect();
-      });
-    }
-    document.addEventListener('variant-change', this.onVariantChange.bind(this));
-  }
+      connectedCallback() {
+        if (!this.input) return;
+        this.quantityForm = this.querySelector('.product-form__quantity');
+        if (!this.quantityForm) return;
+        this.setQuantityBoundries();
+        if (!this.dataset.originalSection) {
+          this.cartUpdateUnsubscriber = subscribe(PUB_SUB_EVENTS.cartUpdate, this.fetchQuantityRules.bind(this));
+        }
+        this.variantChangeUnsubscriber = subscribe(PUB_SUB_EVENTS.variantChange, (event) => {
+          const sectionId = this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section;
+          if (event.data.sectionId !== sectionId) return;
+          this.updateQuantityRules(event.data.sectionId, event.data.html);
+          this.setQuantityBoundries();
+        });
 
-  applyInitialStyling() {
-    if (this.belagsmischungElement && this.belagsmischungElement.textContent.trim()) {
-      this.styleField(this.belagsmischungElement);
-    }
-    if (this.infoElement && this.infoElement.textContent.trim()) {
-      this.styleField(this.infoElement);
-    }
-  }
-
-  styleField(element) {
-    element.style.color = '#000';              // schwarzer Text
-    element.style.backgroundColor = '#e0f7ff';  // hellblauer Hintergrund
-    element.style.padding = '12px';            // Innenabstand
-    element.style.borderRadius = '6px';        // abgerundete Ecken
-    element.style.marginBottom = '15px';       // Abstand nach unten
-    element.style.display = 'block';           // als Block → kein Überschneiden
-    element.style.maxHeight = '200px';         // Feste Höhe für Scrollbar
-    element.style.overflowY = 'auto';          // Scrollbar, wenn nötig
-  }
-
-  updateFromSelect() {
-    const variantSelect = document.querySelector('select[name="id"]');
-    if (variantSelect) {
-      const selectedOption = variantSelect.options[variantSelect.selectedIndex];
-      const variantId = parseInt(selectedOption.value, 10);
-      this.updateContent(variantId);
-    }
-  }
-
-  onVariantChange(event) {
-    const newVariantId = event.detail.variant.id;
-    this.updateContent(newVariantId);
-  }
-
-  formatMetafieldValue(value) {
-    if (typeof value === 'string') {
-      const isProbablyJson = (value.trim().startsWith('{') || value.trim().startsWith('['));
-      if (isProbablyJson) {
-        try {
-          const parsedValue = JSON.parse(value);
-          if (Array.isArray(parsedValue)) return parsedValue.join(', ');
-          if (typeof parsedValue === 'object' && parsedValue !== null) {
-            return JSON.stringify(parsedValue, null, 2);
-          }
-          return String(parsedValue);
-        } catch (e) {
-          return value.replace(/\n/g, '<br>');
+        // If the DOM is already loaded by the time the component is added to the DOM
+        if (document.readyState === 'interactive' || document.readyState === 'complete') {
+          this.cleanHiddenProductInfoContainers();
         }
       }
-      return value.replace(/\n/g, '<br>');
-    }
 
-    if (Array.isArray(value)) return value.join(', ');
-    if (typeof value === 'object' && value !== null) {
-      return JSON.stringify(value, null, 2);
-    }
-    return String(value);
-  }
+      disconnectedCallback() {
+        if (this.cartUpdateUnsubscriber) {
+          this.cartUpdateUnsubscriber();
+        }
+        if (this.variantChangeUnsubscriber) {
+          this.variantChangeUnsubscriber();
+        }
 
-  updateContent(variantId) {
-    if (!window.productVariantsMetafields) return;
-    const variantData = window.productVariantsMetafields[variantId];
+        document.removeEventListener('DOMContentLoaded', this.cleanHiddenProductInfoContainers);
+      }
 
-    // Belagsmischung
-    if (this.belagsmischungElement) {
-      let value = variantData?.custom?.belagsmischung_eigenschaften || null;
-      if (value) {
-        this.belagsmischungElement.innerHTML = this.formatMetafieldValue(value);
-        this.styleField(this.belagsmischungElement);
-        this.belagsmischungElement.removeAttribute('hidden');
-        this.belagsmischungElement.scrollTop = 0; // ✨ Diese Zeile zurücksetzen ✨
-      } else {
-        this.belagsmischungElement.setAttribute('hidden', '');
+      setQuantityBoundries() {
+        const data = {
+          cartQuantity: this.input.dataset.cartQuantity ? parseInt(this.input.dataset.cartQuantity) : 0,
+          min: this.input.dataset.min ? parseInt(this.input.dataset.min) : 1,
+          max: this.input.dataset.max ? parseInt(this.input.dataset.max) : null,
+          step: this.input.step ? parseInt(this.input.step) : 1,
+        };
+
+        let min = data.min;
+        const max = data.max === null ? data.max : data.max - data.cartQuantity;
+        if (max !== null) min = Math.min(min, max);
+        if (data.cartQuantity >= data.min) min = Math.min(min, data.step);
+
+        this.input.min = min;
+
+        if (max) {
+          this.input.max = max;
+        } else {
+          this.input.removeAttribute('max');
+        }
+        this.input.value = min;
+        publish(PUB_SUB_EVENTS.quantityUpdate, undefined);
+      }
+
+      fetchQuantityRules() {
+        if (!this.currentVariant || !this.currentVariant.value) return;
+        this.querySelector('.quantity__rules-cart .loading__spinner')?.classList.remove('hidden', 'spinning-complete');
+        fetch(`${this.dataset.url}?variant=${this.currentVariant.value}&section_id=${this.dataset.section}`)
+          .then((response) => {
+            return response.text();
+          })
+          .then((responseText) => {
+            const html = new DOMParser().parseFromString(responseText, 'text/html');
+            this.updateQuantityRules(this.dataset.section, html);
+            this.setQuantityBoundries();
+          })
+          .catch((e) => {
+            console.error(e);
+          })
+          .finally(() => {
+            this.querySelector('.quantity__rules-cart .loading__spinner')?.classList.add('hidden', 'spinning-complete');
+          });
+      }
+
+      updateQuantityRules(sectionId, html) {
+        const quantityFormUpdated = html.getElementById(`Quantity-Form-${sectionId}`);
+        const selectors = ['.quantity__input', '.quantity__rules', '.quantity__label'];
+        for (let selector of selectors) {
+          const current = this.quantityForm.querySelector(selector);
+          const updated = quantityFormUpdated.querySelector(selector);
+          if (!current || !updated) continue;
+          if (selector === '.quantity__input') {
+            const attributes = ['data-cart-quantity', 'data-min', 'data-max', 'step'];
+            for (let attribute of attributes) {
+              const valueUpdated = updated.getAttribute(attribute);
+              if (valueUpdated !== null) {
+                current.setAttribute(attribute, valueUpdated);
+              } else {
+                current.removeAttribute(attribute);
+              }
+            }
+          } else {
+            current.innerHTML = updated.innerHTML;
+          }
+        }
+      }
+
+      cleanHiddenProductInfoContainers() {
+        if (!Shopify.designMode) {
+          document.querySelectorAll('.product__info-container[hidden]').forEach((element) => {
+            element.remove();
+          });
+        }
       }
     }
-
-    // Lieferzeit
-    if (this.lieferzeitElement) {
-      let value = variantData?.custom?.lieferzeit || null;
-      if (value) {
-        this.lieferzeitElement.innerHTML = this.formatMetafieldValue(value);
-        this.lieferzeitElement.removeAttribute('hidden');
-      } else {
-        this.lieferzeitElement.setAttribute('hidden', '');
-      }
-    }
-
-    // Info-Feld (Mehrzeiliger Text)
-    if (this.infoElement) {
-      let value = variantData?.custom?.info || null;
-      if (value) {
-        this.infoElement.innerHTML = this.formatMetafieldValue(value);
-        this.styleField(this.infoElement);
-        this.infoElement.removeAttribute('hidden');
-        this.infoElement.scrollTop = 0; // ✨ Diese Zeile zurücksetzen ✨
-      } else {
-        this.infoElement.setAttribute('hidden', '');
-      }
-    }
-  }
+  );
 }
-
-customElements.define('product-info', ProductInfo);

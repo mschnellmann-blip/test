@@ -172,6 +172,7 @@
   {
     "type": "select",
     "id": "italic_convert",
+    "visible_if": "{{ section.settings.title != blank }}",
     "options": [
       {
         "value": "",
@@ -207,7 +208,7 @@
       },
       {
         "value": "glow_pulsating",
-        "label": "Glow - Pulsating accent color"
+        "label": "Glow - Pulsating accent color (desktop only)"
       }
     ],
     "info": "The colors above can be set in the color schemes. 'Outline' may not work with all fonts.",
@@ -217,6 +218,7 @@
   {
     "type": "select",
     "id": "heading_size",
+    "visible_if": "{{ section.settings.title != blank }}",
     "options": [
       {
         "value": "h4",
@@ -257,6 +259,7 @@
   {
     "type": "select",
     "id": "text_size",
+    "visible_if": "{{ section.settings.text != blank }}",
     "options": [
       {
         "value": "t6",
@@ -507,6 +510,48 @@
       "label": "Hide this section when there are no products to show",
       "info": "This allows metafields to selectively show this section. Always shows in the Theme Editor."
     },
+    
+  {
+    "type": "checkbox",
+    "id": "show_at_specific_time_of_day",
+    "default": false,
+    "label": "Only show at specific times of the day",
+    "info": "Uses the customers' local time. Always shows in Theme Editor."
+  },
+  {
+    "type": "paragraph",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "content": "Lots of hidden content could be harmful for SEO. Don't overuse this."
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_morning",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the morning (5am - 12pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_afternoon",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the afternoon (12pm - 5pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_evening",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the evening (5pm - 9pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_night",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show at night (9pm - 5am)"
+  }
+,
     {
       "type": "select",
       "id": "heading_tag",

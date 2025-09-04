@@ -1,1 +1,2595 @@
-{"sections":{"image_banner_wW8KNn":{"type":"image-banner","name":"Image banner","settings":{"image":"shopify:\/\/shop_images\/Eyecatcher_5d8c8e88-d6be-4233-91cb-99a4157685dd.jpg","image_overlay_opacity":0,"image_link":"","fix_image":false,"skew_images":false,"stack_images_on_mobile":true,"image_ratio":"adapt","desktop_section_height":500,"mobile_section_height":400,"full_width":false,"full_width_animate":false,"desktop_content_position":"md:justify-center md:items-center","mobile_content_position":"justify-center items-center","content_max_width":"m","desktop_content_alignment":"center","mobile_content_alignment":"center","show_text_box":"always","show_text_below":false,"color_scheme":"","container_color_scheme":"","line_separator":"","top_padding":"pt-s","bottom_padding":"pb-s","visibility":"","hide_when_empty":false}},"icons_with_text_A8P3h4":{"type":"icons-with-text","blocks":{"icon_with_text_Qi374n":{"type":"icon_with_text","settings":{"icon":"shield_checkmark","icon_container":"none","icon_color":"","icon_background_color":"#ededed","background_gradient":"","image_width":40,"title":"<strong>GROSSES SORTIMENT<\/strong>","text":"Über 40000 Artikel","card_link":""}},"icon_with_text_PtjAX6":{"type":"icon_with_text","settings":{"icon":"truck","icon_container":"none","icon_color":"","icon_background_color":"#ededed","background_gradient":"","image_width":40,"title":"<strong>SUPER SCHNELLER VERSAND<\/strong>","text":"Täglicher Versand per Post","card_link":""}},"icon_with_text_BPQ4eh":{"type":"icon_with_text","settings":{"icon":"chat_bubbles","icon_container":"none","icon_color":"","icon_background_color":"#ededed","background_gradient":"","image_width":40,"title":"<strong>TECHNISCHE BERATUNG<\/strong>","text":"Wir sind für Sie da","card_link":""}},"icon_with_text_VMaqgr":{"type":"icon_with_text","settings":{"icon":"price_tags","icon_container":"none","icon_color":"","icon_background_color":"#ededed","background_gradient":"","image_width":40,"title":"<strong>FAIRER PREIS<\/strong>","text":"Überzeugen Sie sich selbst","card_link":""}}},"block_order":["icon_with_text_Qi374n","icon_with_text_PtjAX6","icon_with_text_BPQ4eh","icon_with_text_VMaqgr"],"settings":{"placement":"beside","content_vertical_alignment":"items-start","column_alignment":"left","vertical_padding":1,"icon_size":2.8,"heading_size":"t6","text_size":"t6","mobile_layout":"grid","columns_mobile":"2","color_scheme":"scheme-1","line_separator":"border-bottom","visibility":"","hide_when_empty":false}},"slideshow":{"type":"slideshow","blocks":{"slide_HbjRJA":{"type":"slide","settings":{"image_overlay_opacity":0,"image_link":"","horizontal_offset":0,"vertical_offset":0,"desktop_content_position":"md:justify-center md:items-center","mobile_content_position":"justify-center items-center","content_max_width":"m","desktop_content_alignment":"center","mobile_content_alignment":"center","show_text_box":"desktop","caption":"","caption_text_style":"caption-with-letter-spacing","caption_text_size":"t6","heading":"Meet <em>Ignite<\/em>","heading_italic_convert":"accent","heading_size":"h2","heading_size_custom":2.4,"heading_line_height_custom":1.2,"heading_tag":"h1","text":"<p>Designed for ultimate flexibility, to reflect <strong>your<\/strong> brand.<\/p>","text_size":"t2","button_text_size":"t3","button_label_1":"View products","button_link_1":"\/collections\/all","button_style_1":"primary","button_style_1_show_arrow":true,"button_label_2":"Another button","button_link_2":"\/","button_style_2":"secondary","button_style_2_show_arrow":false,"color_scheme":"scheme-2"}},"slide_q496GU":{"type":"slide","settings":{"image_overlay_opacity":0,"image_link":"","horizontal_offset":0,"vertical_offset":0,"desktop_content_position":"md:justify-center md:items-center","mobile_content_position":"justify-center items-center","content_max_width":"m","desktop_content_alignment":"center","mobile_content_alignment":"center","show_text_box":"desktop","caption":"","caption_text_style":"caption-with-letter-spacing","caption_text_size":"t6","heading":"We do things++ a little <em>differently<\/em>...","heading_italic_convert":"light","heading_size":"h2","heading_size_custom":2.4,"heading_line_height_custom":1.2,"heading_tag":"h2","text":"<p>but in a good way. Ignite comes packed with a ton of settings and features which you're unlikely to find in any other theme.<\/p>","text_size":"t2","button_text_size":"t3","button_label_1":"","button_link_1":"","button_style_1":"primary","button_style_1_show_arrow":false,"button_label_2":"","button_link_2":"","button_style_2":"secondary","button_style_2_show_arrow":false,"color_scheme":"scheme-2"}},"slide_NUA99g":{"type":"slide","settings":{"image_overlay_opacity":0,"image_link":"","horizontal_offset":0,"vertical_offset":0,"desktop_content_position":"md:justify-start md:items-center","mobile_content_position":"justify-center items-center","content_max_width":"m","desktop_content_alignment":"left","mobile_content_alignment":"center","show_text_box":"off","caption":"","caption_text_style":"caption-with-letter-spacing","caption_text_size":"t6","heading":"Let's get going","heading_italic_convert":"","heading_size":"h3","heading_size_custom":2.4,"heading_line_height_custom":1.2,"heading_tag":"h2","text":"<p>Scroll down for more.<\/p>","text_size":"t3","button_text_size":"t3","button_label_1":"","button_link_1":"","button_style_1":"primary","button_style_1_show_arrow":false,"button_label_2":"","button_link_2":"","button_style_2":"secondary","button_style_2_show_arrow":false,"color_scheme":"scheme-4"}}},"block_order":["slide_HbjRJA","slide_q496GU","slide_NUA99g"],"settings":{"slide_animation":"wipe","slider_visual":"counter","pagination_position":"center","autoplay":"autoplay_with_pause","change_slides_speed":7,"image_ratio":"custom","desktop_section_height":540,"mobile_section_height":240,"full_width":"mobile","show_text_below":true,"color_scheme":"","line_separator":"","top_padding":"pt-s","bottom_padding":"pb-s","hide_when_empty":false,"visibility":"","accessibility_info":"Slideshow about our brand"}}},"order":["image_banner_wW8KNn","icons_with_text_A8P3h4","slideshow"]}
+{
+  "sections": {
+    "slideshow_hc4nU7": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_bMYq4n": {
+          "type": "slide",
+          "settings": {
+            "image_overlay_opacity": 0,
+            "image_link": "",
+            "horizontal_offset": 0.4,
+            "vertical_offset": 5.8,
+            "desktop_content_position": "md:justify-start md:items-center",
+            "mobile_content_position": "justify-center items-start",
+            "content_max_width": "s",
+            "desktop_content_alignment": "left",
+            "mobile_content_alignment": "center",
+            "show_text_box": "off",
+            "caption": "Now in Obsidian",
+            "caption_text_style": "caption-with-letter-spacing",
+            "caption_text_size": "t5",
+            "heading": "Time for the ++[<em>upgrade</em>|<em>next level</em>]?",
+            "heading_italic_convert": "accent",
+            "heading_size": "custom",
+            "heading_size_custom": 4,
+            "heading_line_height_custom": 1,
+            "heading_tag": "h1",
+            "text": "<p>From $899</p>",
+            "text_size": "t0",
+            "button_text_size": "t3",
+            "button_label_1": "Buy",
+            "button_link_1": "",
+            "button_style_1": "primary",
+            "button_style_1_show_arrow": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "secondary",
+            "button_style_2_show_arrow": false,
+            "color_scheme": "scheme-3"
+          }
+        },
+        "slide_x9GBMc": {
+          "type": "slide",
+          "settings": {
+            "image_overlay_opacity": 0,
+            "image_link": "",
+            "horizontal_offset": 1,
+            "vertical_offset": -2.2,
+            "desktop_content_position": "md:justify-start md:items-center",
+            "mobile_content_position": "justify-start items-start",
+            "content_max_width": "s",
+            "desktop_content_alignment": "left",
+            "mobile_content_alignment": "left",
+            "show_text_box": "off",
+            "caption": "",
+            "caption_text_style": "caption-with-letter-spacing",
+            "caption_text_size": "t7",
+            "heading": "Sharp shots, ++<em>every</em> time.",
+            "heading_italic_convert": "glow",
+            "heading_size": "h0",
+            "heading_size_custom": 3.6,
+            "heading_line_height_custom": 1.2,
+            "heading_tag": "h2",
+            "text": "<p>All new Prime Solar S24 Plus</p>",
+            "text_size": "t3",
+            "button_text_size": "t5",
+            "button_label_1": "Pre-order",
+            "button_link_1": "",
+            "button_style_1": "primary",
+            "button_style_1_show_arrow": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "secondary",
+            "button_style_2_show_arrow": false,
+            "color_scheme": "scheme-6"
+          }
+        },
+        "slide_8TVwmi": {
+          "type": "slide",
+          "settings": {
+            "image_overlay_opacity": 0,
+            "image_link": "",
+            "horizontal_offset": 3.2,
+            "vertical_offset": -1.2,
+            "desktop_content_position": "md:justify-end md:items-start",
+            "mobile_content_position": "justify-end items-center",
+            "content_max_width": "xs",
+            "desktop_content_alignment": "right",
+            "mobile_content_alignment": "right",
+            "show_text_box": "off",
+            "caption": "Audio deals",
+            "caption_text_style": "caption-with-letter-spacing",
+            "caption_text_size": "t7",
+            "heading": "Beautiful ++beats",
+            "heading_italic_convert": "",
+            "heading_size": "hxl",
+            "heading_size_custom": 3.8,
+            "heading_line_height_custom": 1,
+            "heading_tag": "h2",
+            "text": "",
+            "text_size": "t1",
+            "button_text_size": "t5",
+            "button_label_1": "Shop now",
+            "button_link_1": "/",
+            "button_style_1": "secondary",
+            "button_style_1_show_arrow": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "secondary",
+            "button_style_2_show_arrow": false,
+            "color_scheme": "scheme-3"
+          }
+        }
+      },
+      "block_order": [
+        "slide_bMYq4n",
+        "slide_x9GBMc",
+        "slide_8TVwmi"
+      ],
+      "settings": {
+        "slide_animation": "wipe",
+        "slider_visual": "counter",
+        "pagination_position": "right",
+        "autoplay": "autoplay_with_pause",
+        "change_slides_speed": 7,
+        "image_ratio": "custom",
+        "desktop_section_height": 540,
+        "mobile_section_height": 520,
+        "full_width": "mobile",
+        "show_text_below": false,
+        "color_scheme": "scheme-1",
+        "line_separator": "",
+        "top_padding": "pt-s05",
+        "bottom_padding": "pb-0",
+        "hide_when_empty": false,
+        "visibility": "",
+        "accessibility_info": "Slideshow about our brand"
+      }
+    },
+    "featured_collection_PCNhTz": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "",
+        "products_to_show": 8,
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "columns_desktop": "5",
+        "columns_mobile": "1",
+        "full_width": false,
+        "content_max_width": "m",
+        "desktop_heading_alignment": "left",
+        "mobile_heading_alignment": "left",
+        "title": "Bestsellers",
+        "italic_convert": "accent",
+        "heading_size": "h2",
+        "text": "<p>All your gadget needs, in one place.</p>",
+        "text_size": "t2",
+        "show_view_all_link": false,
+        "view_all_text": "Show me",
+        "view_all_text_size": "t5",
+        "view_all_card_visibility": "",
+        "view_all_card_text": "There's plenty more...",
+        "color_scheme": "",
+        "view_all_color_scheme": "scheme-d69e0ed9-d207-43c6-9e73-0d91ee215dde",
+        "line_separator": "",
+        "top_padding": "pt-s",
+        "bottom_padding": "pb-s",
+        "visibility": "",
+        "hide_when_empty": false,
+        "heading_tag": "h2"
+      }
+    },
+    "video_banner_HNjJyy": {
+      "type": "video-banner",
+      "blocks": {
+        "spacer_EeYAVp": {
+          "type": "spacer",
+          "settings": {
+            "show_line_separator": false,
+            "spacing_top": 2.4,
+            "spacing_bottom": 2.4,
+            "spacer_visibility": "mobile",
+            "line_color": ""
+          }
+        },
+        "heading_QhB4Qm": {
+          "type": "heading",
+          "settings": {
+            "heading": "Shot on the <em>Pixa 9 Pro</em>",
+            "heading_italic_convert": "outline",
+            "heading_size": "h1",
+            "heading_size_custom": 3.4,
+            "heading_line_height_custom": 1.2,
+            "heading_tag": "h2"
+          }
+        },
+        "spacer_ai6MCR": {
+          "type": "spacer",
+          "settings": {
+            "show_line_separator": false,
+            "spacing_top": 1,
+            "spacing_bottom": 1,
+            "spacer_visibility": "both",
+            "line_color": ""
+          }
+        },
+        "buttons_YmFTDB": {
+          "type": "buttons",
+          "settings": {
+            "button_text_size": "t6",
+            "button_label_1": "Show me",
+            "button_link_1": "/",
+            "button_style_1": "primary",
+            "button_style_1_show_arrow": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "secondary",
+            "button_style_2_show_arrow": false
+          }
+        },
+        "spacer_nFCffA": {
+          "type": "spacer",
+          "settings": {
+            "show_line_separator": false,
+            "spacing_top": 2.4,
+            "spacing_bottom": 2.4,
+            "spacer_visibility": "mobile",
+            "line_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "spacer_EeYAVp",
+        "heading_QhB4Qm",
+        "spacer_ai6MCR",
+        "buttons_YmFTDB",
+        "spacer_nFCffA"
+      ],
+      "settings": {
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "show_play_pause": true,
+        "reveal_content_timer": 3,
+        "playback_end": "loop",
+        "section_ratio": "landscape_wider",
+        "desktop_section_height": 500,
+        "mobile_section_height": 400,
+        "full_width": true,
+        "full_width_animate": true,
+        "desktop_content_position": "md:justify-center md:items-center",
+        "mobile_content_position": "justify-center items-center",
+        "content_max_width": "m",
+        "desktop_content_alignment": "center",
+        "mobile_content_alignment": "center",
+        "show_text_box": "off",
+        "show_text_below": false,
+        "color_scheme": "",
+        "container_color_scheme": "scheme-4",
+        "color_overlay": "#000000",
+        "video_overlay_opacity": 24,
+        "line_separator": "",
+        "top_padding": "pt-s",
+        "bottom_padding": "pb-s",
+        "visibility": "",
+        "hide_when_empty": false,
+        "lazy_load": true,
+        "heading_tag": "h2",
+        "description": "",
+        "video_aspect_ratio": "1.77"
+      }
+    },
+    "rich_text_8NPrMc": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_qYJFfj": {
+          "type": "heading",
+          "settings": {
+            "heading": "<strong>Engineered to perfection.++ </strong><em><strong>Designed for you.</strong></em>",
+            "heading_italic_convert": "accent",
+            "heading_size": "custom",
+            "heading_size_custom": 3.6,
+            "heading_line_height_custom": 1.5,
+            "heading_tag": "h2"
+          }
+        },
+        "text_6cKUFD": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Find devices that seamlessly work together throughout your day. </p>",
+            "text_size": "t2"
+          }
+        },
+        "spacer_HRUw7t": {
+          "type": "spacer",
+          "settings": {
+            "show_line_separator": false,
+            "spacing_top": 1.6,
+            "spacing_bottom": 1.6,
+            "spacer_visibility": "both",
+            "line_color": ""
+          }
+        },
+        "buttons_hQg9JW": {
+          "type": "buttons",
+          "settings": {
+            "button_text_size": "t2",
+            "button_label_1": "Phones",
+            "button_link_1": "",
+            "button_style_1": "primary",
+            "button_style_1_show_arrow": true,
+            "button_label_2": "Watches",
+            "button_link_2": "",
+            "button_style_2": "secondary",
+            "button_style_2_show_arrow": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_qYJFfj",
+        "text_6cKUFD",
+        "spacer_HRUw7t",
+        "buttons_hQg9JW"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_max_width": "l",
+        "desktop_content_alignment": "center",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "scheme-bcbc0ec1-ee83-4aa6-96dc-45038d7e6642",
+        "container_color_scheme": "scheme-1",
+        "show_content_shadow": false,
+        "line_separator": "",
+        "top_padding": "pt-s",
+        "bottom_padding": "pb-s15",
+        "visibility": "",
+        "hide_when_empty": false
+      }
+    },
+    "multicolumn_mkJbMy": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_background_3j7dED": {
+          "type": "column_background",
+          "settings": {
+            "column_alignment": "left",
+            "text_vertical_alignment": "justify-start",
+            "content_padding": 3,
+            "image_overlay_opacity": 0,
+            "icon": "",
+            "icon_container": "none",
+            "icon_size": 3.4,
+            "icon_color": "",
+            "icon_background_color": "#ededed",
+            "background_gradient": "",
+            "title": "Incredible Intelligence",
+            "heading_tag": "h3",
+            "heading_size": "custom",
+            "heading_size_custom": 1,
+            "text": "<h4>A new generation of AI, on hand</h4>",
+            "text_size": "t3",
+            "button_text_size": "t3",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "primary",
+            "button_style_show_arrow": false,
+            "card_link": "",
+            "card_color_scheme": "scheme-3",
+            "color_scheme_bg_fix": false
+          }
+        },
+        "column_background_NqAYkq": {
+          "type": "column_background",
+          "settings": {
+            "column_alignment": "left",
+            "text_vertical_alignment": "justify-start",
+            "content_padding": 3,
+            "image_overlay_opacity": 0,
+            "icon": "",
+            "icon_container": "none",
+            "icon_size": 3.4,
+            "icon_color": "",
+            "icon_background_color": "#ededed",
+            "background_gradient": "",
+            "title": "Cutting Edge Cameras",
+            "heading_tag": "h3",
+            "heading_size": "custom",
+            "heading_size_custom": 1,
+            "text": "<h4>Picture your best photos and videos</h4>",
+            "text_size": "t3",
+            "button_text_size": "t3",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "primary",
+            "button_style_show_arrow": false,
+            "card_link": "",
+            "card_color_scheme": "scheme-3",
+            "color_scheme_bg_fix": false
+          }
+        },
+        "column_background_PgHQVg": {
+          "type": "column_background",
+          "settings": {
+            "column_alignment": "left",
+            "text_vertical_alignment": "justify-start",
+            "content_padding": 3,
+            "image_overlay_opacity": 0,
+            "icon": "",
+            "icon_container": "none",
+            "icon_size": 3.4,
+            "icon_color": "",
+            "icon_background_color": "#ededed",
+            "background_gradient": "",
+            "title": "Next Generation Chips",
+            "heading_tag": "h3",
+            "heading_size": "custom",
+            "heading_size_custom": 1,
+            "text": "<h4>Say hello to never before seen power</h4>",
+            "text_size": "t3",
+            "button_text_size": "t3",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "primary",
+            "button_style_show_arrow": false,
+            "card_link": "",
+            "card_color_scheme": "scheme-3",
+            "color_scheme_bg_fix": false
+          }
+        },
+        "column_background_Y9aa9m": {
+          "type": "column_background",
+          "settings": {
+            "column_alignment": "left",
+            "text_vertical_alignment": "justify-start",
+            "content_padding": 3,
+            "image_overlay_opacity": 0,
+            "icon": "",
+            "icon_container": "none",
+            "icon_size": 3.4,
+            "icon_color": "",
+            "icon_background_color": "#ededed",
+            "background_gradient": "",
+            "title": "Peace of Mind",
+            "heading_tag": "h3",
+            "heading_size": "custom",
+            "heading_size_custom": 1,
+            "text": "<h4>Helpful safety features. Just in case.</h4>",
+            "text_size": "t3",
+            "button_text_size": "t3",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "primary",
+            "button_style_show_arrow": false,
+            "card_link": "",
+            "card_color_scheme": "scheme-3",
+            "color_scheme_bg_fix": false
+          }
+        },
+        "column_background_M3mNmj": {
+          "type": "column_background",
+          "settings": {
+            "column_alignment": "left",
+            "text_vertical_alignment": "justify-start",
+            "content_padding": 3,
+            "image_overlay_opacity": 0,
+            "icon": "",
+            "icon_container": "none",
+            "icon_size": 3.4,
+            "icon_color": "",
+            "icon_background_color": "#ededed",
+            "background_gradient": "",
+            "title": "Dream Bigger",
+            "heading_tag": "h3",
+            "heading_size": "custom",
+            "heading_size_custom": 1,
+            "text": "<h4>Unlock your creativity with AI-editing</h4>",
+            "text_size": "t3",
+            "button_text_size": "t3",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "primary",
+            "button_style_show_arrow": false,
+            "card_link": "",
+            "card_color_scheme": "scheme-3",
+            "color_scheme_bg_fix": false
+          }
+        }
+      },
+      "block_order": [
+        "column_background_3j7dED",
+        "column_background_NqAYkq",
+        "column_background_PgHQVg",
+        "column_background_Y9aa9m",
+        "column_background_M3mNmj"
+      ],
+      "settings": {
+        "icon_bottom": false,
+        "desktop_section_height": 480,
+        "mobile_section_height": 480,
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "columns_desktop": "4",
+        "columns_desktop_scale": true,
+        "columns_mobile": "1",
+        "image_overlay_opacity": 0,
+        "content_max_width": "xs",
+        "desktop_heading_alignment": "left",
+        "mobile_heading_alignment": "left",
+        "title": "<em>Edge Pixa 9</em>",
+        "italic_convert": "accent",
+        "heading_size": "h2",
+        "text": "<p>Next generation AI, at your finger tips.</p>",
+        "text_size": "t3",
+        "view_all_link": "",
+        "view_all_text": "",
+        "view_all_text_size": "t3",
+        "color_scheme": "scheme-2",
+        "card_shadow": true,
+        "line_separator": "border-top",
+        "top_padding": "pt-s",
+        "bottom_padding": "pb-s",
+        "visibility": "",
+        "hide_when_empty": false,
+        "heading_tag": "h2"
+      }
+    },
+    "product_compare_kc3xBH": {
+      "type": "product-compare",
+      "blocks": {
+        "product_switcher_fYRxg8": {
+          "type": "product_switcher",
+          "settings": {
+            "candidate_products": [],
+            "compare_label": "",
+            "line_separator": "",
+            "top_padding": "pt-0",
+            "bottom_padding": "pb-2",
+            "cell_visibility": ""
+          }
+        },
+        "product_summary_kDJNwt": {
+          "type": "product_summary",
+          "settings": {
+            "card_image_ratio": "square",
+            "card_image_cover": false,
+            "card_image_secondary_image": true,
+            "show_product_labels": true,
+            "card_image_scale": 100,
+            "card_image_replace_background": false,
+            "card_image_background": "",
+            "swatch_enabled": true,
+            "swatch_alignment": "center",
+            "swatch_size": 1.6,
+            "swatch_limit": 6,
+            "swatch_hide_singles": false,
+            "show_title": true,
+            "show_price": true,
+            "card_title_size": "t0",
+            "card_title_weight": "bold",
+            "card_price_size": "t2",
+            "card_title_transform": "none",
+            "compare_enable_quick_add": true,
+            "compare_enable_learn_more": true,
+            "line_separator": "border-bottom",
+            "top_padding": "pt-2",
+            "bottom_padding": "pb-2",
+            "cell_visibility": ""
+          }
+        },
+        "variants_text_jyaHAL": {
+          "type": "variants_text",
+          "settings": {
+            "text_style": "body",
+            "text_size": "t4",
+            "compare_label": "Available in",
+            "text_when_empty": "",
+            "line_separator": "border-bottom",
+            "top_padding": "pt-2",
+            "bottom_padding": "pb-2",
+            "cell_visibility": ""
+          }
+        },
+        "type_pgepw3": {
+          "type": "type",
+          "settings": {
+            "text_style": "body",
+            "text_size": "t4",
+            "compare_label": "Type",
+            "text_when_empty": "",
+            "line_separator": "border-bottom",
+            "top_padding": "pt-2",
+            "bottom_padding": "pb-2",
+            "cell_visibility": ""
+          }
+        },
+        "vendor_gBXfA7": {
+          "type": "vendor",
+          "settings": {
+            "text_style": "uppercase",
+            "use_link_color": false,
+            "text_size": "t7",
+            "compare_label": "Vendor",
+            "text_when_empty": "",
+            "line_separator": "border-bottom",
+            "top_padding": "pt-2",
+            "bottom_padding": "pb-2",
+            "cell_visibility": ""
+          }
+        },
+        "description_iGjNwd": {
+          "type": "description",
+          "settings": {
+            "max_words": 0,
+            "text_style": "body",
+            "text_size": "t4",
+            "compare_label": "Description",
+            "text_when_empty": "",
+            "line_separator": "border-bottom",
+            "top_padding": "pt-2",
+            "bottom_padding": "pb-2",
+            "cell_visibility": ""
+          }
+        },
+        "icon_QyWCHF": {
+          "type": "icon",
+          "settings": {
+            "icon": "price_tags",
+            "icon_container": "none",
+            "icon_size": 3.4,
+            "icon_color": "",
+            "icon_background_color": "#ededed",
+            "background_gradient": "",
+            "compare_label": "",
+            "line_separator": "",
+            "top_padding": "pt-2",
+            "bottom_padding": "pb-1",
+            "cell_visibility": ""
+          }
+        },
+        "product_price_i7LtmY": {
+          "type": "product_price",
+          "settings": {
+            "price_color": "#ea0707",
+            "text_size": "t3",
+            "compare_label": "",
+            "text_when_empty": "",
+            "line_separator": "border-bottom",
+            "top_padding": "pt-0",
+            "bottom_padding": "pb-2",
+            "cell_visibility": ""
+          }
+        },
+        "buttons_nKa3za": {
+          "type": "buttons",
+          "settings": {
+            "button_text_size": "t3",
+            "button_label_1": "Learn more",
+            "button_link_1": "",
+            "button_style_1": "link",
+            "button_style_1_show_arrow": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "secondary",
+            "button_style_2_show_arrow": false,
+            "compare_label": "",
+            "line_separator": "",
+            "top_padding": "pt-2",
+            "bottom_padding": "pb-0",
+            "cell_visibility": ""
+          }
+        }
+      },
+      "block_order": [
+        "product_switcher_fYRxg8",
+        "product_summary_kDJNwt",
+        "variants_text_jyaHAL",
+        "type_pgepw3",
+        "vendor_gBXfA7",
+        "description_iGjNwd",
+        "icon_QyWCHF",
+        "product_price_i7LtmY",
+        "buttons_nKa3za"
+      ],
+      "settings": {
+        "products": [],
+        "text_when_empty": "-",
+        "compare_text_alignment": "center",
+        "label_text_size": "t3",
+        "label_text_weight": "bold",
+        "label_text_transform": "uppercase",
+        "columns_desktop": "3",
+        "columns_mobile": "1",
+        "full_width": false,
+        "content_max_width": "m",
+        "desktop_heading_alignment": "center",
+        "mobile_heading_alignment": "center",
+        "title": "Which is right for <em>you</em>?",
+        "italic_convert": "light",
+        "heading_size": "h2",
+        "text": "",
+        "text_size": "t3",
+        "show_view_all_link": true,
+        "view_all_link": "",
+        "view_all_text": "View them all",
+        "view_all_text_size": "t3",
+        "color_scheme": "scheme-12",
+        "card_color_scheme": "scheme-2",
+        "card_shadow": true,
+        "line_separator": "border-top border-bottom",
+        "top_padding": "pt-s",
+        "bottom_padding": "pb-s",
+        "visibility": "",
+        "heading_tag": "h2"
+      }
+    },
+    "gallery_V7giWK": {
+      "type": "gallery",
+      "blocks": {
+        "gallery_item_nzUQjU": {
+          "type": "gallery_item",
+          "settings": {
+            "tall": false,
+            "wide": true,
+            "column_alignment": "center",
+            "text_vertical_alignment": "justify-start",
+            "content_max_width": "m",
+            "image_overlay_opacity": 0,
+            "icon": "",
+            "icon_container": "none",
+            "icon_size": 5.4,
+            "icon_color": "",
+            "icon_background_color": "#ededed",
+            "background_gradient": "",
+            "title": "Say hi, to AI.",
+            "heading_size": "h2",
+            "heading_size_custom": 2.4,
+            "text": "<p>The all new Pixa 9.</p>",
+            "text_size": "t3",
+            "button_text_size": "t3",
+            "button_label": "Pixa 9",
+            "button_link": "",
+            "button_style": "link",
+            "button_style_show_arrow": true,
+            "card_link": "",
+            "card_color_scheme": "scheme-12"
+          }
+        },
+        "gallery_item_JAqirj": {
+          "type": "gallery_item",
+          "settings": {
+            "tall": false,
+            "wide": false,
+            "column_alignment": "center",
+            "text_vertical_alignment": "justify-start",
+            "content_max_width": "m",
+            "image_overlay_opacity": 0,
+            "icon": "",
+            "icon_container": "none",
+            "icon_size": 5.4,
+            "icon_color": "",
+            "icon_background_color": "#ededed",
+            "background_gradient": "",
+            "title": "Auto[matic|magic]",
+            "heading_size": "h2",
+            "heading_size_custom": 2.4,
+            "text": "<p>Displays to make life easier.</p>",
+            "text_size": "t3",
+            "button_text_size": "t3",
+            "button_label": "Smart displays",
+            "button_link": "",
+            "button_style": "link",
+            "button_style_show_arrow": true,
+            "card_link": "",
+            "card_color_scheme": "scheme-12"
+          }
+        },
+        "gallery_item_pEbLEe": {
+          "type": "gallery_item",
+          "settings": {
+            "tall": false,
+            "wide": false,
+            "column_alignment": "center",
+            "text_vertical_alignment": "justify-start",
+            "content_max_width": "m",
+            "image_overlay_opacity": 0,
+            "icon": "",
+            "icon_container": "none",
+            "icon_size": 5.4,
+            "icon_color": "",
+            "icon_background_color": "#ededed",
+            "background_gradient": "",
+            "title": "AI on hand.",
+            "heading_size": "h2",
+            "heading_size_custom": 2.4,
+            "text": "<p>Well... wrist.</p>",
+            "text_size": "t3",
+            "button_text_size": "t3",
+            "button_label": "Shop watches",
+            "button_link": "",
+            "button_style": "link",
+            "button_style_show_arrow": true,
+            "card_link": "",
+            "card_color_scheme": "scheme-12"
+          }
+        },
+        "gallery_item_aVUhqi": {
+          "type": "gallery_item",
+          "settings": {
+            "tall": false,
+            "wide": true,
+            "column_alignment": "center",
+            "text_vertical_alignment": "justify-start",
+            "content_max_width": "m",
+            "image_overlay_opacity": 0,
+            "icon": "",
+            "icon_container": "none",
+            "icon_size": 5.4,
+            "icon_color": "",
+            "icon_background_color": "#ededed",
+            "background_gradient": "",
+            "title": "Crystal clear.",
+            "heading_size": "h2",
+            "heading_size_custom": 2.4,
+            "text": "<p>View the latest speakers.</p>",
+            "text_size": "t3",
+            "button_text_size": "t3",
+            "button_label": "Shop audio",
+            "button_link": "",
+            "button_style": "link",
+            "button_style_show_arrow": true,
+            "card_link": "",
+            "card_color_scheme": "scheme-12"
+          }
+        }
+      },
+      "block_order": [
+        "gallery_item_nzUQjU",
+        "gallery_item_JAqirj",
+        "gallery_item_pEbLEe",
+        "gallery_item_aVUhqi"
+      ],
+      "settings": {
+        "columns_desktop": 3,
+        "spacing_grid": 28,
+        "spacing_grid_mobile": 16,
+        "corner_rounding": "inner",
+        "content_padding": 5.1,
+        "desktop_section_height": 480,
+        "mobile_section_height": 370,
+        "mobile_layout": "grid",
+        "full_width": false,
+        "content_max_width": "m",
+        "desktop_heading_alignment": "left",
+        "mobile_heading_alignment": "left",
+        "title": "",
+        "italic_convert": "",
+        "heading_size": "h2",
+        "text": "",
+        "text_size": "t3",
+        "view_all_link": "",
+        "view_all_text": "",
+        "view_all_text_size": "t3",
+        "section_color_scheme": "scheme-2",
+        "line_separator": "",
+        "top_padding": "pt-s15",
+        "bottom_padding": "pb-s15",
+        "visibility": "",
+        "hide_when_empty": false
+      }
+    },
+    "ribbon_banner_GLgrEp": {
+      "type": "ribbon-banner",
+      "blocks": {
+        "text_Rz8G6j": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Savings worth signing up for.</strong></p>",
+            "text_size": "t2",
+            "content_max_width": "m"
+          }
+        },
+        "text_iYEnfx": {
+          "type": "text",
+          "settings": {
+            "text": "<p>How about 10% off?</p>",
+            "text_size": "t2",
+            "content_max_width": "m"
+          }
+        },
+        "discount_3b3YVt": {
+          "type": "discount",
+          "settings": {
+            "discount_code": "YOURCODE10",
+            "text_size": "t5",
+            "discount_gated": true,
+            "color_peel_background": "#280224",
+            "color_peel_foreground": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "text_Rz8G6j",
+        "text_iYEnfx",
+        "discount_3b3YVt"
+      ],
+      "settings": {
+        "full_width": true,
+        "closable": true,
+        "content_alignment": "justify-center",
+        "vertical_padding": 3.5,
+        "horizontal_padding": 3.5,
+        "spacing_grid": 2.6,
+        "image_overlay_opacity": 0,
+        "color_scheme": "scheme-13",
+        "line_separator": "",
+        "top_padding": "pt-0",
+        "bottom_padding": "pb-s",
+        "visibility": "both",
+        "hide_when_empty": false
+      }
+    },
+    "multicolumn_pr4fHx": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_standard_NiNtRW": {
+          "type": "column_standard",
+          "settings": {
+            "column_alignment": "left",
+            "text_vertical_alignment": "justify-center",
+            "content_padding": 6,
+            "image_ratio": "adapt",
+            "image_width": 100,
+            "image_position": "top",
+            "icon": "",
+            "icon_container": "rounded",
+            "icon_size": 3.8,
+            "icon_color": "#ffffff",
+            "icon_background_color": "#ededed",
+            "background_gradient": "linear-gradient(320deg, rgba(56, 78, 197, 1) 16%, rgba(203, 68, 194, 1) 52%, rgba(255, 201, 104, 1) 87%)",
+            "title": "<strong>Fine details,++ epic photos.</strong>",
+            "heading_tag": "h3",
+            "heading_size": "h1",
+            "heading_size_custom": 2.8,
+            "text": "<p>Discover the new macro features of the latest devices, with striking magnification.</p>",
+            "text_size": "t0",
+            "button_text_size": "t3",
+            "button_label": "More phones",
+            "button_link": "",
+            "button_style": "secondary",
+            "button_style_show_arrow": true,
+            "card_link": "",
+            "card_color_scheme": "scheme-3",
+            "color_scheme_bg_fix": false
+          }
+        },
+        "column_background_QRFdmV": {
+          "type": "column_background",
+          "settings": {
+            "column_alignment": "left",
+            "text_vertical_alignment": "justify-center",
+            "content_padding": 3,
+            "image_overlay_opacity": 0,
+            "icon": "",
+            "icon_container": "none",
+            "icon_size": 3.4,
+            "icon_color": "",
+            "icon_background_color": "#ededed",
+            "background_gradient": "",
+            "title": "",
+            "heading_tag": "h3",
+            "heading_size": "h3",
+            "heading_size_custom": 2.4,
+            "text": "",
+            "text_size": "t3",
+            "button_text_size": "t3",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "primary",
+            "button_style_show_arrow": false,
+            "card_link": "",
+            "card_color_scheme": "scheme-3",
+            "color_scheme_bg_fix": false
+          }
+        },
+        "column_standard_bpQNdp": {
+          "type": "column_standard",
+          "settings": {
+            "column_alignment": "left",
+            "text_vertical_alignment": "justify-center",
+            "content_padding": 6.7,
+            "image_ratio": "adapt",
+            "image_width": 100,
+            "image_position": "top",
+            "icon": "",
+            "icon_container": "rounded",
+            "icon_size": 3.8,
+            "icon_color": "#ffffff",
+            "icon_background_color": "#ededed",
+            "background_gradient": "linear-gradient(320deg, rgba(56, 78, 197, 1) 16%, rgba(203, 68, 194, 1) 52%, rgba(255, 201, 104, 1) 87%)",
+            "title": "<strong>Low light++ just got++ brighter.</strong>",
+            "heading_tag": "h3",
+            "heading_size": "h1",
+            "heading_size_custom": 2.4,
+            "text": "",
+            "text_size": "t3",
+            "button_text_size": "t3",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "link",
+            "button_style_show_arrow": true,
+            "card_link": "",
+            "card_color_scheme": "scheme-4",
+            "color_scheme_bg_fix": true
+          }
+        },
+        "column_background_FndECY": {
+          "type": "column_background",
+          "settings": {
+            "column_alignment": "left",
+            "text_vertical_alignment": "justify-center",
+            "content_padding": 3,
+            "image_overlay_opacity": 0,
+            "icon": "",
+            "icon_container": "none",
+            "icon_size": 3.4,
+            "icon_color": "",
+            "icon_background_color": "#ededed",
+            "background_gradient": "",
+            "title": "",
+            "heading_tag": "h3",
+            "heading_size": "h3",
+            "heading_size_custom": 2.4,
+            "text": "",
+            "text_size": "t3",
+            "button_text_size": "t3",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "primary",
+            "button_style_show_arrow": false,
+            "card_link": "",
+            "card_color_scheme": "scheme-3",
+            "color_scheme_bg_fix": false
+          }
+        },
+        "column_standard_BnK7Cw": {
+          "type": "column_standard",
+          "settings": {
+            "column_alignment": "left",
+            "text_vertical_alignment": "justify-center",
+            "content_padding": 6.7,
+            "image_ratio": "adapt",
+            "image_width": 100,
+            "image_position": "top",
+            "icon": "",
+            "icon_container": "rounded",
+            "icon_size": 3.8,
+            "icon_color": "#ffffff",
+            "icon_background_color": "#ededed",
+            "background_gradient": "linear-gradient(320deg, rgba(56, 78, 197, 1) 16%, rgba(203, 68, 194, 1) 52%, rgba(255, 201, 104, 1) 87%)",
+            "title": "<strong>Studio++ quality++ portraits.</strong>",
+            "heading_tag": "h3",
+            "heading_size": "h1",
+            "heading_size_custom": 2.4,
+            "text": "",
+            "text_size": "t3",
+            "button_text_size": "t3",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "link",
+            "button_style_show_arrow": true,
+            "card_link": "",
+            "card_color_scheme": "scheme-1",
+            "color_scheme_bg_fix": false
+          }
+        },
+        "column_background_9Cj4KD": {
+          "type": "column_background",
+          "settings": {
+            "column_alignment": "left",
+            "text_vertical_alignment": "justify-center",
+            "content_padding": 3,
+            "image_overlay_opacity": 0,
+            "icon": "",
+            "icon_container": "none",
+            "icon_size": 3.4,
+            "icon_color": "",
+            "icon_background_color": "#ededed",
+            "background_gradient": "",
+            "title": "",
+            "heading_tag": "h3",
+            "heading_size": "h3",
+            "heading_size_custom": 2.4,
+            "text": "",
+            "text_size": "t3",
+            "button_text_size": "t3",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "primary",
+            "button_style_show_arrow": false,
+            "card_link": "",
+            "card_color_scheme": "scheme-3",
+            "color_scheme_bg_fix": false
+          }
+        },
+        "column_standard_WBakYD": {
+          "type": "column_standard",
+          "settings": {
+            "column_alignment": "center",
+            "text_vertical_alignment": "justify-center",
+            "content_padding": 6.7,
+            "image_ratio": "adapt",
+            "image_width": 100,
+            "image_position": "top",
+            "icon": "",
+            "icon_container": "rounded",
+            "icon_size": 3.8,
+            "icon_color": "#ffffff",
+            "icon_background_color": "#ededed",
+            "background_gradient": "linear-gradient(320deg, rgba(56, 78, 197, 1) 16%, rgba(203, 68, 194, 1) 52%, rgba(255, 201, 104, 1) 87%)",
+            "title": "<strong>Shop phones.</strong>",
+            "heading_tag": "h3",
+            "heading_size": "h0",
+            "heading_size_custom": 2.4,
+            "text": "",
+            "text_size": "t0",
+            "button_text_size": "t0",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "link",
+            "button_style_show_arrow": true,
+            "card_link": "",
+            "card_color_scheme": "scheme-3",
+            "color_scheme_bg_fix": true
+          }
+        }
+      },
+      "block_order": [
+        "column_standard_NiNtRW",
+        "column_background_QRFdmV",
+        "column_standard_bpQNdp",
+        "column_background_FndECY",
+        "column_standard_BnK7Cw",
+        "column_background_9Cj4KD",
+        "column_standard_WBakYD"
+      ],
+      "settings": {
+        "icon_bottom": false,
+        "desktop_section_height": 500,
+        "mobile_section_height": 340,
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "columns_desktop": "3",
+        "columns_desktop_scale": true,
+        "columns_mobile": "1",
+        "image_overlay_opacity": 0,
+        "content_max_width": "m",
+        "desktop_heading_alignment": "left",
+        "mobile_heading_alignment": "left",
+        "title": "",
+        "italic_convert": "",
+        "heading_size": "h2",
+        "text": "",
+        "text_size": "t3",
+        "view_all_link": "",
+        "view_all_text": "",
+        "view_all_text_size": "t3",
+        "color_scheme": "scheme-3",
+        "card_shadow": false,
+        "line_separator": "",
+        "top_padding": "pt-s2",
+        "bottom_padding": "pb-s15",
+        "visibility": "",
+        "hide_when_empty": false,
+        "heading_tag": "h2"
+      }
+    },
+    "collection_list_8epked": {
+      "type": "collection-list",
+      "blocks": {
+        "featured_collection_qBeJF4": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": ""
+          }
+        },
+        "featured_collection_PT7mfD": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": ""
+          }
+        },
+        "featured_collection_pMjyUm": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": ""
+          }
+        },
+        "featured_collection_CjjKqU": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": ""
+          }
+        },
+        "featured_collection_tAz8JH": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": ""
+          }
+        },
+        "featured_collection_EeXLLe": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_qBeJF4",
+        "featured_collection_PT7mfD",
+        "featured_collection_pMjyUm",
+        "featured_collection_CjjKqU",
+        "featured_collection_tAz8JH",
+        "featured_collection_EeXLLe"
+      ],
+      "settings": {
+        "collections": [],
+        "collection_text_size": "t1",
+        "content_alignment": "md:justify-start",
+        "card_image_ratio": "circle",
+        "use_product_image": true,
+        "desktop_layout": "grid",
+        "mobile_layout": "carousel",
+        "columns_desktop": "6",
+        "columns_desktop_scale": false,
+        "columns_mobile": "2",
+        "full_width": false,
+        "content_max_width": "xs",
+        "desktop_heading_alignment": "left",
+        "mobile_heading_alignment": "left",
+        "title": "<em>Our range.</em> Check out everything on offer.",
+        "italic_convert": "accent",
+        "heading_size": "h2",
+        "text": "",
+        "text_size": "t3",
+        "show_view_all_link": false,
+        "view_all_link": "",
+        "view_all_text": "View more",
+        "view_all_text_size": "t3",
+        "view_all_card_visibility": "off",
+        "view_all_card_text": "More collections",
+        "color_scheme": "scheme-2",
+        "view_all_color_scheme": "scheme-2",
+        "line_separator": "border-top",
+        "top_padding": "pt-s15",
+        "bottom_padding": "pb-s15",
+        "visibility": "",
+        "hide_when_empty": false,
+        "heading_tag": "h2"
+      }
+    },
+    "image_hotspots_Htz98b": {
+      "type": "image-hotspots",
+      "blocks": {
+        "heading_tL9iB7": {
+          "type": "heading",
+          "settings": {
+            "heading": "Sound savings.",
+            "heading_italic_convert": "",
+            "heading_size": "custom",
+            "heading_size_custom": 4.6,
+            "heading_line_height_custom": 0.9,
+            "heading_tag": "h2"
+          }
+        },
+        "hotspot_cNtYtx": {
+          "type": "hotspot",
+          "settings": {
+            "hotspot_horizontal_position_desktop": 39,
+            "hotspot_vertical_position_desktop": 7,
+            "hotspot_horizontal_position_override_desktop": "",
+            "hotspot_vertical_position_override_desktop": "",
+            "hotspot_position_mobile": false,
+            "hotspot_horizontal_position_mobile": 50,
+            "hotspot_vertical_position_mobile": 50,
+            "hotspot_horizontal_position_override_mobile": "",
+            "hotspot_vertical_position_override_mobile": "",
+            "popover_product": "",
+            "title": "Pixa EarBudes Pro",
+            "popover_content": "<p>Immerse yourself in pure sound with Pixa Buds Pro, featuring advanced noise cancelling technology.</p>",
+            "popover_button_label": "Show me",
+            "popover_button_link": "",
+            "popover_button_style": "link",
+            "popover_button_show_arrow": true,
+            "hotspot_style": "price",
+            "hotspot_size_desktop": 50,
+            "hotspot_size_mobile": 33,
+            "hotspot_pulse": true,
+            "popover_width_desktop": 335,
+            "popover_title_size": "t1",
+            "popover_content_size": "t3",
+            "popover_button_text_size": "t3",
+            "popover_color_scheme": "",
+            "hotspot_background_color": "#ffffff",
+            "hotspot_foreground_color": "#222222",
+            "hotspot_opacity": 95,
+            "hotspot_visibility": ""
+          }
+        },
+        "hotspot_q6HUEH": {
+          "type": "hotspot",
+          "settings": {
+            "hotspot_horizontal_position_desktop": 42,
+            "hotspot_vertical_position_desktop": 80,
+            "hotspot_horizontal_position_override_desktop": "",
+            "hotspot_vertical_position_override_desktop": "",
+            "hotspot_position_mobile": false,
+            "hotspot_horizontal_position_mobile": 50,
+            "hotspot_vertical_position_mobile": 50,
+            "hotspot_horizontal_position_override_mobile": "",
+            "hotspot_vertical_position_override_mobile": "",
+            "popover_product": "",
+            "title": "Prime Buds",
+            "popover_content": "<p>Experience true wireless freedom and crystal-clear sound with Prime Buds. Perfect for active lifestyles.</p>",
+            "popover_button_label": "Show me",
+            "popover_button_link": "",
+            "popover_button_style": "link",
+            "popover_button_show_arrow": true,
+            "hotspot_style": "price",
+            "hotspot_size_desktop": 50,
+            "hotspot_size_mobile": 33,
+            "hotspot_pulse": true,
+            "popover_width_desktop": 335,
+            "popover_title_size": "t1",
+            "popover_content_size": "t3",
+            "popover_button_text_size": "t3",
+            "popover_color_scheme": "",
+            "hotspot_background_color": "#ffffff",
+            "hotspot_foreground_color": "#222222",
+            "hotspot_opacity": 95,
+            "hotspot_visibility": ""
+          }
+        },
+        "hotspot_kjGx6j": {
+          "type": "hotspot",
+          "settings": {
+            "hotspot_horizontal_position_desktop": 67,
+            "hotspot_vertical_position_desktop": 51,
+            "hotspot_horizontal_position_override_desktop": "",
+            "hotspot_vertical_position_override_desktop": "",
+            "hotspot_position_mobile": false,
+            "hotspot_horizontal_position_mobile": 50,
+            "hotspot_vertical_position_mobile": 50,
+            "hotspot_horizontal_position_override_mobile": "",
+            "hotspot_vertical_position_override_mobile": "",
+            "popover_product": "",
+            "title": "Sound On Headphones",
+            "popover_content": "<p>Say goodbye to tangled cords and hello to crystal clear sound.</p>",
+            "popover_button_label": "Show me",
+            "popover_button_link": "",
+            "popover_button_style": "link",
+            "popover_button_show_arrow": true,
+            "hotspot_style": "price",
+            "hotspot_size_desktop": 50,
+            "hotspot_size_mobile": 33,
+            "hotspot_pulse": true,
+            "popover_width_desktop": 335,
+            "popover_title_size": "t1",
+            "popover_content_size": "t3",
+            "popover_button_text_size": "t3",
+            "popover_color_scheme": "",
+            "hotspot_background_color": "#ffffff",
+            "hotspot_foreground_color": "#222222",
+            "hotspot_opacity": 95,
+            "hotspot_visibility": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_tL9iB7",
+        "hotspot_cNtYtx",
+        "hotspot_q6HUEH",
+        "hotspot_kjGx6j"
+      ],
+      "settings": {
+        "image_overlay_opacity": 4,
+        "skew_images": false,
+        "image_ratio": "landscape_wider",
+        "full_width": true,
+        "desktop_content_position": "md:justify-start md:items-end",
+        "content_max_width": "xs",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "center",
+        "show_text_box": "mobile",
+        "color_scheme": "scheme-1",
+        "container_color_scheme": "",
+        "line_separator": "",
+        "top_padding": "pt-s",
+        "bottom_padding": "pb-s",
+        "visibility": "",
+        "hide_when_empty": false
+      }
+    },
+    "product_list_6KCqcN": {
+      "type": "product-list",
+      "settings": {
+        "products": [],
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "columns_desktop": "4",
+        "columns_mobile": "1",
+        "full_width": false,
+        "content_max_width": "m",
+        "desktop_heading_alignment": "left",
+        "mobile_heading_alignment": "left",
+        "title": "Latest laptops",
+        "italic_convert": "accent",
+        "heading_size": "h2",
+        "text": "<p>Gaming? Working? Creating? We've got you covered.</p>",
+        "text_size": "t2",
+        "show_view_all_link": true,
+        "view_all_link": "",
+        "view_all_text": "More laptops",
+        "view_all_text_size": "t3",
+        "view_all_card_visibility": "",
+        "view_all_card_text": "Nothing you like?",
+        "color_scheme": "",
+        "view_all_color_scheme": "scheme-10",
+        "line_separator": "border-bottom",
+        "top_padding": "pt-s",
+        "bottom_padding": "pb-s",
+        "visibility": "",
+        "hide_when_empty": false,
+        "heading_tag": "h2"
+      }
+    },
+    "image_with_collapsible_content_cDFDTE": {
+      "type": "image-with-collapsible-content",
+      "blocks": {
+        "heading_hyYkpx": {
+          "type": "heading",
+          "settings": {
+            "heading": "Next level fitness",
+            "heading_italic_convert": "",
+            "heading_size": "h2",
+            "heading_size_custom": 2.4,
+            "heading_line_height_custom": 1.2,
+            "heading_tag": "h2"
+          }
+        },
+        "collapsible_row_Lz4Qip": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Monitor your health",
+            "icon": "watch",
+            "image_width": 20,
+            "row_heading_tag": "h3",
+            "row_content": "<p>Smart watches are essential tools for tracking your fitness journey, recording everything from heart rate and VO2 max to workout duration and performance metrics. </p><p>Explore our latest special offers on smart bands and discover how these powerful devices can elevate your workouts, help you stay motivated, and keep your health goals within reach.</p>",
+            "page": "",
+            "button_text_size": "t2",
+            "button_label_1": "Smart bands",
+            "button_link_1": "",
+            "button_style_1": "link",
+            "button_style_1_show_arrow": true
+          }
+        },
+        "collapsible_row_HWxEic": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Pump up the jam",
+            "icon": "headset",
+            "image_width": 20,
+            "row_heading_tag": "h3",
+            "row_content": "<p>Keep the motivation going and find your perfect rhythm with high-quality noise-canceling earbuds or headphones. </p><p>Blocking out distractions helps you stay focused, whether you're powering through a run or hitting a new personal best at the gym. Investing in a pair during a sale not only saves you money but also transforms your workouts into immersive, energizing experiences. </p><p>Don’t miss the chance to upgrade your fitness routine with the right sound.</p>",
+            "page": "",
+            "button_text_size": "t2",
+            "button_label_1": "Audio fitness",
+            "button_link_1": "",
+            "button_style_1": "link",
+            "button_style_1_show_arrow": true
+          }
+        },
+        "collapsible_row_JJCbNt": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Sync it all up",
+            "icon": "phone_portrait",
+            "image_width": 20,
+            "row_heading_tag": "h3",
+            "row_content": "<p>Phones can significantly amplify your fitness journey by syncing all your health and wellness data in one convenient place. </p><p>From step counts and calorie tracking to sleep patterns and workout history, these devices work seamlessly with your favorite fitness apps to keep everything organized. Investing in a reliable smartphone lets you effortlessly track your progress, set goals, and stay accountable.</p>",
+            "page": "",
+            "button_text_size": "t3",
+            "button_label_1": "Shop phones",
+            "button_link_1": "",
+            "button_style_1": "link",
+            "button_style_1_show_arrow": true
+          }
+        }
+      },
+      "block_order": [
+        "heading_hyYkpx",
+        "collapsible_row_Lz4Qip",
+        "collapsible_row_HWxEic",
+        "collapsible_row_JJCbNt"
+      ],
+      "settings": {
+        "show_line_separator": false,
+        "row_heading_size": "t0",
+        "row_text_size": "t2",
+        "image_overlay_opacity": 28,
+        "desktop_section_height": 510,
+        "mobile_section_height": 280,
+        "desktop_media_width": 45,
+        "layout": "text_first",
+        "content_layout": "no-overlap-separate",
+        "show_header_beside": true,
+        "content_max_width": "m",
+        "desktop_heading_alignment": "center",
+        "mobile_heading_alignment": "center",
+        "desktop_content_position": "md:justify-center md:items-center",
+        "mobile_content_position": "justify-center items-center",
+        "title": "Your perfect++ [training partner|fitness tracker|AI assistant|sleep tracker|smart watch]",
+        "italic_convert": "",
+        "heading_size": "h3",
+        "text": "",
+        "text_size": "t3",
+        "button_label": "Shop fitness",
+        "button_link": "",
+        "button_style": "secondary",
+        "button_text_size": "t6",
+        "button_style_show_arrow": true,
+        "section_color_scheme": "scheme-2",
+        "color_scheme": "",
+        "image_overlay_color_scheme": "scheme-696b1fea-75c6-4168-95e7-01293fe60080",
+        "show_content_shadow": false,
+        "line_separator": "",
+        "top_padding": "pt-s",
+        "bottom_padding": "pb-s",
+        "heading_tag": "h3",
+        "visibility": "",
+        "hide_when_empty": false
+      }
+    },
+    "video_with_text_fbpiJb": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_wdmLgE": {
+          "type": "heading",
+          "settings": {
+            "heading": "Can your old phone do <em>this</em>?",
+            "heading_italic_convert": "glow_pulsating",
+            "heading_size": "h2",
+            "heading_size_custom": 2.4,
+            "heading_line_height_custom": 1.2,
+            "heading_tag": "h2"
+          }
+        },
+        "text_hYXjWA": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The brand new Solar S24 Ultra - with dynamic background blur.</p>",
+            "text_size": "t2"
+          }
+        },
+        "buttons_NqVRUE": {
+          "type": "buttons",
+          "settings": {
+            "button_text_size": "t3",
+            "button_label_1": "Show me more",
+            "button_link_1": "",
+            "button_style_1": "link",
+            "button_style_1_show_arrow": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "secondary",
+            "button_style_2_show_arrow": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_wdmLgE",
+        "text_hYXjWA",
+        "buttons_NqVRUE"
+      ],
+      "custom_css": [],
+      "settings": {
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "enable_video_autoplay": true,
+        "controls_position": "bottom_right",
+        "playback_controls": "custom",
+        "playback_end": "loop",
+        "video_cover": true,
+        "video_aspect_ratio": "1.77",
+        "desktop_section_height": 500,
+        "mobile_section_height": 400,
+        "desktop_media_width": 50,
+        "desktop_media_scale": 100,
+        "layout": "media_first",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "text_max_width": "xxs",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "scheme-10",
+        "color_scheme": "scheme-10",
+        "show_content_shadow": false,
+        "line_separator": "",
+        "top_padding": "pt-s15",
+        "bottom_padding": "pb-s15",
+        "visibility": "",
+        "hide_when_empty": false,
+        "lazy_load": true
+      }
+    },
+    "image_banner_F3JKQU": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_g73hHx": {
+          "type": "heading",
+          "settings": {
+            "heading": "Launching in...",
+            "heading_italic_convert": "",
+            "heading_size": "custom",
+            "heading_size_custom": 2.8,
+            "heading_line_height_custom": 1.2,
+            "heading_tag": "h2"
+          }
+        },
+        "countdown_BVtJRN": {
+          "type": "countdown",
+          "settings": {
+            "end_date": "",
+            "end_time": "",
+            "end_action": "hide",
+            "end_message": "You just missed it!",
+            "abbreviate_units": true,
+            "countdown_size": 30,
+            "separator": ".",
+            "countdown_font_weight": "bold",
+            "text_alignment": "center",
+            "countdown_container": "none",
+            "countdown_color": "#000000",
+            "countdown_background_color": "#ffffff",
+            "countdown_background_gradient": ""
+          }
+        },
+        "buttons_3w3mEX": {
+          "type": "buttons",
+          "settings": {
+            "button_text_size": "t2",
+            "button_label_1": "Pre-order",
+            "button_link_1": "",
+            "button_style_1": "link",
+            "button_style_1_show_arrow": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "secondary",
+            "button_style_2_show_arrow": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_g73hHx",
+        "countdown_BVtJRN",
+        "buttons_3w3mEX"
+      ],
+      "settings": {
+        "image_overlay_opacity": 0,
+        "image_link": "",
+        "fix_image": false,
+        "skew_images": false,
+        "stack_images_on_mobile": true,
+        "image_ratio": "landscape_wide",
+        "desktop_section_height": 500,
+        "mobile_section_height": 400,
+        "full_width": false,
+        "full_width_animate": false,
+        "desktop_content_position": "md:justify-end md:items-start",
+        "mobile_content_position": "justify-center items-center",
+        "content_max_width": "xs",
+        "desktop_content_alignment": "center",
+        "mobile_content_alignment": "center",
+        "show_text_box": "off",
+        "show_text_below": true,
+        "color_scheme": "scheme-2",
+        "container_color_scheme": "scheme-1",
+        "line_separator": "",
+        "top_padding": "pt-s",
+        "bottom_padding": "pb-s",
+        "visibility": "",
+        "hide_when_empty": false
+      }
+    },
+    "scrolling_text_9ymWCM": {
+      "type": "scrolling-text",
+      "blocks": {
+        "heading_QgwRbi": {
+          "type": "heading",
+          "settings": {
+            "heading": "Prime S24 Plus phone launches soon!",
+            "heading_italic_convert": "light",
+            "heading_size": "h4",
+            "heading_size_custom": 2.4,
+            "heading_line_height_custom": 1.2,
+            "heading_tag": "h2"
+          }
+        },
+        "buttons_dBpWfM": {
+          "type": "buttons",
+          "settings": {
+            "button_text_size": "t6",
+            "button_label_1": "Pre-order now",
+            "button_link_1": "/",
+            "button_style_1": "secondary",
+            "button_style_1_show_arrow": true
+          }
+        },
+        "heading_tLdCG3": {
+          "type": "heading",
+          "settings": {
+            "heading": "Pre-order now to avoid disappointment",
+            "heading_italic_convert": "light",
+            "heading_size": "h4",
+            "heading_size_custom": 2.4,
+            "heading_line_height_custom": 1.2,
+            "heading_tag": "h2"
+          }
+        },
+        "stat_9xeeVk": {
+          "type": "stat",
+          "settings": {
+            "stat_caption": "",
+            "stat_number": "198",
+            "stat_subheading": "<p>in stock now</p>",
+            "stat_animate": true,
+            "stat_caption_style": "caption-with-letter-spacing",
+            "stat_style": "text-body",
+            "stat_size": "h0",
+            "stat_size_custom": 2.4,
+            "stat_color": "",
+            "stat_text_gradient": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_QgwRbi",
+        "buttons_dBpWfM",
+        "heading_tLdCG3",
+        "stat_9xeeVk"
+      ],
+      "settings": {
+        "full_width": true,
+        "spacing": 1.8,
+        "gap": 5.8,
+        "speed": 19,
+        "direction": "normal",
+        "pause_on_hover": true,
+        "color_scheme": "scheme-4",
+        "top_padding": "pt-0",
+        "bottom_padding": "pb-0",
+        "visibility": "",
+        "hide_when_empty": false
+      }
+    },
+    "featured_blog_cFnRJH": {
+      "type": "featured-blog",
+      "settings": {
+        "blog": "",
+        "posts_to_show": 7,
+        "show_image": true,
+        "show_date": true,
+        "show_author": false,
+        "show_reading_estimate": true,
+        "show_first_tag": true,
+        "excerpt_mode": "none",
+        "blog_card_featured": "",
+        "featured_excerpt_mode": "short",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "columns_desktop": "4",
+        "full_width": false,
+        "content_max_width": "m",
+        "desktop_heading_alignment": "center",
+        "mobile_heading_alignment": "left",
+        "title": "From the<em> Blog</em>",
+        "italic_convert": "accent",
+        "heading_size": "h1",
+        "text": "<p>Our blog, covering everything tech.</p>",
+        "text_size": "t2",
+        "show_view_all_link": true,
+        "view_all_text": "Read blog",
+        "view_all_text_size": "t2",
+        "view_all_card_visibility": "",
+        "view_all_card_text": "Keep reading",
+        "color_scheme": "",
+        "view_all_color_scheme": "",
+        "line_separator": "border-top",
+        "top_padding": "pt-s",
+        "bottom_padding": "pb-s",
+        "visibility": "",
+        "hide_when_empty": false,
+        "heading_tag": "h2"
+      }
+    },
+    "stats_JYTTVY": {
+      "type": "stats",
+      "blocks": {
+        "column_standard_4BXcEh": {
+          "type": "column_standard",
+          "settings": {
+            "stat_caption": "Over",
+            "stat_number": "142k",
+            "title": "products sold",
+            "heading_size": "h4",
+            "stat_color": "#f1b726",
+            "stat_text_gradient": "linear-gradient(276deg, rgba(255, 228, 49, 1), rgba(249, 149, 32, 1) 59%)",
+            "icon": "",
+            "icon_container": "none",
+            "icon_size": 3.4,
+            "icon_color": "",
+            "icon_background_color": "#ededed",
+            "background_gradient": "",
+            "text": "",
+            "text_size": "t3",
+            "image_ratio": "adapt",
+            "image_width": 100,
+            "image_position": "below_text",
+            "button_text_size": "t3",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "primary",
+            "button_style_show_arrow": false,
+            "card_link": "",
+            "card_color_scheme": "scheme-10",
+            "color_scheme_bg_fix": true
+          }
+        },
+        "column_standard_Y8eq4t": {
+          "type": "column_standard",
+          "settings": {
+            "stat_caption": "With",
+            "stat_number": "95%",
+            "title": "positive reviews",
+            "heading_size": "h4",
+            "stat_color": "#e937d6",
+            "stat_text_gradient": "linear-gradient(238deg, rgba(249, 119, 255, 1) 8%, rgba(186, 54, 255, 1) 69%)",
+            "icon": "",
+            "icon_container": "none",
+            "icon_size": 3.4,
+            "icon_color": "",
+            "icon_background_color": "#ededed",
+            "background_gradient": "",
+            "text": "",
+            "text_size": "t3",
+            "image_ratio": "adapt",
+            "image_width": 100,
+            "image_position": "below_text",
+            "button_text_size": "t3",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "primary",
+            "button_style_show_arrow": false,
+            "card_link": "",
+            "card_color_scheme": "scheme-10",
+            "color_scheme_bg_fix": true
+          }
+        },
+        "column_standard_yVfiA3": {
+          "type": "column_standard",
+          "settings": {
+            "stat_caption": "Selling in",
+            "stat_number": "12",
+            "title": "territories",
+            "heading_size": "h4",
+            "stat_color": "#00ffff",
+            "stat_text_gradient": "linear-gradient(106deg, rgba(87, 247, 255, 1) 6%, rgba(33, 249, 239, 1) 68%)",
+            "icon": "",
+            "icon_container": "none",
+            "icon_size": 3.4,
+            "icon_color": "",
+            "icon_background_color": "#ededed",
+            "background_gradient": "",
+            "text": "",
+            "text_size": "t3",
+            "image_ratio": "adapt",
+            "image_width": 100,
+            "image_position": "below_text",
+            "button_text_size": "t3",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "primary",
+            "button_style_show_arrow": false,
+            "card_link": "",
+            "card_color_scheme": "scheme-10",
+            "color_scheme_bg_fix": true
+          }
+        }
+      },
+      "block_order": [
+        "column_standard_4BXcEh",
+        "column_standard_Y8eq4t",
+        "column_standard_yVfiA3"
+      ],
+      "settings": {
+        "stat_animate": true,
+        "stat_caption_style": "caption-with-letter-spacing",
+        "stat_style": "text-body",
+        "heading_style": "text-body",
+        "stat_size": "custom",
+        "stat_size_custom": 5,
+        "desktop_section_height": 250,
+        "mobile_section_height": 0,
+        "column_alignment": "center",
+        "text_vertical_alignment": "justify-center",
+        "spacing_grid": 28,
+        "content_padding": 2,
+        "columns_desktop": 3,
+        "columns_desktop_scale": false,
+        "full_width_section": true,
+        "image_overlay_opacity": 0,
+        "content_max_width": "m",
+        "desktop_heading_alignment": "center",
+        "mobile_heading_alignment": "center",
+        "title": "Who, us?",
+        "italic_convert": "",
+        "heading_size": "h0",
+        "text": "",
+        "text_size": "t1",
+        "view_all_link": "",
+        "view_all_text": "",
+        "view_all_text_size": "t3",
+        "color_scheme": "scheme-10",
+        "card_shadow": false,
+        "line_separator": "",
+        "top_padding": "pt-s15",
+        "bottom_padding": "pb-s05",
+        "visibility": "",
+        "hide_when_empty": false,
+        "heading_tag": "h2"
+      }
+    },
+    "testimonials_eeVUTL": {
+      "type": "testimonials",
+      "blocks": {
+        "column_standard_9k8BGU": {
+          "type": "column_standard",
+          "settings": {
+            "image_ratio": "adapt",
+            "image_width": 100,
+            "rating_stars": 5,
+            "title": "<strong>Fast shipping</strong>",
+            "heading_tag": "h3",
+            "text": "<p>Ordered a laptop and it arrived the next day. Super impressed with the speed and the careful packaging.</p>",
+            "author_name": "Jordan Smith",
+            "author_caption": "Seattle, Washington",
+            "card_link": "",
+            "card_color_scheme": "scheme-3",
+            "color_scheme_bg_fix": false
+          }
+        },
+        "column_standard_fpye6t": {
+          "type": "column_standard",
+          "settings": {
+            "image_ratio": "adapt",
+            "image_width": 100,
+            "rating_stars": 5,
+            "title": "<strong>Excellent service</strong>",
+            "heading_tag": "h3",
+            "text": "<p>Customer support was helpful; they resolved my issue in minutes. Really appreciated the follow-up email to ensure satisfaction.</p>",
+            "author_name": "Taylor Christos",
+            "author_caption": "Austin, Texas",
+            "card_link": "",
+            "card_color_scheme": "scheme-3",
+            "color_scheme_bg_fix": false
+          }
+        },
+        "column_standard_jUrPVX": {
+          "type": "column_standard",
+          "settings": {
+            "image_ratio": "adapt",
+            "image_width": 100,
+            "rating_stars": 5,
+            "title": "<strong>Great selection</strong>",
+            "heading_tag": "h3",
+            "text": "<p>Wide variety of tech products from phones to laptops. Found everything I needed in one place, very convenient.</p>",
+            "author_name": "Alex Williams",
+            "author_caption": "London, England",
+            "card_link": "",
+            "card_color_scheme": "scheme-3",
+            "color_scheme_bg_fix": false
+          }
+        },
+        "column_standard_RLXXGQ": {
+          "type": "column_standard",
+          "settings": {
+            "image_ratio": "adapt",
+            "image_width": 100,
+            "rating_stars": 5,
+            "title": "<strong>Top quality</strong>",
+            "heading_tag": "h3",
+            "text": "<p>The smartphone I bought exceeded my expectations. Top-notch quality, sleek design, and it came with a free case!</p>",
+            "author_name": "Sam Davis",
+            "author_caption": "San Francisco, California",
+            "card_link": "",
+            "card_color_scheme": "scheme-3",
+            "color_scheme_bg_fix": false
+          }
+        },
+        "column_standard_wBCitV": {
+          "type": "column_standard",
+          "settings": {
+            "image_ratio": "adapt",
+            "image_width": 100,
+            "rating_stars": 5,
+            "title": "<strong>Reliable store</strong>",
+            "heading_tag": "h3",
+            "text": "<p>Have ordered multiple times, always received exactly what was described. Products are genuine and fully functional.</p>",
+            "author_name": "Casey Brown",
+            "author_caption": "Denver, Colorado",
+            "card_link": "",
+            "card_color_scheme": "scheme-3",
+            "color_scheme_bg_fix": false
+          }
+        },
+        "column_standard_Gzb6hm": {
+          "type": "column_standard",
+          "settings": {
+            "image_ratio": "adapt",
+            "image_width": 100,
+            "rating_stars": 5,
+            "title": "<strong>User-friendly website</strong>",
+            "heading_tag": "h3",
+            "text": "<p>Easy to navigate and make purchases. A hassle-free shopping experience with clear descriptions and transparent pricing.</p>",
+            "author_name": "Riley Wilson",
+            "author_caption": "Boston, Massachusetts",
+            "card_link": "",
+            "card_color_scheme": "scheme-3",
+            "color_scheme_bg_fix": false
+          }
+        }
+      },
+      "block_order": [
+        "column_standard_9k8BGU",
+        "column_standard_fpye6t",
+        "column_standard_jUrPVX",
+        "column_standard_RLXXGQ",
+        "column_standard_wBCitV",
+        "column_standard_Gzb6hm"
+      ],
+      "settings": {
+        "review_style": "star",
+        "rating_size": 3,
+        "heading_style": "text-body",
+        "card_heading_size": "h5",
+        "card_text_size": "t3",
+        "author_line": true,
+        "desktop_section_height": 330,
+        "mobile_section_height": 200,
+        "column_alignment": "left",
+        "text_vertical_alignment": "justify-center",
+        "content_padding": 4,
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "columns_desktop": "3",
+        "columns_desktop_scale": true,
+        "full_width": false,
+        "image_overlay_opacity": 0,
+        "content_max_width": "m",
+        "desktop_heading_alignment": "center",
+        "mobile_heading_alignment": "left",
+        "title": "",
+        "italic_convert": "",
+        "heading_size": "h4",
+        "text": "",
+        "text_size": "t3",
+        "view_all_link": "",
+        "view_all_text": "",
+        "view_all_text_size": "t3",
+        "color_scheme": "scheme-10",
+        "star_color": "#f5e121",
+        "card_shadow": true,
+        "line_separator": "",
+        "top_padding": "pt-s05",
+        "bottom_padding": "pb-s15",
+        "visibility": "",
+        "hide_when_empty": false,
+        "heading_tag": "h2"
+      }
+    },
+    "rich_text_mzkpme": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_TnwzeG": {
+          "type": "heading",
+          "settings": {
+            "heading": "More to explore",
+            "heading_italic_convert": "",
+            "heading_size": "h3",
+            "heading_size_custom": 2.4,
+            "heading_line_height_custom": 1.2,
+            "heading_tag": "h2"
+          }
+        },
+        "buttons_CQDgpP": {
+          "type": "buttons",
+          "settings": {
+            "button_text_size": "t6",
+            "button_label_1": "Explore",
+            "button_link_1": "/",
+            "button_style_1": "primary",
+            "button_style_1_show_arrow": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "secondary",
+            "button_style_2_show_arrow": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_TnwzeG",
+        "buttons_CQDgpP"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_max_width": "m",
+        "desktop_content_alignment": "center",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "scheme-1",
+        "container_color_scheme": "scheme-1",
+        "show_content_shadow": false,
+        "line_separator": "",
+        "top_padding": "pt-s",
+        "bottom_padding": "pb-s05",
+        "visibility": "",
+        "hide_when_empty": false
+      }
+    },
+    "scrolling_text_XDEjRT": {
+      "type": "scrolling-text",
+      "blocks": {
+        "icon_UXkJeW": {
+          "type": "icon",
+          "settings": {
+            "icon": "battery_charging",
+            "icon_container": "rounded",
+            "icon_size": 6.8,
+            "icon_color": "",
+            "icon_background_color": "#ffffff",
+            "background_gradient": ""
+          }
+        },
+        "icon_bCibAX": {
+          "type": "icon",
+          "settings": {
+            "icon": "game_controller",
+            "icon_container": "rounded",
+            "icon_size": 6.8,
+            "icon_color": "",
+            "icon_background_color": "#ffffff",
+            "background_gradient": ""
+          }
+        },
+        "icon_Gg3QUH": {
+          "type": "icon",
+          "settings": {
+            "icon": "bulb",
+            "icon_container": "rounded",
+            "icon_size": 6.8,
+            "icon_color": "",
+            "icon_background_color": "#ffffff",
+            "background_gradient": ""
+          }
+        },
+        "icon_XLjfYB": {
+          "type": "icon",
+          "settings": {
+            "icon": "camera",
+            "icon_container": "rounded",
+            "icon_size": 6.8,
+            "icon_color": "",
+            "icon_background_color": "#ffffff",
+            "background_gradient": ""
+          }
+        },
+        "icon_gki4Jw": {
+          "type": "icon",
+          "settings": {
+            "icon": "speedometer",
+            "icon_container": "rounded",
+            "icon_size": 6.8,
+            "icon_color": "",
+            "icon_background_color": "#ffffff",
+            "background_gradient": ""
+          }
+        },
+        "icon_6DDbEf": {
+          "type": "icon",
+          "settings": {
+            "icon": "computer",
+            "icon_container": "rounded",
+            "icon_size": 6.8,
+            "icon_color": "",
+            "icon_background_color": "#ffffff",
+            "background_gradient": ""
+          }
+        },
+        "icon_Dq8VHn": {
+          "type": "icon",
+          "settings": {
+            "icon": "cellular",
+            "icon_container": "rounded",
+            "icon_size": 6.8,
+            "icon_color": "",
+            "icon_background_color": "#ffffff",
+            "background_gradient": ""
+          }
+        },
+        "icon_YRDfrc": {
+          "type": "icon",
+          "settings": {
+            "icon": "phone_portrait",
+            "icon_container": "rounded",
+            "icon_size": 6.8,
+            "icon_color": "",
+            "icon_background_color": "#ffffff",
+            "background_gradient": ""
+          }
+        },
+        "icon_nmpP3p": {
+          "type": "icon",
+          "settings": {
+            "icon": "mic",
+            "icon_container": "rounded",
+            "icon_size": 6.8,
+            "icon_color": "",
+            "icon_background_color": "#ffffff",
+            "background_gradient": ""
+          }
+        },
+        "icon_MLyRGg": {
+          "type": "icon",
+          "settings": {
+            "icon": "cog",
+            "icon_container": "rounded",
+            "icon_size": 6.8,
+            "icon_color": "",
+            "icon_background_color": "#ffffff",
+            "background_gradient": ""
+          }
+        },
+        "icon_wUhPgE": {
+          "type": "icon",
+          "settings": {
+            "icon": "bicycle",
+            "icon_container": "rounded",
+            "icon_size": 6.8,
+            "icon_color": "",
+            "icon_background_color": "#ffffff",
+            "background_gradient": ""
+          }
+        },
+        "icon_gwU9f6": {
+          "type": "icon",
+          "settings": {
+            "icon": "tv",
+            "icon_container": "rounded",
+            "icon_size": 6.8,
+            "icon_color": "",
+            "icon_background_color": "#ffffff",
+            "background_gradient": ""
+          }
+        },
+        "icon_n8Tep7": {
+          "type": "icon",
+          "settings": {
+            "icon": "bluetooth",
+            "icon_container": "rounded",
+            "icon_size": 6.8,
+            "icon_color": "",
+            "icon_background_color": "#ffffff",
+            "background_gradient": ""
+          }
+        },
+        "icon_rwJzQp": {
+          "type": "icon",
+          "settings": {
+            "icon": "battery_half",
+            "icon_container": "rounded",
+            "icon_size": 6.8,
+            "icon_color": "",
+            "icon_background_color": "#ffffff",
+            "background_gradient": ""
+          }
+        },
+        "icon_7hMxhK": {
+          "type": "icon",
+          "settings": {
+            "icon": "headset",
+            "icon_container": "rounded",
+            "icon_size": 6.8,
+            "icon_color": "",
+            "icon_background_color": "#ffffff",
+            "background_gradient": ""
+          }
+        },
+        "icon_PB3XnH": {
+          "type": "icon",
+          "settings": {
+            "icon": "videocam",
+            "icon_container": "rounded",
+            "icon_size": 6.8,
+            "icon_color": "",
+            "icon_background_color": "#ffffff",
+            "background_gradient": ""
+          }
+        },
+        "icon_DJTUKt": {
+          "type": "icon",
+          "settings": {
+            "icon": "watch",
+            "icon_container": "rounded",
+            "icon_size": 6.8,
+            "icon_color": "",
+            "icon_background_color": "#ffffff",
+            "background_gradient": ""
+          }
+        },
+        "icon_Ghj8Tn": {
+          "type": "icon",
+          "settings": {
+            "icon": "power",
+            "icon_container": "rounded",
+            "icon_size": 6.8,
+            "icon_color": "",
+            "icon_background_color": "#ffffff",
+            "background_gradient": ""
+          }
+        }
+      },
+      "block_order": [
+        "icon_UXkJeW",
+        "icon_bCibAX",
+        "icon_Gg3QUH",
+        "icon_XLjfYB",
+        "icon_gki4Jw",
+        "icon_6DDbEf",
+        "icon_Dq8VHn",
+        "icon_YRDfrc",
+        "icon_nmpP3p",
+        "icon_MLyRGg",
+        "icon_wUhPgE",
+        "icon_gwU9f6",
+        "icon_n8Tep7",
+        "icon_rwJzQp",
+        "icon_7hMxhK",
+        "icon_PB3XnH",
+        "icon_DJTUKt",
+        "icon_Ghj8Tn"
+      ],
+      "settings": {
+        "full_width": true,
+        "spacing": 1,
+        "gap": 1,
+        "speed": 5,
+        "direction": "normal",
+        "pause_on_hover": true,
+        "color_scheme": "scheme-1",
+        "top_padding": "pt-0",
+        "bottom_padding": "pb-s",
+        "visibility": "",
+        "hide_when_empty": false
+      }
+    },
+    "section_tabs_HGyt9P": {
+      "type": "section-tabs",
+      "settings": {
+        "section_tabs": "2",
+        "tab1": "Lavender",
+        "tab2": "Sapphire",
+        "tab3": "",
+        "tab4": "",
+        "tab_style": "switch",
+        "tab_alignment": "center",
+        "tab_text_size": "t3",
+        "content_max_width": "m",
+        "desktop_heading_alignment": "center",
+        "mobile_heading_alignment": "center",
+        "title": "Find your <em>vibe</em>",
+        "italic_convert": "accent",
+        "heading_size": "h2",
+        "text": "",
+        "text_size": "t2",
+        "color_scheme": "scheme-2",
+        "top_padding": "pt-s",
+        "bottom_padding": "pb-s05",
+        "heading_tag": "h2"
+      }
+    },
+    "image_banner_XwMLKr": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_F7XXB8": {
+          "type": "heading",
+          "settings": {
+            "heading": "Product in Lavender",
+            "heading_italic_convert": "",
+            "heading_size": "h3",
+            "heading_size_custom": 2.4,
+            "heading_line_height_custom": 1.2,
+            "heading_tag": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "heading_F7XXB8"
+      ],
+      "settings": {
+        "image_overlay_opacity": 22,
+        "image_link": "",
+        "fix_image": false,
+        "skew_images": false,
+        "stack_images_on_mobile": true,
+        "image_ratio": "custom",
+        "desktop_section_height": 530,
+        "mobile_section_height": 200,
+        "full_width": true,
+        "full_width_animate": false,
+        "desktop_content_position": "md:justify-center md:items-center",
+        "mobile_content_position": "justify-center items-center",
+        "content_max_width": "m",
+        "desktop_content_alignment": "center",
+        "mobile_content_alignment": "center",
+        "show_text_box": "off",
+        "show_text_below": true,
+        "color_scheme": "scheme-2",
+        "container_color_scheme": "scheme-6",
+        "line_separator": "",
+        "top_padding": "pt-0",
+        "bottom_padding": "pb-0",
+        "visibility": "",
+        "hide_when_empty": false
+      }
+    },
+    "image_banner_ph8Nky": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_cW3jFz": {
+          "type": "heading",
+          "settings": {
+            "heading": "Product in Sapphire",
+            "heading_italic_convert": "",
+            "heading_size": "h3",
+            "heading_size_custom": 2.4,
+            "heading_line_height_custom": 1.2,
+            "heading_tag": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "heading_cW3jFz"
+      ],
+      "settings": {
+        "image_overlay_opacity": 22,
+        "image_link": "",
+        "fix_image": false,
+        "skew_images": false,
+        "stack_images_on_mobile": true,
+        "image_ratio": "custom",
+        "desktop_section_height": 530,
+        "mobile_section_height": 200,
+        "full_width": true,
+        "full_width_animate": false,
+        "desktop_content_position": "md:justify-center md:items-center",
+        "mobile_content_position": "justify-center items-center",
+        "content_max_width": "m",
+        "desktop_content_alignment": "center",
+        "mobile_content_alignment": "center",
+        "show_text_box": "off",
+        "show_text_below": true,
+        "color_scheme": "scheme-2",
+        "container_color_scheme": "scheme-6",
+        "line_separator": "",
+        "top_padding": "pt-0",
+        "bottom_padding": "pb-0",
+        "visibility": "",
+        "hide_when_empty": false
+      }
+    },
+    "icons_with_text_jjRLYL": {
+      "type": "icons-with-text",
+      "blocks": {
+        "icon_with_text_DiXBxY": {
+          "type": "icon_with_text",
+          "settings": {
+            "icon": "shield_checkmark",
+            "icon_container": "none",
+            "icon_color": "",
+            "icon_background_color": "#ededed",
+            "background_gradient": "",
+            "image_width": 40,
+            "title": "<strong>WELL TRUSTED</strong>",
+            "text": "Over 100k customers",
+            "card_link": ""
+          }
+        },
+        "icon_with_text_R4kbUP": {
+          "type": "icon_with_text",
+          "settings": {
+            "icon": "truck",
+            "icon_container": "none",
+            "icon_color": "",
+            "icon_background_color": "#ededed",
+            "background_gradient": "",
+            "image_width": 40,
+            "title": "<strong>SUPER FAST</strong>",
+            "text": "With Express delivery",
+            "card_link": ""
+          }
+        },
+        "icon_with_text_CHfJVz": {
+          "type": "icon_with_text",
+          "settings": {
+            "icon": "chat_bubbles",
+            "icon_container": "none",
+            "icon_color": "",
+            "icon_background_color": "#ededed",
+            "background_gradient": "",
+            "image_width": 40,
+            "title": "<strong>EXPERT HELP</strong>",
+            "text": "Seven days a week",
+            "card_link": ""
+          }
+        },
+        "icon_with_text_eXN4Rt": {
+          "type": "icon_with_text",
+          "settings": {
+            "icon": "price_tags",
+            "icon_container": "none",
+            "icon_color": "",
+            "icon_background_color": "#ededed",
+            "background_gradient": "",
+            "image_width": 40,
+            "title": "<strong>BEST PRICES</strong>",
+            "text": "Unbeatable value",
+            "card_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "icon_with_text_DiXBxY",
+        "icon_with_text_R4kbUP",
+        "icon_with_text_CHfJVz",
+        "icon_with_text_eXN4Rt"
+      ],
+      "settings": {
+        "placement": "beside",
+        "content_vertical_alignment": "items-center",
+        "column_alignment": "left",
+        "vertical_padding": 2.4,
+        "icon_size": 3.2,
+        "heading_size": "t4",
+        "text_size": "t5",
+        "mobile_layout": "carousel",
+        "columns_mobile": "2",
+        "color_scheme": "scheme-3",
+        "line_separator": "",
+        "visibility": "",
+        "hide_when_empty": false
+      }
+    }
+  },
+  "order": [
+    "slideshow_hc4nU7",
+    "featured_collection_PCNhTz",
+    "video_banner_HNjJyy",
+    "rich_text_8NPrMc",
+    "multicolumn_mkJbMy",
+    "product_compare_kc3xBH",
+    "gallery_V7giWK",
+    "ribbon_banner_GLgrEp",
+    "multicolumn_pr4fHx",
+    "collection_list_8epked",
+    "image_hotspots_Htz98b",
+    "product_list_6KCqcN",
+    "image_with_collapsible_content_cDFDTE",
+    "video_with_text_fbpiJb",
+    "image_banner_F3JKQU",
+    "scrolling_text_9ymWCM",
+    "featured_blog_cFnRJH",
+    "stats_JYTTVY",
+    "testimonials_eeVUTL",
+    "rich_text_mzkpme",
+    "scrolling_text_XDEjRT",
+    "section_tabs_HGyt9P",
+    "image_banner_XwMLKr",
+    "image_banner_ph8Nky",
+    "icons_with_text_jjRLYL"
+  ]
+}

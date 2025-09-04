@@ -378,7 +378,9 @@
         "no_rates": "Vi skickar inte till denna destination.",
         "single_rate": "Det finns en fraktkostnad:",
         "multiple_rates": "Det finns flera fraktkostnader:",
-        "error": "Vänligen justera följande:"
+        "error": "Vänligen justera följande:",
+        "street_address": "Gatuadress",
+        "city": "Stad"
       }
     },
     "footer": {
@@ -469,6 +471,9 @@
     "compare": {
       "product_page_link": "Läs mer",
       "buy": "Köp"
+    },
+    "contact": {
+      "date_is_in_past": "Du kan inte välja ett datum som redan har passerat."
     }
   },
   "localization": {

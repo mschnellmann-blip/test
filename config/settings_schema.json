@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Ignite",
-    "theme_version": "1.6.1",
+    "theme_version": "2.1.2",
     "theme_author": "Benchmark Themes",
     "theme_documentation_url": "https://benchmarkthemes.com/help-center/ignite/getting-started/welcome/",
     "theme_support_url": "https://benchmarkthemes.com/help-center/ignite/getting-started/welcome/"
@@ -148,12 +148,18 @@
           "secondary_button_border": "secondary_button_label"
         }
       },
-
       {
         "type": "richtext",
         "id": "color_scheme_notes",
         "label": "Color scheme notes",
         "info": "Keep track of where and how color schemes are being used. This is purely for your benefit and changes nothing on the store."
+      },
+      {
+        "type": "checkbox",
+        "id": "color_scheme_fixed_background",
+        "label": "Fix background gradients on desktop",
+        "info": "Enabling this could degrade scroll performance.",
+        "default": true
       },
       {
         "type": "color",
@@ -559,6 +565,23 @@
       },
       {
         "type": "select",
+        "id": "pagination_border_width",
+        "options": [
+          {
+            "value": "0",
+            "label": "Hide"
+          },
+          {
+            "value": "0.1",
+            "label": "Show"
+          }
+        ],
+        "default": "0.1",
+        "visible_if": "{{ settings.pagination_style == 'standard' }}",
+        "label": "Pagination border"
+      },
+      {
+        "type": "select",
         "id": "pagination_text_size",
         "options": [
           {
@@ -591,23 +614,6 @@
         "label": "Color scheme",
         "info": "Only applies to the \"Standard\" pagination style.",
         "default": "scheme-2"
-      },
-      {
-        "type": "select",
-        "id": "pagination_border_width",
-        "options": [
-          {
-            "value": "0",
-            "label": "Hide"
-          },
-          {
-            "value": "0.1",
-            "label": "Show"
-          }
-        ],
-        "default": "0.1",
-        "info": "Only applies to the \"Standard\" pagination style.",
-        "label": "Pagination border"
       }
     ]
   },
@@ -927,6 +933,7 @@
       {
         "type": "checkbox",
         "id": "card_show_inventory_quantity",
+        "visible_if": "{{ settings.card_show_inventory != 'never' }}",
         "label": "Show inventory count",
         "default": true
       },
@@ -951,12 +958,14 @@
       {
         "type": "text",
         "id": "card_highlight_badge_label",
+        "visible_if": "{{ settings.card_highlight_badge_show }}",
         "label": "Highlights label",
         "info": "Optional. For a different label per product, create a 'Single line text' Product metafield with namespace and key 'custom.highlights_label'."
       },
       {
         "type": "range",
         "id": "card_highlight_badge_max",
+        "visible_if": "{{ settings.card_highlight_badge_show }}",
         "min": 0,
         "max": 30,
         "step": 1,
@@ -967,6 +976,7 @@
       {
         "type": "select",
         "id": "card_highlight_badge_weight",
+        "visible_if": "{{ settings.card_highlight_badge_show }}",
         "options": [
           {
             "value": "normal",
@@ -987,6 +997,7 @@
       {
         "type": "color",
         "id": "card_highlight_badge_color",
+        "visible_if": "{{ settings.card_highlight_badge_show }}",
         "label": "Badge color",
         "info": "Set to transparent to use text color. For a different color per product, create a 'Color' Product metafield with namespace and key 'custom.highlights_color'."
       },
@@ -1007,6 +1018,7 @@
       {
         "type": "range",
         "id": "card_option_badge_max",
+        "visible_if": "{{ settings.card_option_badge_options != blank }}",
         "min": 0,
         "max": 30,
         "step": 1,
@@ -1017,6 +1029,7 @@
       {
         "type": "select",
         "id": "card_option_badge_weight",
+        "visible_if": "{{ settings.card_option_badge_options != blank }}",
         "options": [
           {
             "value": "normal",
@@ -1037,6 +1050,7 @@
       {
         "type": "color",
         "id": "card_option_badge_color",
+        "visible_if": "{{ settings.card_option_badge_options != blank }}",
         "label": "Badge color",
         "info": "Set to transparent to use text color. For a different color per product, create a 'Color' Product metafield with namespace and key 'custom.options_badge_color'."
       },
@@ -1061,6 +1075,7 @@
       {
         "id": "product_icons_placement",
         "label": "Icon placement",
+        "visible_if": "{{ settings.product_icons_enabled }}",
         "type": "select",
         "options": [
           {
@@ -1081,6 +1096,7 @@
       {
         "type": "checkbox",
         "id": "product_icons_background",
+        "visible_if": "{{ settings.product_icons_enabled }}",
         "default": true,
         "label": "Show on a background accent",
         "info": "Uses the 'Background accent' in the color scheme."
@@ -1088,12 +1104,14 @@
       {
         "type": "text_alignment",
         "id": "product_icons_alignment",
+        "visible_if": "{{ settings.product_icons_enabled }}",
         "default": "left",
         "label": "Icon alignment"
       },
       {
         "type": "range",
         "id": "product_icons_size",
+        "visible_if": "{{ settings.product_icons_enabled }}",
         "min": 16,
         "max": 48,
         "step": 1,
@@ -1115,6 +1133,7 @@
       {
         "id": "swatch_placement",
         "label": "Swatch placement",
+        "visible_if": "{{ settings.swatch_enabled }}",
         "type": "select",
         "options": [
           {
@@ -1131,12 +1150,14 @@
       {
         "type": "text_alignment",
         "id": "swatch_alignment",
+        "visible_if": "{{ settings.swatch_enabled }}",
         "default": "left",
         "label": "Swatch alignment"
       },
       {
         "type": "range",
         "id": "swatch_size",
+        "visible_if": "{{ settings.swatch_enabled }}",
         "min": 0.8,
         "max": 2.4,
         "step": 0.1,
@@ -1147,6 +1168,7 @@
       {
         "type": "range",
         "id": "swatch_limit",
+        "visible_if": "{{ settings.swatch_enabled }}",
         "min": 3,
         "max": 50,
         "step": 1,
@@ -1156,6 +1178,7 @@
       {
         "type": "checkbox",
         "id": "swatch_hide_singles",
+        "visible_if": "{{ settings.swatch_enabled }}",
         "default": false,
         "label": "Hide single swatches"
       },
@@ -1172,6 +1195,7 @@
       {
         "type": "select",
         "id": "quick_add_popup",
+        "visible_if": "{{ settings.card_enable_quick_add }}",
         "options": [
           {
             "value": "standard",
@@ -1189,6 +1213,7 @@
       {
         "type": "select",
         "id": "quick_add_popup_style",
+        "visible_if": "{{ settings.card_enable_quick_add }}",
         "options": [
           {
             "value": "center",
@@ -1205,6 +1230,7 @@
       {
         "type": "select",
         "id": "quick_add_out_of_stock",
+        "visible_if": "{{ settings.card_enable_quick_add }}",
         "options": [
           {
             "value": "disabled",
@@ -1226,6 +1252,7 @@
       {
         "type": "select",
         "id": "quick_add",
+        "visible_if": "{{ settings.card_enable_quick_add }}",
         "options": [
           {
             "value": "standard",
@@ -1246,6 +1273,7 @@
       {
         "type": "select",
         "id": "quick_add_icon_over_image",
+        "visible_if": "{{ settings.card_enable_quick_add and settings.quick_add_popup == 'standard' }}",
         "options": [
           {
             "value": "never",
@@ -1265,12 +1293,12 @@
           }
         ],
         "default": "never",
-        "label": "Show button as icon over image",
-        "info": "Doesn't apply when the quick add type is 'Bulk order'."
+        "label": "Show button as icon over image"
       },
       {
         "type": "checkbox",
         "id": "quick_add_plus_icon",
+        "visible_if": "{{ settings.card_enable_quick_add and settings.quick_add_icon_over_image != 'never' }}",
         "default": false,
         "label": "Always use + as the add to cart icon"
       },
@@ -1483,9 +1511,9 @@
       {
         "type": "color_scheme",
         "id": "card_color_scheme",
+        "visible_if": "{{ settings.card_style == 'card' }}",
         "label": "Card color scheme",
-        "default": "scheme-2",
-        "info": "Only applies where the \"Style\" is \"Card\""
+        "default": "scheme-2"
       },
       {
         "type": "color",
@@ -1738,15 +1766,15 @@
       {
         "type": "color_scheme",
         "id": "blog_card_color_scheme",
+        "visible_if": "{{ settings.blog_card_style == 'card' }}",
         "label": "Card color scheme",
-        "default": "scheme-2",
-        "info": "Only applies where the \"Style\" is \"Card\""
+        "default": "scheme-2"
       },
       {
         "type": "checkbox",
         "id": "blog_card_shadow",
+        "visible_if": "{{ settings.blog_card_style == 'card' }}",
         "default": true,
-        "info": "Only applies to the \"Card\" style.",
         "label": "Show card shadow"
       },
       {
@@ -1920,6 +1948,7 @@
       {
         "type": "select",
         "id": "badge_sale_type",
+        "visible_if": "{{ settings.badge_sale_show }}",
         "label": "Sale type",
         "default": "percent",
         "options": [
@@ -1940,24 +1969,28 @@
       {
         "type": "color",
         "id": "badge_sale_text_color",
+        "visible_if": "{{ settings.badge_sale_show }}",
         "label": "Text",
         "default": "#ffffff"
       },
       {
         "type": "color",
         "id": "badge_sale_border_color",
+        "visible_if": "{{ settings.badge_sale_show }}",
         "default": "rgba(0,0,0,0)",
         "label": "Border"
       },
       {
         "type": "color",
         "id": "badge_sale_bg_color",
+        "visible_if": "{{ settings.badge_sale_show }}",
         "default": "rgba(0,0,0,0)",
         "label": "Background"
       },
       {
         "type": "color_background",
         "id": "badge_sale_background_gradient",
+        "visible_if": "{{ settings.badge_sale_show }}",
         "default": "linear-gradient(144deg, rgba(244, 43, 65, 0.8), rgba(218, 50, 67, 0.8) 97%, rgba(247, 23, 23, 0.8) 97.482%)",
         "label": "Background gradient",
         "info": "Replaces the background color."
@@ -1975,24 +2008,28 @@
       {
         "type": "color",
         "id": "badge_sold_out_text_color",
+        "visible_if": "{{ settings.badge_sold_out_show }}",
         "label": "Text",
         "default": "#ffffff"
       },
       {
         "type": "color",
         "id": "badge_sold_out_border_color",
+        "visible_if": "{{ settings.badge_sold_out_show }}",
         "default": "rgba(0,0,0,0)",
         "label": "Border"
       },
       {
         "type": "color",
         "id": "badge_sold_out_bg_color",
+        "visible_if": "{{ settings.badge_sold_out_show }}",
         "label": "Background",
         "default": "rgba(0,0,0,0)"
       },
       {
         "type": "color_background",
         "id": "badge_sold_out_background_gradient",
+        "visible_if": "{{ settings.badge_sold_out_show }}",
         "label": "Background gradient",
         "default": "linear-gradient(127deg, rgba(13, 13, 13, 0.8) 11%, rgba(49, 49, 49, 0.8) 78%)",
         "info": "Replaces the background color."
@@ -2016,24 +2053,28 @@
       {
         "type": "color",
         "id": "badge_new_text_color",
+        "visible_if": "{{ settings.badge_new_show }}",
         "label": "Text",
         "default": "#FFFFFF"
       },
       {
         "type": "color",
         "id": "badge_new_border_color",
+        "visible_if": "{{ settings.badge_new_show }}",
         "default": "rgba(0,0,0,0)",
         "label": "Border"
       },
       {
         "type": "color",
         "id": "badge_new_bg_color",
+        "visible_if": "{{ settings.badge_new_show }}",
         "label": "Background",
         "default": "rgba(0,0,0,0)"
       },
       {
         "type": "color_background",
         "id": "badge_new_background_gradient",
+        "visible_if": "{{ settings.badge_new_show }}",
         "label": "Background gradient",
         "default": "linear-gradient(129deg, rgba(33, 119, 179, 0.8), rgba(61, 157, 222, 0.8) 100%)",
         "info": "Replaces the background color."
@@ -2061,24 +2102,28 @@
       {
         "type": "color",
         "id": "badge_preorder_text_color",
+        "visible_if": "{{ settings.badge_preorder_show or settings.badge_preorder_show_cart }}",
         "label": "Text",
         "default": "#157631"
       },
       {
         "type": "color",
         "id": "badge_preorder_border_color",
+        "visible_if": "{{ settings.badge_preorder_show or settings.badge_preorder_show_cart }}",
         "label": "Border",
         "default": "#ffffff"
       },
       {
         "type": "color",
         "id": "badge_preorder_bg_color",
+        "visible_if": "{{ settings.badge_preorder_show or settings.badge_preorder_show_cart }}",
         "label": "Background",
         "default": "rgba(0,0,0,0)"
       },
       {
         "type": "color_background",
         "id": "badge_preorder_background_gradient",
+        "visible_if": "{{ settings.badge_preorder_show or settings.badge_preorder_show_cart }}",
         "label": "Background gradient",
         "default": "linear-gradient(137deg, rgba(234, 234, 234, 0.8), rgba(241, 241, 241, 0.4) 100%)",
         "info": "Replaces the background color."
@@ -2100,24 +2145,28 @@
       {
         "type": "color",
         "id": "badge_bulk_text_color",
+        "visible_if": "{{ settings.badge_bulk_show }}",
         "label": "Text",
         "default": "#074B7C"
       },
       {
         "type": "color",
         "id": "badge_bulk_border_color",
+        "visible_if": "{{ settings.badge_bulk_show }}",
         "label": "Border",
         "default": "#d1e0f1"
       },
       {
         "type": "color",
         "id": "badge_bulk_bg_color",
+        "visible_if": "{{ settings.badge_bulk_show }}",
         "label": "Background",
         "default": "#ECF5FC"
       },
       {
         "type": "color_background",
         "id": "badge_bulk_background_gradient",
+        "visible_if": "{{ settings.badge_bulk_show }}",
         "label": "Background gradient",
         "info": "Replaces the background color."
       },
@@ -2135,42 +2184,50 @@
       {
         "type": "color",
         "id": "badge_custom_text_color",
+        "visible_if": "{{ settings.badge_custom_show }}",
         "label": "Text",
         "default": "#ffffff"
       },
       {
         "type": "color",
         "id": "badge_custom_border_color",
+        "visible_if": "{{ settings.badge_custom_show }}",
         "default": "rgba(0,0,0,0)",
         "label": "Border"
       },
       {
         "type": "color",
         "id": "badge_custom_bg_color",
+        "visible_if": "{{ settings.badge_custom_show }}",
         "label": "Background",
         "default": "rgba(0,0,0,0)"
       },
       {
         "type": "color_background",
         "id": "badge_custom_background_gradient",
+        "visible_if": "{{ settings.badge_custom_show }}",
         "label": "Background gradient",
         "default": "linear-gradient(145deg, rgba(42, 156, 44, 1) 20%, rgba(42, 156, 44, 0.76) 82%)",
         "info": "Replaces the background color."
       },
       {
         "type": "paragraph",
+        "visible_if": "{{ settings.badge_custom_show }}",
         "content": "To have different badge colors for each product, create the following \"Color\" product metafields:"
       },
       {
         "type": "paragraph",
+        "visible_if": "{{ settings.badge_custom_show }}",
         "content": "custom.badge_background_color"
       },
       {
         "type": "paragraph",
+        "visible_if": "{{ settings.badge_custom_show }}",
         "content": "custom.badge_foreground_color"
       },
       {
         "type": "paragraph",
+        "visible_if": "{{ settings.badge_custom_show }}",
         "content": "custom.badge_border_color"
       }
     ]
@@ -2513,40 +2570,47 @@
       {
         "type": "checkbox",
         "id": "predictive_search_show_vendor",
+        "visible_if": "{{ settings.predictive_search_enabled }}",
         "default": false,
         "label": "Show product vendor"
       },
       {
         "type": "textarea",
         "id": "predictive_search_suggested_searches",
+        "visible_if": "{{ settings.predictive_search_enabled }}",
         "label": "Suggested search terms",
         "info": "One per line."
       },
       {
         "type": "paragraph",
+        "visible_if": "{{ settings.predictive_search_enabled }}",
         "content": "Disabling the settings below could cause the search page results to differ from predictive search results."
       },
       {
         "type": "checkbox",
         "id": "predictive_search_search_by_product_description",
+        "visible_if": "{{ settings.predictive_search_enabled }}",
         "default": false,
         "label": "Search by product description"
       },
       {
         "type": "checkbox",
         "id": "predictive_search_search_by_sku",
+        "visible_if": "{{ settings.predictive_search_enabled }}",
         "default": true,
         "label": "Search by variant SKU"
       },
       {
         "type": "checkbox",
         "id": "predictive_search_search_by_barcode",
+        "visible_if": "{{ settings.predictive_search_enabled }}",
         "default": true,
         "label": "Search by variant barcode"
       },
       {
         "type": "checkbox",
         "id": "predictive_search_search_by_tags",
+        "visible_if": "{{ settings.predictive_search_enabled }}",
         "default": true,
         "label": "Search by product tags"
       }
@@ -2627,6 +2691,7 @@
       {
         "type": "select",
         "id": "cart_drawer_ctas",
+        "visible_if": "{{ settings.cart_drawer_enabled }}",
         "options": [
           {
             "value": "checkout",
@@ -2648,6 +2713,7 @@
       {
         "type": "select",
         "id": "cart_drawer_scroll_entire",
+        "visible_if": "{{ settings.cart_drawer_enabled }}",
         "info": "This may help to show more products.",
         "options": [
           {
@@ -2725,6 +2791,10 @@
         "default": "scheme-2"
       },
       {
+        "type": "paragraph",
+        "content": "To edit the cart page color schemes, see the settings on the \"Cart\" section of the cart page."
+      },
+      {
         "type": "header",
         "content": "Related products"
       },
@@ -2745,12 +2815,14 @@
       {
         "type": "checkbox",
         "id": "cart_related_show_in_popup",
+        "visible_if": "{{ settings.cart_related_show }}",
         "label": "Show related products in cart notification popup",
         "default": true
       },
       {
         "type": "select",
         "id": "cart_related_layout",
+        "visible_if": "{{ settings.cart_related_show }}",
         "options": [
           {
             "value": "carousel",
@@ -2767,6 +2839,7 @@
       {
         "type": "range",
         "id": "cart_related_limit",
+        "visible_if": "{{ settings.cart_related_show }}",
         "min": 2,
         "max": 10,
         "step": 1,
@@ -2776,12 +2849,14 @@
       {
         "type": "text",
         "id": "cart_related_heading",
+        "visible_if": "{{ settings.cart_related_show }}",
         "default": "You may also like...",
         "label": "Heading"
       },
       {
         "type": "color_scheme",
         "id": "cart_related_color_scheme",
+        "visible_if": "{{ settings.cart_related_show }}",
         "label": "Color scheme",
         "default": "scheme-2"
       },
@@ -2802,6 +2877,7 @@
       {
         "type": "textarea",
         "id": "cart_shipping_bar_threshold",
+        "visible_if": "{{ settings.cart_shipping_bar_show }}",
         "label": "Free shipping minimum amounts",
         "default": "USD:100\nGBP:80\nAUD:150\nEUR:95",
         "info": "One per line. Include currency code, or country code AND currency code where needed. Any lines with country codes should come before ones without country codes."
@@ -2809,30 +2885,35 @@
       {
         "type": "color",
         "id": "cart_shipping_bar_background_color",
+        "visible_if": "{{ settings.cart_shipping_bar_show }}",
         "label": "Bar background color",
         "default": "#105E94"
       },
       {
         "type": "color_background",
         "id": "cart_shipping_bar_background",
+        "visible_if": "{{ settings.cart_shipping_bar_show }}",
         "info": "Replaces the background color.",
         "label": "Bar background gradient"
       },
       {
         "type": "inline_richtext",
         "id": "cart_shipping_bar_msg_standard",
+        "visible_if": "{{ settings.cart_shipping_bar_show }}",
         "label": "Standard message",
         "default": "YOU'RE <strong>[amount]</strong> AWAY FROM <strong>FREE SHIPPING</strong>!"
       },
       {
         "type": "inline_richtext",
         "id": "cart_shipping_bar_msg_close",
+        "visible_if": "{{ settings.cart_shipping_bar_show }}",
         "label": "Message when close to free shipping",
         "default": "SO CLOSE, JUST <strong>[amount]</strong> TO GO FOR <strong>FREE SHIPPING</strong>."
       },
       {
         "type": "inline_richtext",
         "id": "cart_shipping_bar_msg_free",
+        "visible_if": "{{ settings.cart_shipping_bar_show }}",
         "label": "Message when shipping is free",
         "default": "YOU'VE DONE IT, SHIPPING IS ON US!"
       },
@@ -2854,11 +2935,13 @@
       {
         "type": "image_picker",
         "id": "cart_drawer_promo_image",
+        "visible_if": "{{ settings.cart_drawer_promo_show }}",
         "label": "Image"
       },
       {
         "type": "range",
         "id": "cart_drawer_promo_image_overlay_opacity",
+        "visible_if": "{{ settings.cart_drawer_promo_show }}",
         "min": 0,
         "max": 100,
         "step": 2,
@@ -2869,6 +2952,7 @@
       {
         "type": "select",
         "id": "cart_drawer_promo_image_ratio",
+        "visible_if": "{{ settings.cart_drawer_promo_show }}",
         "options": [
           {
             "value": "adapt",
@@ -2897,17 +2981,20 @@
       {
         "type": "richtext",
         "id": "cart_drawer_promo_text",
+        "visible_if": "{{ settings.cart_drawer_promo_show }}",
         "default": "<p>Promo text</p>",
         "label": "Text"
       },
       {
         "type": "url",
         "id": "cart_drawer_promo_url",
+        "visible_if": "{{ settings.cart_drawer_promo_show }}",
         "label": "Promo link"
       },
       {
         "type": "select",
         "id": "cart_drawer_promo_text_size",
+        "visible_if": "{{ settings.cart_drawer_promo_show }}",
         "options": [
           {
             "value": "h6-size",
@@ -2932,6 +3019,7 @@
       {
         "type": "select",
         "id": "cart_drawer_promo_text_position",
+        "visible_if": "{{ settings.cart_drawer_promo_show }}",
         "label": "Text position",
         "options": [
           {
@@ -2976,12 +3064,14 @@
       {
         "type": "text_alignment",
         "id": "cart_drawer_promo_text_alignment",
+        "visible_if": "{{ settings.cart_drawer_promo_show }}",
         "default": "center",
         "label": "Text alignment"
       },
       {
         "type": "range",
         "id": "cart_drawer_promo_text_padding",
+        "visible_if": "{{ settings.cart_drawer_promo_show }}",
         "min": 0.6,
         "max": 5,
         "step": 0.2,
@@ -2992,6 +3082,7 @@
       {
         "type": "color",
         "id": "cart_drawer_promo_text_color",
+        "visible_if": "{{ settings.cart_drawer_promo_show }}",
         "label": "Text color",
         "default": "#FFFFFF"
       },
@@ -3012,6 +3103,7 @@
       {
         "type": "range",
         "id": "cart_drawer_custom_message_min_items",
+        "visible_if": "{{ settings.cart_drawer_custom_message_show }}",
         "min": 1,
         "max": 8,
         "step": 1,
@@ -3021,6 +3113,7 @@
       {
         "type": "select",
         "id": "cart_drawer_custom_message_visibility",
+        "visible_if": "{{ settings.cart_drawer_custom_message_show }}",
         "options": [
           {
             "value": "visible-xs",
@@ -3041,12 +3134,14 @@
       {
         "type": "checkbox",
         "id": "cart_drawer_custom_message_closable",
+        "visible_if": "{{ settings.cart_drawer_custom_message_show }}",
         "default": true,
         "label": "Show close button"
       },
       {
         "type": "select",
         "id": "cart_drawer_custom_message_icon",
+        "visible_if": "{{ settings.cart_drawer_custom_message_show }}",
         "options": [
           
   {
@@ -3926,12 +4021,14 @@
       {
         "type": "richtext",
         "id": "cart_drawer_custom_message_message",
+        "visible_if": "{{ settings.cart_drawer_custom_message_show }}",
         "label": "Message",
         "default": "<p>Your message here</p>"
       },
       {
         "type": "color_scheme",
         "id": "cart_drawer_custom_message_color_scheme",
+        "visible_if": "{{ settings.cart_drawer_custom_message_show }}",
         "label": "Color scheme",
         "default": "scheme-5"
       },
@@ -3950,8 +4047,16 @@
         "default": false
       },
       {
+        "type": "checkbox",
+        "id": "cart_shipping_calculator_show_city_and_address",
+        "visible_if": "{{ settings.cart_show_shipping_calculator }}",
+        "label": "Show city and street address",
+        "default": false
+      },
+      {
         "type": "text",
         "id": "cart_shipping_calculator_country",
+        "visible_if": "{{ settings.cart_show_shipping_calculator }}",
         "label": "Fallback country",
         "default": "United States",
         "info": "This will only be used if the customers current country cannot be automatically determined."
@@ -4103,6 +4208,12 @@
         "type": "checkbox",
         "id": "lazy_load_js",
         "label": "Lazy load JavaScript",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_instant_page",
+        "label": "Preload links on hover",
         "default": true
       },
       {

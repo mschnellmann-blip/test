@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="{{ 'component-scrolling-text.css' | asset_url }}" media="print" onload="this.media='all'">
   {%- endif -%}
 
-  <div class="isolate{% unless section.settings.full_width %} page-width section__inner {{ section.settings.top_padding }} {{ section.settings.bottom_padding }}{% endunless %} {{ section.settings.visibility }}">
+  <div class="isolate{% unless section.settings.full_width %} page-width section__inner {{ section.settings.top_padding }} {{ section.settings.bottom_padding }}{% endunless %} {{ section.settings.visibility }} {%- render 'class-time-of-day-to-show' -%}">
     <div class="section__inner scrolling-text z-1 content-container color-{{ section.settings.color_scheme }} gradient overflow-hidden
         {% if section.settings.full_width %} content-container--full-width{% endif %}"
          style="padding-top: {{ section.settings.spacing }}rem; padding-bottom: {{ section.settings.spacing }}rem; --block-gap: {{ section.settings.gap }}rem;"
@@ -217,7 +217,49 @@
       "default": false,
       "label": "Hide this section when there's no content to show",
       "info": "This allows metafields to selectively show this section. Always shows in the Theme Editor."
-    }
+    },
+    
+  {
+    "type": "checkbox",
+    "id": "show_at_specific_time_of_day",
+    "default": false,
+    "label": "Only show at specific times of the day",
+    "info": "Uses the customers' local time. Always shows in Theme Editor."
+  },
+  {
+    "type": "paragraph",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "content": "Lots of hidden content could be harmful for SEO. Don't overuse this."
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_morning",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the morning (5am - 12pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_afternoon",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the afternoon (12pm - 5pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_evening",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the evening (5pm - 9pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_night",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show at night (9pm - 5am)"
+  }
+
   ],
   "blocks": [
     {
@@ -270,7 +312,7 @@
       },
       {
         "value": "glow_pulsating",
-        "label": "Glow - Pulsating accent color"
+        "label": "Glow - Pulsating accent color (desktop only)"
       }
     ],
     "info": "The colors above can be set in the color schemes. 'Outline' may not work with all fonts.",
@@ -281,6 +323,14 @@
     "type": "select",
     "id": "heading_size",
     "options": [
+      {
+        "value": "h6",
+        "label": "3XS"
+      },
+      {
+        "value": "h5",
+        "label": "2XS"
+      },
       {
         "value": "h4",
         "label": "XS"
@@ -307,7 +357,7 @@
       },
       {
         "value": "custom",
-        "label": "Custom (set below)"
+        "label": "Custom"
       }
     ],
     "default": "h3",
@@ -316,6 +366,7 @@
   {
     "type": "range",
     "id": "heading_size_custom",
+    "visible_if": "{{ block.settings.heading_size == 'custom' }}",
     "min": 1,
     "max": 9,
     "step": 0.2,
@@ -326,6 +377,7 @@
   {
     "type": "range",
     "id": "heading_line_height_custom",
+    "visible_if": "{{ block.settings.heading_size == 'custom' }}",
     "min": 0.4,
     "max": 2,
     "step": 0.1,
@@ -348,6 +400,10 @@
       {
         "value": "h3",
         "label": "H3"
+      },
+      {
+        "value": "h4",
+        "label": "H4"
       }
     ],
     "default": "h2",
@@ -1536,6 +1592,7 @@
   {
     "type": "select",
     "id": "icon_container",
+    "visible_if": "{{ block.settings.icon != '' }}",
     "options": [
       {
         "value": "none",
@@ -1554,12 +1611,13 @@
         "label": "Square"
       }
     ],
-    "default": "none",
+    "default": "rounded",
     "label": "Icon background"
   },
   {
     "type": "range",
     "id": "icon_size",
+    "visible_if": "{{ block.settings.icon != '' }}",
     "min": 2.4,
     "max": 10,
     "step": 0.2,
@@ -1570,18 +1628,23 @@
   {
     "type": "color",
     "id": "icon_color",
+    "visible_if": "{{ block.settings.icon != '' }}",
     "label": "Icon color",
+    "default": "#ffffff",
     "info": "Set to transparent to use text color."
   },
   {
     "type": "color",
-    "default": "#EDEDED",
     "id": "icon_background_color",
+    "visible_if": "{{ block.settings.icon != '' }}",
+    "default": "#44C3ED",
     "label": "Background color"
   },
   {
     "type": "color_background",
     "id": "background_gradient",
+    "default": "linear-gradient(45deg, rgba(54, 149, 250, 1), rgba(68, 195, 237, 1) 100%)",
+    "visible_if": "{{ block.settings.icon != '' }}",
     "label": "Background gradient",
     "info": "Background gradient replaces background where possible."
   }
@@ -1687,7 +1750,7 @@
       },
       {
         "value": "custom",
-        "label": "Custom (set below)"
+        "label": "Custom"
       }
     ],
     "default": "h0",
@@ -1696,6 +1759,7 @@
   {
     "type": "range",
     "id": "stat_size_custom",
+    "visible_if": "{{ block.settings.stat_size == 'custom' }}",
     "min": 1,
     "max": 13,
     "step": 0.2,

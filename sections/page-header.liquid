@@ -129,6 +129,7 @@
   {
     "type": "select",
     "id": "italic_convert",
+    "visible_if": "{{ section.settings.title != blank }}",
     "options": [
       {
         "value": "",
@@ -164,7 +165,7 @@
       },
       {
         "value": "glow_pulsating",
-        "label": "Glow - Pulsating accent color"
+        "label": "Glow - Pulsating accent color (desktop only)"
       }
     ],
     "info": "The colors above can be set in the color schemes. 'Outline' may not work with all fonts.",
@@ -174,6 +175,7 @@
   {
     "type": "select",
     "id": "heading_size",
+    "visible_if": "{{ section.settings.title != blank }}",
     "options": [
       {
         "value": "h4",
@@ -220,6 +222,7 @@
   {
     "type": "select",
     "id": "text_size",
+    "visible_if": "{{ section.settings.text != blank }}",
     "options": [
       {
         "value": "t6",

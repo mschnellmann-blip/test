@@ -378,7 +378,9 @@
         "no_rates": "우리는 이 목적지로 배송하지 않습니다.",
         "single_rate": "배송 비용은 하나입니다.",
         "multiple_rates": "배송 비율이 여러 개 있습니다:",
-        "error": "다음을 조정해주세요:"
+        "error": "다음을 조정해주세요:",
+        "street_address": "도로명 주소",
+        "city": "도시"
       }
     },
     "footer": {
@@ -469,6 +471,9 @@
     "compare": {
       "product_page_link": "더 알아보기",
       "buy": "구매하기"
+    },
+    "contact": {
+      "date_is_in_past": "과거 날짜를 선택할 수 없습니다."
     }
   },
   "localization": {

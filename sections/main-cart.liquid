@@ -11,14 +11,14 @@
 <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
 
 <div
-  class="gradient color-scheme-1 {% if cart == empty %} is-empty{% endif %}"
+  class="color-{{ section.settings.color_scheme }} isolate gradient {% if cart == empty %} is-empty{% endif %}"
   id="main-cart"
   data-id="{{ section.id }}"
 >
   <div class="page-width">
     <div class="cart-container section__inner">
       <div id="main-cart-items">
-        <cart-items class="gradient color-{{ settings.cart_page_color_scheme }} isolate{% if cart == empty %} is-empty{% endif %}">
+        <cart-items class="{% if cart == empty %} is-empty{% endif %}">
           <div class="title-wrapper-with-link">
             <h1 class="b-main-title h2 m-0">{{ 'sections.cart.title' | t }}</h1>
             <a href="{% if settings.cart_continue_shopping_link %}{{ settings.cart_continue_shopping_link }}{% else %}{{ routes.all_products_collection_url }}{% endif %}" class="continue-shopping-items underlined-link">
@@ -181,19 +181,19 @@
                                   {{ 'products.product.price.regular_price' | t }}
                                 </dt>
                                 <dd>
-                                  <s class="cart-item__old-price price price--end">
+                                  <s class="cart-item__old-price price price--end whitespace-nowrap">
                                     {{ item.original_line_price | money }}
                                   </s>
                                 </dd>
                                 <dt class="visually-hidden">
                                   {{ 'products.product.price.sale_price' | t }}
                                 </dt>
-                                <dd class="price price--end">
+                                <dd class="price price--end whitespace-nowrap">
                                   {{ item.final_line_price | money }}
                                 </dd>
                               </dl>
                             {%- else -%}
-                              <span class="price price--end">
+                              <span class="price price--end whitespace-nowrap">
                                 {{ item.original_line_price | money }}
                               </span>
                               {%- if item.variant.compare_at_price > item.variant.price or item.original_line_price != item.final_line_price -%}
@@ -202,12 +202,12 @@
                                   <span class="visually-hidden">
                                     {{ 'products.product.price.regular_price' | t }}
                                   </span>
-                                  <s class="price-item price-item--regular t6 opacity-70">{{ compare_at_total_price | money }}</s>
+                                  <s class="price-item price-item--regular t6 opacity-70 whitespace-nowrap">{{ compare_at_total_price | money }}</s>
                                 {%- elsif item.original_line_price != item.final_line_price -%}
                                   <span class="visually-hidden">
                                     {{ 'products.product.price.regular_price' | t }}
                                   </span>
-                                  <s class="price-item price-item--regular t6 opacity-70">{{ item.original_line_price | money }}</s>
+                                  <s class="price-item price-item--regular t6 opacity-70 whitespace-nowrap">{{ item.original_line_price | money }}</s>
                                 {%- endif -%}
                               {%- endif -%}
                             {%- endif -%}
@@ -476,7 +476,7 @@
 
       <div class="cart__footer isolate" id="cart-summary">
 
-        <div class="cart__blocks gradient color-scheme-2 p-2 border-radius-panel">
+        <div class="cart__blocks color-{{ section.settings.cart_summary_color_scheme }} isolate gradient p-2 border-radius-panel">
           {%- if settings.cart_shipping_bar_show -%}
             <div class="free-shipping-bar-container js-free-shipping-bar">
               {%- render 'free-shipping-bar' -%}
@@ -652,6 +652,22 @@
     {
       "type": "paragraph",
       "content": "Refer to [Cart theme settings](/editor?context=theme&category=cart) for page settings."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "cart_summary_color_scheme",
+      "label": "Cart summary color scheme",
+      "default": "scheme-2"
     }
   ]
 }

@@ -13,7 +13,7 @@
   {%- endif -%}
 {%- endif -%}
 
-<div class="color-{{ section.settings.color_scheme }} gradient no-js-hidden {{ section.settings.line_separator }} {{ section.settings.visibility }}">
+<div class="color-{{ section.settings.color_scheme }} gradient no-js-hidden {{ section.settings.line_separator }} {{ section.settings.visibility }} {%- render 'class-time-of-day-to-show' -%}">
   <product-recommendations data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.products_to_show }}"
   class="collection-quick-add-bulk" data-id="{{ section.id }}">
     {% if recommendations.performed and recommendations.products_count > 0 %}
@@ -292,6 +292,7 @@
   {
     "type": "select",
     "id": "italic_convert",
+    "visible_if": "{{ section.settings.title != blank }}",
     "options": [
       {
         "value": "",
@@ -327,7 +328,7 @@
       },
       {
         "value": "glow_pulsating",
-        "label": "Glow - Pulsating accent color"
+        "label": "Glow - Pulsating accent color (desktop only)"
       }
     ],
     "info": "The colors above can be set in the color schemes. 'Outline' may not work with all fonts.",
@@ -337,6 +338,7 @@
   {
     "type": "select",
     "id": "heading_size",
+    "visible_if": "{{ section.settings.title != blank }}",
     "options": [
       {
         "value": "h4",
@@ -377,6 +379,7 @@
   {
     "type": "select",
     "id": "text_size",
+    "visible_if": "{{ section.settings.text != blank }}",
     "options": [
       {
         "value": "t6",
@@ -526,7 +529,49 @@
       "default": "",
       "info": "Lots of hidden content could be harmful for SEO.",
       "label": "Show on"
-    }
+    },
+    
+  {
+    "type": "checkbox",
+    "id": "show_at_specific_time_of_day",
+    "default": false,
+    "label": "Only show at specific times of the day",
+    "info": "Uses the customers' local time. Always shows in Theme Editor."
+  },
+  {
+    "type": "paragraph",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "content": "Lots of hidden content could be harmful for SEO. Don't overuse this."
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_morning",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the morning (5am - 12pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_afternoon",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the afternoon (12pm - 5pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_evening",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the evening (5pm - 9pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_night",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show at night (9pm - 5am)"
+  }
+
   ]
 }
 {% endschema %}

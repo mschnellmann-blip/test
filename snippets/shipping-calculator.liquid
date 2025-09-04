@@ -48,6 +48,19 @@
         </div>
       </div>
 
+      {%- if settings.cart_shipping_calculator_show_city_and_address -%}
+        <div class="shipping_calc--row flex flex-row gap-1">
+          <div class="field field--small basis-1/2">
+            <input type="text" class="field__input js-address-input" id="{{ id }}-shipping-address" autocomplete="street-address">
+            <label class="field__label" for="{{ id }}-shipping-address">{{ 'sections.cart.shipping_calculator.street_address' | t }}</label>
+          </div>
+          <div class="field field--small basis-1/2">
+            <input type="text" class="field__input js-city-input" id="{{ id }}-shipping-city" autocomplete="address-level2">
+            <label class="field__label" for="{{ id }}-shipping-city">{{ 'sections.cart.shipping_calculator.city' | t }}</label>
+          </div>
+        </div>
+      {%- endif -%}
+
       <div class="shipping_calc--row flex flex-row gap-1">
         <div class="field field--small basis-1/2">
           <input type="text" class="field__input js-zip-input" id="{{ id }}-shipping-zip" autocomplete="postal-code" aria-required="true" required>

@@ -133,7 +133,7 @@
     {
       "type": "image_picker",
       "id": "image",
-      "info": "2500 x 1000 pixels jpg recommended, or 1000 x 1000 when adding a second image. [Learn more](https://benchmarkthemes.com/help-center/ignite/guides/image-faq/)",
+      "info": "2500 x 1000 pixels jpg recommended. [Learn more](https://benchmarkthemes.com/help-center/ignite/guides/image-faq/)",
       "label": "Background image"
     },
     {
@@ -207,6 +207,7 @@
   {
     "type": "select",
     "id": "italic_convert",
+    "visible_if": "{{ section.settings.title != blank }}",
     "options": [
       {
         "value": "",
@@ -242,7 +243,7 @@
       },
       {
         "value": "glow_pulsating",
-        "label": "Glow - Pulsating accent color"
+        "label": "Glow - Pulsating accent color (desktop only)"
       }
     ],
     "info": "The colors above can be set in the color schemes. 'Outline' may not work with all fonts.",
@@ -252,6 +253,7 @@
   {
     "type": "select",
     "id": "heading_size",
+    "visible_if": "{{ section.settings.title != blank }}",
     "options": [
       {
         "value": "h4",
@@ -292,6 +294,7 @@
   {
     "type": "select",
     "id": "text_size",
+    "visible_if": "{{ section.settings.text != blank }}",
     "options": [
       {
         "value": "t6",
@@ -504,6 +507,48 @@
       "label": "Hide this section when there's no card content to show",
       "info": "This allows metafields to selectively show this section. Always shows in the Theme Editor."
     },
+    
+  {
+    "type": "checkbox",
+    "id": "show_at_specific_time_of_day",
+    "default": false,
+    "label": "Only show at specific times of the day",
+    "info": "Uses the customers' local time. Always shows in Theme Editor."
+  },
+  {
+    "type": "paragraph",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "content": "Lots of hidden content could be harmful for SEO. Don't overuse this."
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_morning",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the morning (5am - 12pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_afternoon",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the afternoon (12pm - 5pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_evening",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the evening (5pm - 9pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_night",
+    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show at night (9pm - 5am)"
+  }
+,
     {
       "type": "select",
       "id": "heading_tag",
@@ -1530,6 +1575,7 @@
   {
     "type": "select",
     "id": "icon_container",
+    "visible_if": "{{ block.settings.icon != '' }}",
     "options": [
       {
         "value": "none",
@@ -1548,12 +1594,13 @@
         "label": "Square"
       }
     ],
-    "default": "none",
+    "default": "rounded",
     "label": "Icon background"
   },
   {
     "type": "range",
     "id": "icon_size",
+    "visible_if": "{{ block.settings.icon != '' }}",
     "min": 2.4,
     "max": 10,
     "step": 0.2,
@@ -1564,18 +1611,23 @@
   {
     "type": "color",
     "id": "icon_color",
+    "visible_if": "{{ block.settings.icon != '' }}",
     "label": "Icon color",
+    "default": "#ffffff",
     "info": "Set to transparent to use text color."
   },
   {
     "type": "color",
-    "default": "#EDEDED",
     "id": "icon_background_color",
+    "visible_if": "{{ block.settings.icon != '' }}",
+    "default": "#44C3ED",
     "label": "Background color"
   },
   {
     "type": "color_background",
     "id": "background_gradient",
+    "default": "linear-gradient(45deg, rgba(54, 149, 250, 1), rgba(68, 195, 237, 1) 100%)",
+    "visible_if": "{{ block.settings.icon != '' }}",
     "label": "Background gradient",
     "info": "Background gradient replaces background where possible."
   }
@@ -1641,7 +1693,7 @@
             },
             {
               "value": "custom",
-              "label": "Custom (set below)"
+              "label": "Custom"
             }
           ],
           "default": "h3",
@@ -1650,6 +1702,7 @@
         {
           "type": "range",
           "id": "heading_size_custom",
+          "visible_if": "{{ block.settings.heading_size == 'custom' }}",
           "min": 1,
           "max": 9,
           "step": 0.2,
@@ -2795,6 +2848,7 @@
   {
     "type": "select",
     "id": "icon_container",
+    "visible_if": "{{ block.settings.icon != '' }}",
     "options": [
       {
         "value": "none",
@@ -2813,12 +2867,13 @@
         "label": "Square"
       }
     ],
-    "default": "none",
+    "default": "rounded",
     "label": "Icon background"
   },
   {
     "type": "range",
     "id": "icon_size",
+    "visible_if": "{{ block.settings.icon != '' }}",
     "min": 2.4,
     "max": 10,
     "step": 0.2,
@@ -2829,18 +2884,23 @@
   {
     "type": "color",
     "id": "icon_color",
+    "visible_if": "{{ block.settings.icon != '' }}",
     "label": "Icon color",
+    "default": "#ffffff",
     "info": "Set to transparent to use text color."
   },
   {
     "type": "color",
-    "default": "#EDEDED",
     "id": "icon_background_color",
+    "visible_if": "{{ block.settings.icon != '' }}",
+    "default": "#44C3ED",
     "label": "Background color"
   },
   {
     "type": "color_background",
     "id": "background_gradient",
+    "default": "linear-gradient(45deg, rgba(54, 149, 250, 1), rgba(68, 195, 237, 1) 100%)",
+    "visible_if": "{{ block.settings.icon != '' }}",
     "label": "Background gradient",
     "info": "Background gradient replaces background where possible."
   }
@@ -2906,7 +2966,7 @@
             },
             {
               "value": "custom",
-              "label": "Custom (set below)"
+              "label": "Custom"
             }
           ],
           "default": "h3",
@@ -2915,6 +2975,7 @@
         {
           "type": "range",
           "id": "heading_size_custom",
+          "visible_if": "{{ block.settings.heading_size == 'custom' }}",
           "min": 1,
           "max": 9,
           "step": 0.2,
@@ -4022,6 +4083,7 @@
   {
     "type": "select",
     "id": "icon_container",
+    "visible_if": "{{ block.settings.icon != '' }}",
     "options": [
       {
         "value": "none",
@@ -4040,12 +4102,13 @@
         "label": "Square"
       }
     ],
-    "default": "none",
+    "default": "rounded",
     "label": "Icon background"
   },
   {
     "type": "range",
     "id": "icon_size",
+    "visible_if": "{{ block.settings.icon != '' }}",
     "min": 2.4,
     "max": 10,
     "step": 0.2,
@@ -4056,18 +4119,23 @@
   {
     "type": "color",
     "id": "icon_color",
+    "visible_if": "{{ block.settings.icon != '' }}",
     "label": "Icon color",
+    "default": "#ffffff",
     "info": "Set to transparent to use text color."
   },
   {
     "type": "color",
-    "default": "#EDEDED",
     "id": "icon_background_color",
+    "visible_if": "{{ block.settings.icon != '' }}",
+    "default": "#44C3ED",
     "label": "Background color"
   },
   {
     "type": "color_background",
     "id": "background_gradient",
+    "default": "linear-gradient(45deg, rgba(54, 149, 250, 1), rgba(68, 195, 237, 1) 100%)",
+    "visible_if": "{{ block.settings.icon != '' }}",
     "label": "Background gradient",
     "info": "Background gradient replaces background where possible."
   }
@@ -4133,7 +4201,7 @@
             },
             {
               "value": "custom",
-              "label": "Custom (set below)"
+              "label": "Custom"
             }
           ],
           "default": "h3",
@@ -4142,6 +4210,7 @@
         {
           "type": "range",
           "id": "heading_size_custom",
+          "visible_if": "{{ block.settings.heading_size == 'custom' }}",
           "min": 1,
           "max": 9,
           "step": 0.2,

@@ -3,7 +3,17 @@
 }
 
 .contact .form__message {
-  align-items: flex-start;
+  align-items: center;
+}
+
+.contact .form__error .form__message {
+  font-size: 1.3rem;
+}
+
+.contact .form__error .icon-error {
+  height: 2rem;
+  margin-right: .2rem;
+  width: 2rem;
 }
 
 .contact .icon-success {

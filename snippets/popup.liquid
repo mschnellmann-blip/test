@@ -23,6 +23,7 @@
     data-trigger="{{ section.settings.show_trigger }}"
     data-delay-seconds="{% if show_immediately %}0{% else %}{{ show_delay }}{% endif %}"
     data-visibility="{% if is_age_verifier %}both{% else %}{{ section.settings.visibility }}{% endif %}"
+    {% if section.settings.show_at_specific_time_of_day and request.design_mode == false %}data-time-of-day-to-show="{% if section.settings.show_time_morning %}morning,{% endif %}{% if section.settings.show_time_afternoon %}afternoon,{% endif %}{% if section.settings.show_time_evening %}evening,{% endif %}{% if section.settings.show_time_night %}night{% endif %}"{% endif %}
     data-popup-trigger-id="{{ section.settings.popup_id }}"
     data-popup-id="{{ section.id }}"
     data-mode="{{ section.settings.mode }}"
@@ -122,7 +123,7 @@
               {%- if form.posted_successfully? -%}
                 {{ block.settings.success_message }}
               {%- else -%}
-                {%- render 'standard-blocks', section_name: 'popup', block: block -%}
+                {%- render 'standard-blocks', section_name: 'popup', block: block, dont_render_customer_form: true -%}
               {%- endif -%}
             {%- endform -%}
 

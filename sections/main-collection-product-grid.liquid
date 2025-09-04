@@ -93,7 +93,7 @@
         {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
           <aside
             aria-label="{{ 'products.facets.filter_by_label' | t }}"
-            class="facets-wrapper{% if collection.all_products_count == 0 %} facets-wrapper--no-filters{% endif %}{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% if section.settings.full_width %} page-width--wide{% endif %}{% endif %}"
+            class="facets-wrapper{% if collection.all_products_count == 0 or results.filters.size == 0 %} facets-wrapper--no-filters{% endif %}{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% if section.settings.full_width %} page-width--wide{% endif %}{% endif %}"
             id="main-collection-filters"
             data-id="{{ section.id }}"
           >
@@ -126,8 +126,8 @@
           {%- assign top_promos = section.blocks | where: 'type', 'top_promo' %}
           {%- if top_promos.size > 0 and paginate.current_page == 1 and num_active_filters == 0 -%}
             {%- assign top_promo_block = top_promos[0] -%}
-            <div class="collection-top-promo mb-4{% unless section.settings.filter_type == 'vertical' %} page-width{% if section.settings.full_width %} page-width--wide{% endif %}{% endunless %} {{ top_promo_block.settings.visibility }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
-                style="--overlay-opacity: {{ top_promo_block.settings.promo_image_overlay_opacity | divided_by: 100.0 }};--promo-min-height: {{ top_promo_block.settings.promo_image_min_height }}px;">
+            <div class="collection-top-promo mb-4{% unless section.settings.filter_type == 'vertical' %} page-width{% if section.settings.full_width %} page-width--wide{% endif %}{% endunless %} {{ top_promo_block.settings.visibility }}{% if top_promo_block.settings.show_at_specific_time_of_day and request.design_mode == false %}{% if top_promo_block.settings.show_time_morning == false %} hidden-morning {% endif %}{% if top_promo_block.settings.show_time_afternoon == false %} hidden-afternoon {% endif %}{% if top_promo_block.settings.show_time_evening == false %} hidden-evening {% endif %}{% if top_promo_block.settings.show_time_night == false %} hidden-night {% endif %}{% endif %} {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+                style="--overlay-opacity: {{ top_promo_block.settings.promo_image_overlay_opacity | divided_by: 100.0 }};--promo-min-height: {{ top_promo_block.settings.promo_image_min_height }}px;" {{ top_promo_block.shopify_attributes }}>
               {%- render 'promo-image',
                   class: '',
                   url: top_promo_block.settings.promo_url,
@@ -242,8 +242,8 @@
               {%- if inline_promos.size > 0 and paginate.current_page == 1 and num_active_filters == 0 -%}
                 {%- assign inline_promo_block = inline_promos[0] -%}
                 {%- capture inline_promo -%}
-                  <li class="grid__item collection-inline-promo {{ inline_promo_block.settings.visibility }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
-                      style="--overlay-opacity: {{ inline_promo_block.settings.promo_image_overlay_opacity | divided_by: 100.0 }};">
+                  <li class="grid__item collection-inline-promo {{ inline_promo_block.settings.visibility }}{% if inline_promo_block.settings.show_at_specific_time_of_day and request.design_mode == false %}{% if inline_promo_block.settings.show_time_morning == false %} hidden-morning {% endif %}{% if inline_promo_block.settings.show_time_afternoon == false %} hidden-afternoon {% endif %}{% if inline_promo_block.settings.show_time_evening == false %} hidden-evening {% endif %}{% if inline_promo_block.settings.show_time_night == false %} hidden-night {% endif %}{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+                      style="--overlay-opacity: {{ inline_promo_block.settings.promo_image_overlay_opacity | divided_by: 100.0 }};" {{ inline_promo_block.shopify_attributes }}>
                     {%- render 'promo-image',
                         class: '',
                         url: inline_promo_block.settings.promo_url,
@@ -705,26 +705,6 @@
           "info": "Only shows on page 1 of results."
         },
         {
-          "type": "select",
-          "id": "visibility",
-          "options": [
-            {
-              "value": "visible-xs",
-              "label": "Mobile"
-            },
-            {
-              "value": "hidden-xs",
-              "label": "Desktop"
-            },
-            {
-              "value": "",
-              "label": "Both"
-            }
-          ],
-          "default": "",
-          "label": "Show on"
-        },
-        {
           "type": "header",
           "content": "Image"
         },
@@ -851,27 +831,10 @@
           "id": "promo_text_color",
           "label": "Text color",
           "default": "#FFFFFF"
-        }
-      ]
-    },
-    {
-      "type": "top_promo",
-      "name": "Top promotion",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "paragraph",
-          "content": "Always shows above the product grid."
         },
         {
-          "type": "range",
-          "id": "promo_image_min_height",
-          "min": 60,
-          "max": 600,
-          "step": 20,
-          "unit": "px",
-          "label": "Minimum height",
-          "default": 200
+          "type": "header",
+          "content": "Visibility"
         },
         {
           "type": "select",
@@ -892,6 +855,69 @@
           ],
           "default": "",
           "label": "Show on"
+        },
+        
+  {
+    "type": "checkbox",
+    "id": "show_at_specific_time_of_day",
+    "default": false,
+    "label": "Only show at specific times of the day",
+    "info": "Uses the customers' local time. Always shows in Theme Editor."
+  },
+  {
+    "type": "paragraph",
+    "visible_if": "{{ block.settings.show_at_specific_time_of_day }}",
+    "content": "Lots of hidden content could be harmful for SEO. Don't overuse this."
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_morning",
+    "visible_if": "{{ block.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the morning (5am - 12pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_afternoon",
+    "visible_if": "{{ block.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the afternoon (12pm - 5pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_evening",
+    "visible_if": "{{ block.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the evening (5pm - 9pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_night",
+    "visible_if": "{{ block.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show at night (9pm - 5am)"
+  }
+
+      ]
+    },
+    {
+      "type": "top_promo",
+      "name": "Top promotion",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Always shows above the product grid."
+        },
+        {
+          "type": "range",
+          "id": "promo_image_min_height",
+          "min": 60,
+          "max": 600,
+          "step": 20,
+          "unit": "px",
+          "label": "Minimum height",
+          "default": 200
         },
         {
           "type": "header",
@@ -1020,7 +1046,73 @@
           "id": "promo_text_color",
           "label": "Text color",
           "default": "#FFFFFF"
-        }
+        },
+        {
+          "type": "header",
+          "content": "Visibility"
+        },
+        {
+          "type": "select",
+          "id": "visibility",
+          "options": [
+            {
+              "value": "visible-xs",
+              "label": "Mobile"
+            },
+            {
+              "value": "hidden-xs",
+              "label": "Desktop"
+            },
+            {
+              "value": "",
+              "label": "Both"
+            }
+          ],
+          "default": "",
+          "label": "Show on"
+        },
+        
+  {
+    "type": "checkbox",
+    "id": "show_at_specific_time_of_day",
+    "default": false,
+    "label": "Only show at specific times of the day",
+    "info": "Uses the customers' local time. Always shows in Theme Editor."
+  },
+  {
+    "type": "paragraph",
+    "visible_if": "{{ block.settings.show_at_specific_time_of_day }}",
+    "content": "Lots of hidden content could be harmful for SEO. Don't overuse this."
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_morning",
+    "visible_if": "{{ block.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the morning (5am - 12pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_afternoon",
+    "visible_if": "{{ block.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the afternoon (12pm - 5pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_evening",
+    "visible_if": "{{ block.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show in the evening (5pm - 9pm)"
+  },
+  {
+    "type": "checkbox",
+    "id": "show_time_night",
+    "visible_if": "{{ block.settings.show_at_specific_time_of_day }}",
+    "default": true,
+    "label": "Show at night (9pm - 5am)"
+  }
+
       ]
     }
   ]
