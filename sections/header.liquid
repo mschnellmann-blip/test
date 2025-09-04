@@ -251,7 +251,7 @@
     </custom-nav>
   {%- endcapture -%}
 
-  <header class="header header--{{ logo_position }} header--mobile-{{ section.settings.mobile_logo_position }}{% if section.settings.let_it_snow %} let-it-snow-let-it-snow-let-it-snow{% endif %} page-width{% if drawer_on_desktop != 'off' %} drawer-menu{% if drawer_on_desktop == 'replace_on_scroll' %} drawer-menu--on-scroll{% endif %}{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if social_icons %} header--has-social{% endif %}{% if shop.customer_accounts_enabled and section.settings.enable_accounts or section.settings.enable_accounts_mobile %} header--has-account{% endif %}{% if localization_forms %} header--has-localizations{% endif %}{% if section.settings.search != 'off' and section.settings.search_mobile_open %} header--keep-mobile-search{% endif %}">
+  <header class="header header--{{ logo_position }} header--mobile-{{ section.settings.mobile_logo_position }}{% if section.settings.let_it_snow %} let-it-snow-let-it-snow-let-it-snow{% endif %} page-width{% if drawer_on_desktop != 'off' %} drawer-menu{% if drawer_on_desktop == 'replace_on_scroll' %} drawer-menu--on-scroll{% endif %}{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if social_icons %} header--has-social{% endif %}{% if shop.customer_accounts_enabled and section.settings.enable_accounts %} header--has-account{% endif %}{% if localization_forms %} header--has-localizations{% endif %}{% if section.settings.search != 'off' and section.settings.search_mobile_open %} header--keep-mobile-search{% endif %}">
     {%- liquid
       if section.settings.menu_burger != blank or section.settings.menu != blank
         render 'header-drawer', promos: section.blocks
@@ -374,8 +374,8 @@
         {%- endunless -%}
       {%- endif -%}
 
-      {%- if shop.customer_accounts_enabled and section.settings.enable_accounts or section.settings.enable_accounts_mobile -%}
-        <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="header__icon header__icon--account link focus-inset{% if section.settings.enable_accounts and section.settings.enable_accounts_mobile == false %} small-hide{% elsif section.settings.enable_accounts == false and section.settings.enable_accounts_mobile %} visible-xs{% endif %}">
+      {%- if shop.customer_accounts_enabled and section.settings.enable_accounts -%}
+        <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="header__icon header__icon--account link focus-inset small-hide">
           <account-icon>
             {%- if customer and customer.has_avatar? -%}
               {{ customer | avatar }}
@@ -522,19 +522,13 @@
           this.pauseScrollListen = true;
           this.header.classList.add('scrolling-down');
           this.header.classList.remove('scrolling-up');
-          setTimeout(() => {
-            this.setHeaderHeightLive();
-            this.pauseScrollListen = false;
-          }, 320);
+          setTimeout(() => { this.pauseScrollListen = false; }, 320);
         } else if (scrollDifference < -50 && this.pauseScrollListen !== true) {
           // Scrolling up
           this.pauseScrollListen = true;
           this.header.classList.add('scrolling-up');
           this.header.classList.remove('scrolling-down');
-          setTimeout(() => {
-            this.setHeaderHeightLive();
-            this.pauseScrollListen = false;
-          }, 320);
+          setTimeout(() => { this.pauseScrollListen = false; }, 320);
         }
 
         if (scrollTop > this.currentScrollTop && scrollTop > this.headerBounds.bottom) {
@@ -562,9 +556,6 @@
           this.header.classList.remove('scrolling-down');
           this.header.classList.remove('scrolling-up');
           requestAnimationFrame(this.reset.bind(this));
-          setTimeout(() => {
-            this.setHeaderHeightLive();
-          }, 320);
         }
 
         this.currentScrollTop = scrollTop;
@@ -722,24 +713,11 @@
       "label": "Center menu links on desktop"
     },
     {
-      "type": "header",
-      "content": "Customer accounts"
-    },
-    {
-      "type": "paragraph",
-      "content": "Customer accounts must also be enabled in the admin area."
-    },
-    {
       "type": "checkbox",
       "id": "enable_accounts",
       "default": true,
+      "info": "Customer accounts must also be enabled in the admin area.",
       "label": "Show customer account icon on desktop"
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_accounts_mobile",
-      "default": false,
-      "label": "Show customer account icon on mobile"
     },
     {
       "type": "header",
@@ -773,7 +751,6 @@
     {
       "type": "select",
       "id": "search_size",
-      "visible_if": "{{ section.settings.search == 'bar' }}",
       "options": [
         {
           "value": "large",
@@ -796,12 +773,6 @@
       "id": "search_mobile_open",
       "default": false,
       "label": "Always show search bar on mobile"
-    },
-    {
-      "type": "text",
-      "id": "search_placeholder",
-      "label": "Search bar placeholder text",
-      "info": "Leave empty to use the standard theme translation."
     },
     {
       "type": "header",
@@ -831,22 +802,6 @@
       "default": 100,
       "unit": "px",
       "label": "Logo width on mobile"
-    },
-    {
-      "type": "select",
-      "id": "mobile_logo_position",
-      "options": [
-        {
-          "value": "center",
-          "label": "Center"
-        },
-        {
-          "value": "left",
-          "label": "Left"
-        }
-      ],
-      "default": "center",
-      "label": "Logo position on mobile"
     },
     {
       "type": "inline_richtext",
@@ -881,6 +836,22 @@
       ],
       "default": "t7",
       "label": "Strap line text size"
+    },
+    {
+      "type": "select",
+      "id": "mobile_logo_position",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        }
+      ],
+      "default": "center",
+      "label": "Logo position on mobile"
     },
     {
       "type": "header",
@@ -9855,7 +9826,6 @@
     {
       "type": "select",
       "id": "cta_icon",
-      "visible_if": "{{ section.settings.cta_enable }}",
       "options": [
         
   {
@@ -10735,7 +10705,6 @@
     {
       "type": "range",
       "id": "cta_icon_size",
-      "visible_if": "{{ section.settings.cta_enable }}",
       "min": 1.4,
       "max": 4,
       "step": 0.2,
@@ -10746,27 +10715,23 @@
     {
       "type": "text",
       "id": "cta_heading",
-      "visible_if": "{{ section.settings.cta_enable }}",
       "default": "HOW CAN WE HELP?",
       "label": "Heading"
     },
     {
       "type": "text",
       "id": "cta_label",
-      "visible_if": "{{ section.settings.cta_enable }}",
       "default": "+1 (555) 123-4567",
       "label": "Text"
     },
     {
       "type": "url",
       "id": "cta_url",
-      "visible_if": "{{ section.settings.cta_enable }}",
       "label": "URL"
     },
     {
       "type": "select",
       "id": "cta_text_size",
-      "visible_if": "{{ section.settings.cta_enable }}",
       "options": [
         {
           "value": "t7",
@@ -11670,13 +11635,11 @@
     {
       "type": "url",
       "id": "custom_icon_url",
-      "visible_if": "{{ section.settings.custom_icon != '' }}",
       "label": "URL"
     },
     {
       "type": "text",
       "id": "custom_icon_label",
-      "visible_if": "{{ section.settings.custom_icon != '' }}",
       "default": "Get in touch",
       "info": "Important for SEO and screen readers.",
       "label": "Label"
@@ -12056,20 +12019,17 @@
         {
           "type": "image_picker",
           "id": "promo_1_image",
-          "visible_if": "{{ block.settings.promo_1_show }}",
           "label": "Image"
         },
         {
           "type": "text",
           "id": "promo_1_heading",
           "default": "Promo text here",
-          "visible_if": "{{ block.settings.promo_1_show }}",
           "label": "Heading"
         },
         {
           "type": "inline_richtext",
           "id": "promo_1_text",
-          "visible_if": "{{ block.settings.promo_1_show }}",
           "default": "Keep promotional content relevant to this menu.",
           "info": "Enter ++ for a line break.",
           "label": "Text"
@@ -12077,14 +12037,12 @@
         {
           "type": "url",
           "id": "promo_1_url",
-          "visible_if": "{{ block.settings.promo_1_show }}",
           "label": "Promo link",
           "info": "The entire promo will become a link."
         },
         {
           "type": "color",
           "id": "promo_1_accent",
-          "visible_if": "{{ block.settings.promo_1_show }}",
           "label": "Accent",
           "info": "Set to transparent to use text color."
         },
@@ -12101,20 +12059,17 @@
         {
           "type": "image_picker",
           "id": "promo_2_image",
-          "visible_if": "{{ block.settings.promo_2_show }}",
           "label": "Image"
         },
         {
           "type": "text",
           "id": "promo_2_heading",
-          "visible_if": "{{ block.settings.promo_2_show }}",
           "default": "Promo text here",
           "label": "Heading"
         },
         {
           "type": "inline_richtext",
           "id": "promo_2_text",
-          "visible_if": "{{ block.settings.promo_2_show }}",
           "default": "Did you know these promos could go above your links?",
           "info": "Enter ++ for a line break.",
           "label": "Text"
@@ -12123,13 +12078,11 @@
           "type": "url",
           "id": "promo_2_url",
           "label": "Promo link",
-          "visible_if": "{{ block.settings.promo_2_show }}",
           "info": "The entire promo will become a link."
         },
         {
           "type": "color",
           "id": "promo_2_accent",
-          "visible_if": "{{ block.settings.promo_2_show }}",
           "label": "Accent",
           "info": "Set to transparent to use text color."
         },
@@ -12146,20 +12099,17 @@
         {
           "type": "image_picker",
           "id": "promo_3_image",
-          "visible_if": "{{ block.settings.promo_3_show }}",
           "label": "Image"
         },
         {
           "type": "text",
           "id": "promo_3_heading",
-          "visible_if": "{{ block.settings.promo_3_show }}",
           "default": "Promo text here",
           "label": "Heading"
         },
         {
           "type": "inline_richtext",
           "id": "promo_3_text",
-          "visible_if": "{{ block.settings.promo_3_show }}",
           "default": "You could even choose this area to promote blog articles.",
           "info": "Enter ++ for a line break.",
           "label": "Text"
@@ -12167,14 +12117,12 @@
         {
           "type": "url",
           "id": "promo_3_url",
-          "visible_if": "{{ block.settings.promo_3_show }}",
           "label": "Promo link",
           "info": "The entire promo will become a link."
         },
         {
           "type": "color",
           "id": "promo_3_accent",
-          "visible_if": "{{ block.settings.promo_3_show }}",
           "label": "Accent",
           "info": "Set to transparent to use text color."
         },
@@ -12191,20 +12139,17 @@
         {
           "type": "image_picker",
           "id": "promo_4_image",
-          "visible_if": "{{ block.settings.promo_4_show }}",
           "label": "Image"
         },
         {
           "type": "text",
           "id": "promo_4_heading",
-          "visible_if": "{{ block.settings.promo_4_show }}",
           "default": "Promo text here",
           "label": "Heading"
         },
         {
           "type": "inline_richtext",
           "id": "promo_4_text",
-          "visible_if": "{{ block.settings.promo_4_show }}",
           "default": "These promos can show on desktop and/or mobile.",
           "info": "Enter ++ for a line break.",
           "label": "Text"
@@ -12212,14 +12157,12 @@
         {
           "type": "url",
           "id": "promo_4_url",
-          "visible_if": "{{ block.settings.promo_4_show }}",
           "label": "Promo link",
           "info": "The entire promo will become a link."
         },
         {
           "type": "color",
           "id": "promo_4_accent",
-          "visible_if": "{{ block.settings.promo_4_show }}",
           "label": "Accent",
           "info": "Set to transparent to use text color."
         },
@@ -12236,20 +12179,17 @@
         {
           "type": "image_picker",
           "id": "promo_5_image",
-          "visible_if": "{{ block.settings.promo_5_show }}",
           "label": "Image"
         },
         {
           "type": "text",
           "id": "promo_5_heading",
-          "visible_if": "{{ block.settings.promo_5_show }}",
           "label": "Heading",
           "default": "Promo text here"
         },
         {
           "type": "inline_richtext",
           "id": "promo_5_text",
-          "visible_if": "{{ block.settings.promo_5_show }}",
           "default": "Include longer promotional text here.",
           "info": "Enter ++ for a line break.",
           "label": "Text"
@@ -12257,14 +12197,12 @@
         {
           "type": "url",
           "id": "promo_5_url",
-          "visible_if": "{{ block.settings.promo_5_show }}",
           "label": "Promo link",
           "info": "The entire promo will become a link."
         },
         {
           "type": "color",
           "id": "promo_5_accent",
-          "visible_if": "{{ block.settings.promo_5_show }}",
           "label": "Accent",
           "info": "Set to transparent to use text color."
         },
@@ -12281,20 +12219,17 @@
         {
           "type": "image_picker",
           "id": "promo_6_image",
-          "visible_if": "{{ block.settings.promo_6_show }}",
           "label": "Image"
         },
         {
           "type": "text",
           "id": "promo_6_heading",
-          "visible_if": "{{ block.settings.promo_6_show }}",
           "label": "Heading",
           "default": "Promo text here"
         },
         {
           "type": "inline_richtext",
           "id": "promo_6_text",
-          "visible_if": "{{ block.settings.promo_6_show }}",
           "default": "Include longer promotional text here.",
           "info": "Enter ++ for a line break.",
           "label": "Text"
@@ -12302,14 +12237,12 @@
         {
           "type": "url",
           "id": "promo_6_url",
-          "visible_if": "{{ block.settings.promo_6_show }}",
           "label": "Promo link",
           "info": "The entire promo will become a link."
         },
         {
           "type": "color",
           "id": "promo_6_accent",
-          "visible_if": "{{ block.settings.promo_6_show }}",
           "label": "Accent",
           "info": "Set to transparent to use text color."
         },
@@ -12326,20 +12259,17 @@
         {
           "type": "image_picker",
           "id": "promo_7_image",
-          "visible_if": "{{ block.settings.promo_7_show }}",
           "label": "Image"
         },
         {
           "type": "text",
           "id": "promo_7_heading",
-          "visible_if": "{{ block.settings.promo_7_show }}",
           "label": "Heading",
           "default": "Promo text here"
         },
         {
           "type": "inline_richtext",
           "id": "promo_7_text",
-          "visible_if": "{{ block.settings.promo_7_show }}",
           "default": "Include longer promotional text here.",
           "info": "Enter ++ for a line break.",
           "label": "Text"
@@ -12347,14 +12277,12 @@
         {
           "type": "url",
           "id": "promo_7_url",
-          "visible_if": "{{ block.settings.promo_7_show }}",
           "label": "Promo link",
           "info": "The entire promo will become a link."
         },
         {
           "type": "color",
           "id": "promo_7_accent",
-          "visible_if": "{{ block.settings.promo_7_show }}",
           "label": "Accent",
           "info": "Set to transparent to use text color."
         },
@@ -12371,20 +12299,17 @@
         {
           "type": "image_picker",
           "id": "promo_8_image",
-          "visible_if": "{{ block.settings.promo_8_show }}",
           "label": "Image"
         },
         {
           "type": "text",
           "id": "promo_8_heading",
-          "visible_if": "{{ block.settings.promo_8_show }}",
           "label": "Heading",
           "default": "Promo text here"
         },
         {
           "type": "inline_richtext",
           "id": "promo_8_text",
-          "visible_if": "{{ block.settings.promo_8_show }}",
           "default": "Include longer promotional text here.",
           "info": "Enter ++ for a line break.",
           "label": "Text"
@@ -12392,14 +12317,12 @@
         {
           "type": "url",
           "id": "promo_8_url",
-          "visible_if": "{{ block.settings.promo_8_show }}",
           "label": "Promo link",
           "info": "The entire promo will become a link."
         },
         {
           "type": "color",
           "id": "promo_8_accent",
-          "visible_if": "{{ block.settings.promo_8_show }}",
           "label": "Accent",
           "info": "Set to transparent to use text color."
         }
@@ -12720,26 +12643,22 @@
         {
           "type": "image_picker",
           "id": "promo_1_image",
-          "visible_if": "{{ block.settings.promo_1_show }}",
           "label": "Image"
         },
         {
           "type": "richtext",
           "id": "promo_1_text",
-          "visible_if": "{{ block.settings.promo_1_show }}",
           "label": "Text",
           "default": "<p>Promo text here</p>"
         },
         {
           "type": "url",
           "id": "promo_1_url",
-          "visible_if": "{{ block.settings.promo_1_show }}",
           "label": "Promo link"
         },
         {
           "type": "select",
           "id": "promo_1_text_position",
-          "visible_if": "{{ block.settings.promo_1_show }}",
           "label": "Text position",
           "options": [
             {
@@ -12784,14 +12703,12 @@
         {
           "type": "text_alignment",
           "id": "promo_1_text_alignment",
-          "visible_if": "{{ block.settings.promo_1_show }}",
           "default": "center",
           "label": "Text alignment"
         },
         {
           "type": "range",
           "id": "promo_1_text_padding",
-          "visible_if": "{{ block.settings.promo_1_show }}",
           "min": 0.6,
           "max": 5,
           "step": 0.2,
@@ -12802,7 +12719,6 @@
         {
           "type": "color",
           "id": "promo_1_text_color",
-          "visible_if": "{{ block.settings.promo_1_show }}",
           "label": "Text color",
           "default": "#000000"
         },
@@ -12819,26 +12735,22 @@
         {
           "type": "image_picker",
           "id": "promo_2_image",
-          "visible_if": "{{ block.settings.promo_2_show }}",
           "label": "Image"
         },
         {
           "type": "richtext",
           "id": "promo_2_text",
-          "visible_if": "{{ block.settings.promo_2_show }}",
           "label": "Text",
           "default": "<p>Promo text here</p>"
         },
         {
           "type": "url",
           "id": "promo_2_url",
-          "visible_if": "{{ block.settings.promo_2_show }}",
           "label": "Promo link"
         },
         {
           "type": "select",
           "id": "promo_2_text_position",
-          "visible_if": "{{ block.settings.promo_2_show }}",
           "label": "Text position",
           "options": [
             {
@@ -12883,14 +12795,12 @@
         {
           "type": "text_alignment",
           "id": "promo_2_text_alignment",
-          "visible_if": "{{ block.settings.promo_2_show }}",
           "default": "center",
           "label": "Text alignment"
         },
         {
           "type": "range",
           "id": "promo_2_text_padding",
-          "visible_if": "{{ block.settings.promo_2_show }}",
           "min": 0.6,
           "max": 5,
           "step": 0.2,
@@ -12901,7 +12811,6 @@
         {
           "type": "color",
           "id": "promo_2_text_color",
-          "visible_if": "{{ block.settings.promo_2_show }}",
           "label": "Text color",
           "default": "#000000"
         },
@@ -12918,26 +12827,22 @@
         {
           "type": "image_picker",
           "id": "promo_3_image",
-          "visible_if": "{{ block.settings.promo_3_show }}",
           "label": "Image"
         },
         {
           "type": "richtext",
           "id": "promo_3_text",
-          "visible_if": "{{ block.settings.promo_3_show }}",
           "label": "Text",
           "default": "<p>Promo text here</p>"
         },
         {
           "type": "url",
           "id": "promo_3_url",
-          "visible_if": "{{ block.settings.promo_3_show }}",
           "label": "Promo link"
         },
         {
           "type": "select",
           "id": "promo_3_text_position",
-          "visible_if": "{{ block.settings.promo_3_show }}",
           "label": "Text position",
           "options": [
             {
@@ -12982,14 +12887,12 @@
         {
           "type": "text_alignment",
           "id": "promo_3_text_alignment",
-          "visible_if": "{{ block.settings.promo_3_show }}",
           "default": "center",
           "label": "Text alignment"
         },
         {
           "type": "range",
           "id": "promo_3_text_padding",
-          "visible_if": "{{ block.settings.promo_3_show }}",
           "min": 0.6,
           "max": 5,
           "step": 0.2,
@@ -13000,7 +12903,6 @@
         {
           "type": "color",
           "id": "promo_3_text_color",
-          "visible_if": "{{ block.settings.promo_3_show }}",
           "label": "Text color",
           "default": "#000000"
         },
@@ -13017,26 +12919,22 @@
         {
           "type": "image_picker",
           "id": "promo_4_image",
-          "visible_if": "{{ block.settings.promo_4_show }}",
           "label": "Image"
         },
         {
           "type": "richtext",
           "id": "promo_4_text",
-          "visible_if": "{{ block.settings.promo_4_show }}",
           "label": "Text",
           "default": "<p>Promo text here</p>"
         },
         {
           "type": "url",
           "id": "promo_4_url",
-          "visible_if": "{{ block.settings.promo_4_show }}",
           "label": "Promo link"
         },
         {
           "type": "select",
           "id": "promo_4_text_position",
-          "visible_if": "{{ block.settings.promo_4_show }}",
           "label": "Text position",
           "options": [
             {
@@ -13081,14 +12979,12 @@
         {
           "type": "text_alignment",
           "id": "promo_4_text_alignment",
-          "visible_if": "{{ block.settings.promo_4_show }}",
           "default": "center",
           "label": "Text alignment"
         },
         {
           "type": "range",
           "id": "promo_4_text_padding",
-          "visible_if": "{{ block.settings.promo_4_show }}",
           "min": 0.6,
           "max": 5,
           "step": 0.2,
@@ -13099,7 +12995,6 @@
         {
           "type": "color",
           "id": "promo_4_text_color",
-          "visible_if": "{{ block.settings.promo_4_show }}",
           "label": "Text color",
           "default": "#000000"
         },
@@ -13116,26 +13011,22 @@
         {
           "type": "image_picker",
           "id": "promo_5_image",
-          "visible_if": "{{ block.settings.promo_5_show }}",
           "label": "Image"
         },
         {
           "type": "richtext",
           "id": "promo_5_text",
-          "visible_if": "{{ block.settings.promo_5_show }}",
           "label": "Text",
           "default": "<p>Promo text here</p>"
         },
         {
           "type": "url",
           "id": "promo_5_url",
-          "visible_if": "{{ block.settings.promo_5_show }}",
           "label": "Promo link"
         },
         {
           "type": "select",
           "id": "promo_5_text_position",
-          "visible_if": "{{ block.settings.promo_5_show }}",
           "label": "Text position",
           "options": [
             {
@@ -13180,14 +13071,12 @@
         {
           "type": "text_alignment",
           "id": "promo_5_text_alignment",
-          "visible_if": "{{ block.settings.promo_5_show }}",
           "default": "center",
           "label": "Text alignment"
         },
         {
           "type": "range",
           "id": "promo_5_text_padding",
-          "visible_if": "{{ block.settings.promo_5_show }}",
           "min": 0.6,
           "max": 5,
           "step": 0.2,
@@ -13198,7 +13087,6 @@
         {
           "type": "color",
           "id": "promo_5_text_color",
-          "visible_if": "{{ block.settings.promo_5_show }}",
           "label": "Text color",
           "default": "#000000"
         },
@@ -13215,26 +13103,22 @@
         {
           "type": "image_picker",
           "id": "promo_6_image",
-          "visible_if": "{{ block.settings.promo_6_show }}",
           "label": "Image"
         },
         {
           "type": "richtext",
           "id": "promo_6_text",
-          "visible_if": "{{ block.settings.promo_6_show }}",
           "label": "Text",
           "default": "<p>Promo text here</p>"
         },
         {
           "type": "url",
           "id": "promo_6_url",
-          "visible_if": "{{ block.settings.promo_6_show }}",
           "label": "Promo link"
         },
         {
           "type": "select",
           "id": "promo_6_text_position",
-          "visible_if": "{{ block.settings.promo_6_show }}",
           "label": "Text position",
           "options": [
             {
@@ -13279,14 +13163,12 @@
         {
           "type": "text_alignment",
           "id": "promo_6_text_alignment",
-          "visible_if": "{{ block.settings.promo_6_show }}",
           "default": "center",
           "label": "Text alignment"
         },
         {
           "type": "range",
           "id": "promo_6_text_padding",
-          "visible_if": "{{ block.settings.promo_6_show }}",
           "min": 0.6,
           "max": 5,
           "step": 0.2,
@@ -13297,7 +13179,6 @@
         {
           "type": "color",
           "id": "promo_6_text_color",
-          "visible_if": "{{ block.settings.promo_6_show }}",
           "label": "Text color",
           "default": "#000000"
         },
@@ -13314,26 +13195,22 @@
         {
           "type": "image_picker",
           "id": "promo_7_image",
-          "visible_if": "{{ block.settings.promo_7_show }}",
           "label": "Image"
         },
         {
           "type": "richtext",
           "id": "promo_7_text",
-          "visible_if": "{{ block.settings.promo_7_show }}",
           "label": "Text",
           "default": "<p>Promo text here</p>"
         },
         {
           "type": "url",
           "id": "promo_7_url",
-          "visible_if": "{{ block.settings.promo_7_show }}",
           "label": "Promo link"
         },
         {
           "type": "select",
           "id": "promo_7_text_position",
-          "visible_if": "{{ block.settings.promo_7_show }}",
           "label": "Text position",
           "options": [
             {
@@ -13378,14 +13255,12 @@
         {
           "type": "text_alignment",
           "id": "promo_7_text_alignment",
-          "visible_if": "{{ block.settings.promo_7_show }}",
           "default": "center",
           "label": "Text alignment"
         },
         {
           "type": "range",
           "id": "promo_7_text_padding",
-          "visible_if": "{{ block.settings.promo_7_show }}",
           "min": 0.6,
           "max": 5,
           "step": 0.2,
@@ -13396,7 +13271,6 @@
         {
           "type": "color",
           "id": "promo_7_text_color",
-          "visible_if": "{{ block.settings.promo_7_show }}",
           "label": "Text color",
           "default": "#000000"
         },
@@ -13413,26 +13287,22 @@
         {
           "type": "image_picker",
           "id": "promo_8_image",
-          "visible_if": "{{ block.settings.promo_8_show }}",
           "label": "Image"
         },
         {
           "type": "richtext",
           "id": "promo_8_text",
-          "visible_if": "{{ block.settings.promo_8_show }}",
           "label": "Text",
           "default": "<p>Promo text here</p>"
         },
         {
           "type": "url",
           "id": "promo_8_url",
-          "visible_if": "{{ block.settings.promo_8_show }}",
           "label": "Promo link"
         },
         {
           "type": "select",
           "id": "promo_8_text_position",
-          "visible_if": "{{ block.settings.promo_8_show }}",
           "label": "Text position",
           "options": [
             {
@@ -13477,14 +13347,12 @@
         {
           "type": "text_alignment",
           "id": "promo_8_text_alignment",
-          "visible_if": "{{ block.settings.promo_8_show }}",
           "default": "center",
           "label": "Text alignment"
         },
         {
           "type": "range",
           "id": "promo_8_text_padding",
-          "visible_if": "{{ block.settings.promo_8_show }}",
           "min": 0.6,
           "max": 5,
           "step": 0.2,
@@ -13495,7 +13363,6 @@
         {
           "type": "color",
           "id": "promo_8_text_color",
-          "visible_if": "{{ block.settings.promo_8_show }}",
           "label": "Text color",
           "default": "#000000"
         }

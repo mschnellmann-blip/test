@@ -378,9 +378,7 @@
         "no_rates": "Bu varış yerine gönderim yapmıyoruz.",
         "single_rate": "Bir nakliye ücreti bulunmaktadır:",
         "multiple_rates": "Birden fazla nakliye ücreti var:",
-        "error": "Lütfen aşağıdakileri ayarlayın:",
-        "street_address": "Sokak Adresi",
-        "city": "Şehir"
+        "error": "Lütfen aşağıdakileri ayarlayın:"
       }
     },
     "footer": {
@@ -471,9 +469,6 @@
     "compare": {
       "product_page_link": "Detaylı bilgi edinin",
       "buy": "Satın al"
-    },
-    "contact": {
-      "date_is_in_past": "Geçmiş bir tarih seçemezsiniz."
     }
   },
   "localization": {

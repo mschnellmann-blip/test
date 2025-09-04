@@ -378,9 +378,7 @@
         "no_rates": "我们不会向该目的地发货。",
         "single_rate": "只有一个运费率：",
         "multiple_rates": "有多种运费：",
-        "error": "请调整以下内容：",
-        "street_address": "街道地址",
-        "city": "城市"
+        "error": "请调整以下内容："
       }
     },
     "footer": {
@@ -471,9 +469,6 @@
     "compare": {
       "product_page_link": "了解更多",
       "buy": "购买"
-    },
-    "contact": {
-      "date_is_in_past": "您不能选择过去的日期。"
     }
   },
   "localization": {

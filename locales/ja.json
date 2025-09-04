@@ -378,9 +378,7 @@
         "no_rates": "この宛先への配送は行っておりません。",
         "single_rate": "配送料は1つあります：",
         "multiple_rates": "複数の配送料金があります：",
-        "error": "「次の内容を調整してください：」",
-        "street_address": "住所",
-        "city": "都市"
+        "error": "「次の内容を調整してください：」"
       }
     },
     "footer": {
@@ -471,9 +469,6 @@
     "compare": {
       "product_page_link": "詳しくはこちら",
       "buy": "購入する"
-    },
-    "contact": {
-      "date_is_in_past": "過去の日付を選択することはできません。"
     }
   },
   "localization": {

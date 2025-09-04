@@ -388,9 +388,7 @@
         "no_rates": "No realizamos envíos a este destino.",
         "single_rate": "Hay una tarifa de envío:",
         "multiple_rates": "Hay múltiples tarifas de envío:",
-        "error": "Por favor ajuste lo siguiente:",
-        "street_address": "Dirección de Calle",
-        "city": "Ciudad"
+        "error": "Por favor ajuste lo siguiente:"
       }
     },
     "footer": {
@@ -483,9 +481,6 @@
     "compare": {
       "product_page_link": "Obtener más información",
       "buy": "Comprar"
-    },
-    "contact": {
-      "date_is_in_past": "¡No puedes seleccionar una fecha pasada!"
     }
   },
   "localization": {

@@ -378,9 +378,7 @@
         "no_rates": "Nem szállítunk erre a célállomásra.",
         "single_rate": "Egy szállítási díj van:",
         "multiple_rates": "Több szállítási díj van:",
-        "error": "Kérjük, hogy állítsa be a következőt:",
-        "street_address": "Utca / Házszám",
-        "city": "Város"
+        "error": "Kérjük, hogy állítsa be a következőt:"
       }
     },
     "footer": {
@@ -471,9 +469,6 @@
     "compare": {
       "product_page_link": "További információ",
       "buy": "Vásárlás"
-    },
-    "contact": {
-      "date_is_in_past": "Nem választhat el múltbeli dátumot."
     }
   },
   "localization": {

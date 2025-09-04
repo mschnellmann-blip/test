@@ -388,9 +388,7 @@
         "no_rates": "Nous ne livrons pas à cette destination.",
         "single_rate": "Il y a un taux de livraison :",
         "multiple_rates": "Il y a plusieurs tarifs d'expédition :",
-        "error": "Veuillez ajuster les éléments suivants :",
-        "street_address": "Adresse de rue",
-        "city": "Ville"
+        "error": "Veuillez ajuster les éléments suivants :"
       }
     },
     "footer": {
@@ -483,9 +481,6 @@
     "compare": {
       "product_page_link": "En savoir plus",
       "buy": "Acheter"
-    },
-    "contact": {
-      "date_is_in_past": "Vous ne pouvez pas choisir une date passée."
     }
   },
   "localization": {

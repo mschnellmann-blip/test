@@ -7,7 +7,7 @@
     {%- for block in section.blocks -%}
       {%- case block.type -%}
         {%- when '@app' -%}
-          <div class="page-width page-width--narrow article-template__block" data-no-instant>
+          <div class="page-width page-width--narrow article-template__block">
             {% render block %}
           </div>
 
@@ -777,7 +777,7 @@
       }
     ],
     "default": "both",
-    "label": "Show on"
+    "label": "Device visibility"
   },
   {
     "type": "color",

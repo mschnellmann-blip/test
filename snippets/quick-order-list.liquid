@@ -8,7 +8,7 @@
   - image: {Object} Product or Variant image (optional)
   - show_image: {Boolean} Whether to show the image
   - show_sku: {Boolean} Whether to show the SKU
-  - is_modal: {Boolean} If this is in a modal (ie quick add)
+  - is_modal: {Boolean} If this is in a modal (ie quick buy)
   - is_last: {Boolean} If this is the last row
 
   Usage:
@@ -27,7 +27,7 @@
 {%- assign items_in_cart = cart | line_items_for: product | sum: 'quantity' -%}
 {% # theme-check-enable %}
 
-<div class="{% if color_scheme == scheme1 %} color-{{ color_scheme }} {% unless is_modal %} gradient{% endunless %}{% endif %} {{ section.settings.line_separator }} {{ section.settings.visibility }} {%- render 'class-time-of-day-to-show' -%}">
+<div class="{% if color_scheme == scheme1 %} color-{{ color_scheme }} {% unless is_modal %} gradient{% endunless %}{% endif %} {{ section.settings.line_separator }} {{ section.settings.visibility }}">
   <quick-order-list
     {% unless is_modal %}class="page-width section__inner {{ section.settings.top_padding }} {{ section.settings.bottom_padding }}"{% endunless %}
     id="quick-order-list-{{ product.id }}"
@@ -35,10 +35,6 @@
     data-product-id="{{ product.id }}"
     data-product-url="{{ product.url }}"
   >
-    <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" >
-    <link rel="stylesheet" href="{{ 'quick-order-list.css' | asset_url }}">
-    <link rel="stylesheet" href="{{ 'quantity-popover.css' | asset_url }}">
-
     {% render 'standard-section-heading',
         section_name: 'quick-order',
         custom_class: 'title-wrapper mb-3',

@@ -131,15 +131,16 @@
                   {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}
                   {% if block.settings.icon != blank %} button-with-icon{% endif %}
                   {% if block.settings.icon != blank and block.settings.icon_position == 'right' %} button--full-width-icon-right{% endif %}"
-                {% if product.selected_or_first_available_variant.available == false or quantity_rule_soldout %}
+                {% if variant.available == false or quantity_rule_soldout %}
                   disabled
                 {% endif %}
               >
                 {%- if block.settings.icon != blank and block.settings.icon_position == 'left' -%}
                   {%- render 'icon', icon: block.settings.icon, class: 'relative' -%}
                 {%- endif -%}
+
                 <span>
-                  {%- if product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
+                  {%- if variant.available == false or quantity_rule_soldout -%}
                     {{ 'products.product.sold_out' | t }}{% if show_price %} - {{ money_price }}{% endif %}
                   {%- elsif product.template_suffix contains 'preorder' -%}
                     {{ 'products.product.preorder' | t }}{% if show_price %} - {{ money_price }}{% endif %}
@@ -147,6 +148,7 @@
                     {{ 'products.product.add_to_cart' | t }}{% if show_price %} - {{ money_price }}{% endif %}
                   {%- endif -%}
                 </span>
+
                 {%- if block.settings.icon != blank and block.settings.icon_position == 'right' -%}
                   {%- render 'icon', icon: block.settings.icon, class: 'relative' -%}
                 {%- endif -%}

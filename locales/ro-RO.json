@@ -388,9 +388,7 @@
         "no_rates": "Nu livrăm la această destinație.",
         "single_rate": "Există o singură rată de transport:",
         "multiple_rates": "Există mai multe tarife de livrare:",
-        "error": "Vă rugăm să ajustați următoarele:",
-        "street_address": "Adresă Stradală",
-        "city": "Orașul"
+        "error": "Vă rugăm să ajustați următoarele:"
       }
     },
     "footer": {
@@ -483,9 +481,6 @@
     "compare": {
       "product_page_link": "Află mai multe",
       "buy": "Cumpără"
-    },
-    "contact": {
-      "date_is_in_past": "Nu poți alege o dată din trecut."
     }
   },
   "localization": {

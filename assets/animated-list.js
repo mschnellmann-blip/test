@@ -13,11 +13,6 @@ class AnimatedList extends HTMLElement {
     this.items = Array.from(this.querySelectorAll('.animated-list__item'));
     this.setupObserver();
     this.startAnimation();
-    window.addEventListener('resizeend', () => {
-      setTimeout(() => {
-        this.setWidth(this.querySelector('.animated-list__item--visible'));
-      }, 0);
-    });
   }
 
   initializeList() {

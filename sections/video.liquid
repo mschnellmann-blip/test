@@ -1,6 +1,6 @@
 {%- comment -%}theme-check-disable SchemaJsonFormat{%- endcomment -%}
 {%- liquid
-  if section.settings.video != blank or section.settings.video_url != blank and section.settings.video_url != 'https://www.youtube.com/watch?v=_9VUPq3SxOc'
+  if section.settings.video_url != blank and section.settings.video_url != 'https://www.youtube.com/watch?v=_9VUPq3SxOc' or section.settings.video != blank
     assign is_video = true
   endif
 -%}
@@ -74,7 +74,7 @@
     {%- endif %}
   {%- endcapture -%}
 
-  <div class="color-{{ section.settings.color_scheme }} gradient {{ section.settings.line_separator }} {{ section.settings.visibility }} {%- render 'class-time-of-day-to-show' -%}">
+  <div class="color-{{ section.settings.color_scheme }} gradient {{ section.settings.line_separator }} {{ section.settings.visibility }}">
     <div class="video-section isolate section__inner {{ section.settings.top_padding }} {{ section.settings.bottom_padding }}">
       {%- if section.settings.show_view_all_link and section.settings.view_all_text != blank -%}
         {% capture view_all %}
@@ -143,7 +143,7 @@
             {% if media_aspect_ratio == 'custom' %} section-height-responsive--desktop section-height-responsive--mobile{% endif %}
             {% if section.settings.full_width %} global-media-settings--full-width{% endif %}
             {% if settings.animations_reveal_on_scroll and section.index > 2 %} scroll-trigger animate--fade-in{% endif %}"
-          data-media-id="{{ section.id }}-{{ video_id }}"
+          data-media-id="{{ video_id }}"
           {% if media_aspect_ratio != 'custom' %}
             style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
           {% else %}
@@ -151,7 +151,7 @@
           {% endif %}
         >
           <div
-            id="Deferred-Poster-Modal-{{ section.id }}-{{ video_id }}"
+            id="Deferred-Poster-Modal-{{ video_id }}"
             class="video-section__poster media deferred-media__poster media--landscape"
           >
             {%- if poster != null -%}
@@ -173,7 +173,7 @@
         {% if lazy_load_video %}
           <template>
         {% endif %}
-            <custom-video data-video-id="{{ section.id }}-{{ video_id }}" data-end-state="{{ section.settings.playback_end }}">
+            <custom-video data-video-id="{{ video_id }}" data-end-state="{{ section.settings.playback_end }}">
               {%- if section.settings.video == null and section.settings.video_url != null -%}
                 {%- liquid
                   assign extra_params = ''
@@ -198,7 +198,7 @@
                     src="https://www.youtube.com/embed/{{ video_id }}?enablejsapi=1&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&autoplay={% if autoplay_video %}1{% else %}0{% endif %}{{ extra_params }}"
                     class="js-youtube js-video"
                     data-aspect-ratio="1.77"
-                    id="{{ section.id }}-{{ video_id }}"
+                    id="{{ video_id }}"
                     allow="autoplay; encrypted-media"
                     allowfullscreen
                     title="{{ section.settings.description | escape }}"
@@ -208,7 +208,7 @@
                     src="https://player.vimeo.com/video/{{ video_id }}?autoplay={% if autoplay_video %}1{% else %}0{% endif %}{{ extra_params }}"
                     class="js-vimeo js-video"
                     data-aspect-ratio="1.77"
-                    id="{{ section.id }}-{{ video_id }}"
+                    id="{{ video_id }}"
                     allow="autoplay; encrypted-media"
                     allowfullscreen
                     title="{{ section.settings.description | escape }}"
@@ -375,7 +375,7 @@
         },
         {
           "value": "custom",
-          "label": "Custom"
+          "label": "Custom (set below)"
         }
       ],
       "default": "landscape_wide",
@@ -385,7 +385,6 @@
     {
       "type": "range",
       "id": "desktop_section_height",
-      "visible_if": "{{ section.settings.section_ratio == 'custom' }}",
       "min": 200,
       "max": 1000,
       "step": 10,
@@ -396,7 +395,6 @@
     {
       "type": "range",
       "id": "mobile_section_height",
-      "visible_if": "{{ section.settings.section_ratio == 'custom' }}",
       "min": 100,
       "max": 800,
       "step": 20,
@@ -471,7 +469,6 @@
   {
     "type": "select",
     "id": "italic_convert",
-    "visible_if": "{{ section.settings.title != blank }}",
     "options": [
       {
         "value": "",
@@ -507,7 +504,7 @@
       },
       {
         "value": "glow_pulsating",
-        "label": "Glow - Pulsating accent color (desktop only)"
+        "label": "Glow - Pulsating accent color"
       }
     ],
     "info": "The colors above can be set in the color schemes. 'Outline' may not work with all fonts.",
@@ -517,7 +514,6 @@
   {
     "type": "select",
     "id": "heading_size",
-    "visible_if": "{{ section.settings.title != blank }}",
     "options": [
       {
         "value": "h4",
@@ -558,7 +554,6 @@
   {
     "type": "select",
     "id": "text_size",
-    "visible_if": "{{ section.settings.text != blank }}",
     "options": [
       {
         "value": "t6",
@@ -606,20 +601,17 @@
     {
       "type": "url",
       "id": "view_all_link",
-      "visible_if": "{{ section.settings.show_view_all_link }}",
       "label": "View more link"
     },
     {
       "type": "text",
       "id": "view_all_text",
-      "visible_if": "{{ section.settings.show_view_all_link }}",
       "default": "View more",
       "label": "View more link text"
     },
     {
       "type": "select",
       "id": "view_all_text_size",
-      "visible_if": "{{ section.settings.show_view_all_link }}",
       "options": [
         {
           "value": "t6",
@@ -775,48 +767,6 @@
       "label": "Hide this section when there's no video to show",
       "info": "This allows metafields to selectively show this section. Always shows in the Theme Editor."
     },
-    
-  {
-    "type": "checkbox",
-    "id": "show_at_specific_time_of_day",
-    "default": false,
-    "label": "Only show at specific times of the day",
-    "info": "Uses the customers' local time. Always shows in Theme Editor."
-  },
-  {
-    "type": "paragraph",
-    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
-    "content": "Lots of hidden content could be harmful for SEO. Don't overuse this."
-  },
-  {
-    "type": "checkbox",
-    "id": "show_time_morning",
-    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
-    "default": true,
-    "label": "Show in the morning (5am - 12pm)"
-  },
-  {
-    "type": "checkbox",
-    "id": "show_time_afternoon",
-    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
-    "default": true,
-    "label": "Show in the afternoon (12pm - 5pm)"
-  },
-  {
-    "type": "checkbox",
-    "id": "show_time_evening",
-    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
-    "default": true,
-    "label": "Show in the evening (5pm - 9pm)"
-  },
-  {
-    "type": "checkbox",
-    "id": "show_time_night",
-    "visible_if": "{{ section.settings.show_at_specific_time_of_day }}",
-    "default": true,
-    "label": "Show at night (9pm - 5am)"
-  }
-,
     {
       "type": "checkbox",
       "id": "lazy_load",

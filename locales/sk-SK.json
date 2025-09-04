@@ -398,9 +398,7 @@
         "no_rates": "Neposielame na túto destináciu.",
         "single_rate": "Existuje jedna prepravná sadzba:",
         "multiple_rates": "Sú k dispozícii viaceré ceny za prepravu:",
-        "error": "Prosím, upravte nasledujúce:",
-        "street_address": "Ulica a číslo domu",
-        "city": "Mesto"
+        "error": "Prosím, upravte nasledujúce:"
       }
     },
     "footer": {
@@ -495,9 +493,6 @@
     "compare": {
       "product_page_link": "Zisti viac",
       "buy": "Kúpiť"
-    },
-    "contact": {
-      "date_is_in_past": "Nemôžete vybrať minulý dátum."
     }
   },
   "localization": {

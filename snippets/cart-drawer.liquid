@@ -259,18 +259,18 @@
                                 <span class="visually-hidden">
                                   {{ 'products.product.price.regular_price' | t }}
                                 </span>
-                                <s class="cart-item__old-price price price--end whitespace-nowrap">
+                                <s class="cart-item__old-price price price--end">
                                   {{ item.original_line_price | money }}
                                 </s>
                                 <span class="visually-hidden">
                                   {{ 'products.product.price.sale_price' | t }}
                                 </span>
-                                <span class="price price--end whitespace-nowrap">
+                                <span class="price price--end">
                                   {{ item.final_line_price | money }}
                                 </span>
                               </div>
                             {%- else -%}
-                              <span class="price price--end whitespace-nowrap">
+                              <span class="price price--end">
                                 {{ item.original_line_price | money }}
                               </span>
                               {%- if item.variant.compare_at_price > item.variant.price or item.original_line_price != item.final_line_price -%}
@@ -279,12 +279,12 @@
                                   <span class="visually-hidden">
                                     {{ 'products.product.price.regular_price' | t }}
                                   </span>
-                                  <s class="price-item price-item--regular t6 opacity-70 whitespace-nowrap">{{ compare_at_total_price | money }}</s>
+                                  <s class="price-item price-item--regular t6 opacity-70">{{ compare_at_total_price | money }}</s>
                                 {%- elsif item.original_line_price != item.final_line_price -%}
                                   <span class="visually-hidden">
                                     {{ 'products.product.price.regular_price' | t }}
                                   </span>
-                                  <s class="price-item price-item--regular t6 opacity-70 whitespace-nowrap">{{ item.original_line_price | money }}</s>
+                                  <s class="price-item price-item--regular t6 opacity-70">{{ item.original_line_price | money }}</s>
                                 {%- endif -%}
                               {%- endif -%}
                             {%- endif -%}

@@ -378,9 +378,7 @@
         "no_rates": "Vi sender ikke til denne destination.",
         "single_rate": "Der er en forsendelsespris:",
         "multiple_rates": "Der er flere forsendelsespriser:",
-        "error": "Venligst juster følgende:",
-        "street_address": "Gadeadresse",
-        "city": "By"
+        "error": "Venligst juster følgende:"
       }
     },
     "footer": {
@@ -471,9 +469,6 @@
     "compare": {
       "product_page_link": "Få mere at vide",
       "buy": "Køb"
-    },
-    "contact": {
-      "date_is_in_past": "Du kan ikke vælge en tidligere dato."
     }
   },
   "localization": {

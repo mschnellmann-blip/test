@@ -84,7 +84,6 @@ if (!customElements.get('media-gallery')) {
       }
 
       setActiveMedia(mediaId, isPageLoad = false) {
-        if (!this.elements) this.init();
         if (typeof isPageLoad !== 'boolean') {
           isPageLoad = false;
         }

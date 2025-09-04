@@ -46,12 +46,15 @@
   endif
 -%}
 
-{%- if card_product.quantity_price_breaks_configured? -%}
 <link rel="stylesheet" href="{{ 'component-volume-pricing.css' | asset_url }}" media="print" onload="this.media='all'">
-{%- endif -%}
 
 {%- if settings.card_enable_quick_add and qb_button_type == 'bulk' or quick_add_popup == 'bulk' -%}
   {%- if settings.quick_add != 'bulk' -%}
+    {%# This product must have bulk template assign. Load scripts %}
+    <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'quick-order-list.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'quantity-popover.css' | asset_url }}" media="print" onload="this.media='all'">
+
     <lazy-script src="{{ 'quick-add-bulk.js' | asset_url }}" defer="defer"></lazy-script>
     <lazy-script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></lazy-script>
     <lazy-script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></lazy-script>

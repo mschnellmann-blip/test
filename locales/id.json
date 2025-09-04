@@ -378,9 +378,7 @@
         "no_rates": "Kami tidak mengirim ke tujuan ini.",
         "single_rate": "Terdapat satu tarif pengiriman:",
         "multiple_rates": "Terdapat beberapa tarif pengiriman:",
-        "error": "Silahkan sesuaikan yang berikut ini:",
-        "street_address": "Alamat Jalan",
-        "city": "Kota"
+        "error": "Silahkan sesuaikan yang berikut ini:"
       }
     },
     "footer": {
@@ -471,9 +469,6 @@
     "compare": {
       "product_page_link": "Pelajari selengkapnya",
       "buy": "Beli"
-    },
-    "contact": {
-      "date_is_in_past": "Anda tidak dapat memilih tanggal yang sudah lewat."
     }
   },
   "localization": {

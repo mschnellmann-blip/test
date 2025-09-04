@@ -378,9 +378,7 @@
         "no_rates": "我們不運送至此目的地。",
         "single_rate": "目前只有一種運費：",
         "multiple_rates": "有多種運費選項：",
-        "error": "請調整以下內容：",
-        "street_address": "街道地址",
-        "city": "城市"
+        "error": "請調整以下內容："
       }
     },
     "footer": {
@@ -471,9 +469,6 @@
     "compare": {
       "product_page_link": "了解更多",
       "buy": "購買"
-    },
-    "contact": {
-      "date_is_in_past": "您無法選擇過去的日期。"
     }
   },
   "localization": {

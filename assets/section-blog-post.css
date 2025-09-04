@@ -43,7 +43,7 @@
   text-align: center;
 }
 
-.article-template__content > *:has(> img:only-child) {
+.article-template__content *:has(img:only-child) {
   font-size: 0;
 }
 

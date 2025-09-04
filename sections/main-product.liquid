@@ -1,4 +1,18 @@
-{%- comment -%}theme-check-disable NestedSnippet,SchemaJsonFormat{%- endcomment -%}
+<script>
+  window.productVariantsMetafields = {
+  {% for variant in product.variants %}
+    {{ variant.id }}: {
+      "custom": {
+        "belagsmischung_eigenschaften": {{ variant.metafields.custom.belagsmischung_eigenschaften | default: "" | escape | json }},
+        "lieferzeit": {{ variant.metafields.custom.lieferzeit | default: "" | escape | json }},
+        "info": {{ variant.metafields.custom.info | default: "" | escape | json }}
+      }
+    }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+};
+</script>
+
+
 {%- liquid
   if section.settings.info_color_scheme != section.settings.section_color_scheme
     assign info_color_scheme = section.settings.info_color_scheme
@@ -184,7 +198,7 @@
 
           {%- if is_in_panel_below_media -%}
             </div>
-            <div class="product__info-container product__info-panel{% if is_hidden == false %} {{ block.settings.visibility }}{% if block.settings.stock_visibility contains 'variant' %} visible-{{ block.settings.stock_visibility }}{% endif %}{% if block.settings.show_at_specific_time_of_day and request.design_mode == false %}{% if block.settings.show_time_morning == false %} hidden-morning {% endif %}{% if block.settings.show_time_afternoon == false %} hidden-afternoon {% endif %}{% if block.settings.show_time_evening == false %} hidden-evening {% endif %}{% if block.settings.show_time_night == false %} hidden-night {% endif %}{% endif %}{% endif %}{% if block.settings.show_in_quickbuy == false %} quick-add-hidden{% endif %}{% if panel_color_scheme %} gradient color-{{ panel_color_scheme }} product__info-padded border-radius-text-box {% if section.settings.card_shadow %} card--shadow{% endif %}{% endif %}"
+            <div class="product__info-container product__info-panel{% if is_hidden == false %} {{ block.settings.visibility }}{% endif %}{% if block.settings.show_in_quickbuy == false %} quick-add-hidden{% endif %}{% if panel_color_scheme %} gradient color-{{ panel_color_scheme }} product__info-padded border-radius-text-box {% if section.settings.card_shadow %} card--shadow{% endif %}{% endif %}"
               {% if is_hidden and request.design_mode != true %} hidden{% endif %}
               {% if block.settings.padding > 0 %}style="--info-padding-x:{{ block.settings.padding }}rem;--info-padding-y:{{ block.settings.padding }}rem;"{% endif %}
             >
@@ -220,7 +234,7 @@
         endif
     -%}
 
-    <div class="product grid bg-scroll grid--1-col
+    <div class="product grid grid--1-col
       product--{{ section.settings.media_size }}
       product--left
       product--slider
@@ -241,7 +255,6 @@
       {% if product.media.size > 0 %}grid--2-col-desktop{% else %}product--no-media{% endif %}"
       data-product-handle="{{ product.handle }}"
       {% if product.vendor %}data-product-vendor="{{ product.vendor | handleize }}"{% endif %}
-      data-variant-status="{% if product.selected_or_first_available_variant.available %}in-stock{% elsif product.selected_or_first_available_variant %}out-of-stock{% endif %}"
     >
 
       <div class="grid__item product__media-wrapper">
@@ -256,67 +269,92 @@
           class="product__info-container block{% if enable_sticky_info %} product__column-sticky{% endif %}"
         >
           <div class="product__info-container {% if info_color_scheme %}gradient color-{{ info_color_scheme }} product__info-padded product__info-padded-main border-radius-text-box{% if section.settings.card_shadow %} card--shadow{% endif %}{% if section.settings.info_fullwidth_mob %} info-fullwidth-mob{% endif %}{% endif %}">
-            {%- assign is_in_panel_below_media = false -%}
-            {%- for block in section.blocks -%}
+  {%- assign is_in_panel_below_media = false -%}
+
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign belagsmischung_value = variant.metafields.custom.belagsmischung_eigenschaften
+  assign info_value = variant.metafields.custom.info
+-%}
+<p class="product-metafield-belagsmischung mt-2 text-sm text-gray-700" id="Belagsmischung-{{ section.id }}" role="status" {% if belagsmischung_value == blank %}hidden{% endif %}>
+  {%- if belagsmischung_value -%}
+    {{ belagsmischung_value | newline_to_br }}
+  {%- endif -%}
+</p>
+
+<p class="product-metafield-info mt-2 text-sm text-gray-700" id="Info-{{ section.id }}" role="status" {% if info_value == blank %}hidden{% endif %}>
+  {%- if info_value -%}
+    {{ info_value | newline_to_br }}
+  {%- endif -%}
+</p>
+  <style>
+  .product-metafield-belagsmischung,
+  .product-metafield-info {
+    max-height: 200px; /* Hier können Sie die Höhe anpassen */
+    overflow-y: auto;
+    padding-right: 15px; /* Abstand, um den Text nicht an die Scrollbar zu quetschen */
+  }
+</style>
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign is_hidden = false
+      if block.settings.stock_visibility == 'in_stock' and product.available != true
+        assign is_hidden = true
+      elsif block.settings.stock_visibility == 'out_of_stock' and product.available
+        assign is_hidden = true
+      endif
+    -%}
+    
+    {%- if is_in_panel_below_media == false or block.type == 'panel' -%}
+      {%- if block.type == 'panel' -%}
               {%- liquid
-                assign is_hidden = false
-                if block.settings.stock_visibility == 'in_stock' and product.available != true
-                  assign is_hidden = true
-                elsif block.settings.stock_visibility == 'out_of_stock' and product.available
-                  assign is_hidden = true
+                if block.settings.color_scheme != section.settings.section_color_scheme
+                  assign panel_color_scheme = block.settings.color_scheme
+                else
+                  assign panel_color_scheme = false
+                endif
+
+                assign is_in_panel = true
+
+                if block.settings.below_media
+                  assign is_in_panel_below_media = true
+                else
+                  assign is_in_panel_below_media = false
                 endif
               -%}
 
-              {%- if is_in_panel_below_media == false or block.type == 'panel' -%}
-                {%- if block.type == 'panel' -%}
-                  {%- liquid
-                    if block.settings.color_scheme != section.settings.section_color_scheme
-                      assign panel_color_scheme = block.settings.color_scheme
-                    else
-                      assign panel_color_scheme = false
-                    endif
-
-                    assign is_in_panel = true
-
-                    if block.settings.below_media
-                      assign is_in_panel_below_media = true
-                    else
-                      assign is_in_panel_below_media = false
-                    endif
-                  -%}
-
-                  {%- if is_in_panel_below_media == false -%}
-                    </div>
-                    <div class="product__info-container product__info-panel{% if is_hidden == false %} {{ block.settings.visibility }}{% if block.settings.stock_visibility contains 'variant' %} visible-{{ block.settings.stock_visibility }}{% endif %}{% if block.settings.show_at_specific_time_of_day and request.design_mode == false %}{% if block.settings.show_time_morning == false %} hidden-morning {% endif %}{% if block.settings.show_time_afternoon == false %} hidden-afternoon {% endif %}{% if block.settings.show_time_evening == false %} hidden-evening {% endif %}{% if block.settings.show_time_night == false %} hidden-night {% endif %}{% endif %}{% endif %}{% if block.settings.show_in_quickbuy == false %} quick-add-hidden{% endif %}{% if panel_color_scheme %} gradient color-{{ panel_color_scheme }} product__info-padded border-radius-text-box{% if section.settings.card_shadow %} card--shadow{% endif %}{% endif %}"
-                      {% if is_hidden and request.design_mode != true %} hidden{% endif %}
-                      {% if block.settings.padding > 0 %}style="--info-padding-x:{{ block.settings.padding }}rem;--info-padding-y:{{ block.settings.padding }}rem;"{% endif %}
-                    >
-                      {%- if block.settings.panel_heading != blank or block.settings.panel_icon != blank -%}
-                        <h2 class="panel__label flex items-center gap-1 m-0 {{ block.settings.heading_style }} {{ block.settings.heading_text_size }} font-{{ block.settings.heading_text_weight }}">
-                          {%- if block.settings.panel_icon != blank -%}
-                            {%- render 'icon', icon: block.settings.panel_icon -%}
-                          {%- endif -%}
-                          {{ block.settings.panel_heading }}
-                        </h2>
+              {%- if is_in_panel_below_media == false -%}
+                </div>
+                <div class="product__info-container product__info-panel{% if is_hidden == false %} {{ block.settings.visibility }}{% endif %}{% if block.settings.show_in_quickbuy == false %} quick-add-hidden{% endif %}{% if panel_color_scheme %} gradient color-{{ panel_color_scheme }} product__info-padded border-radius-text-box{% if section.settings.card_shadow %} card--shadow{% endif %}{% endif %}"
+                  {% if is_hidden and request.design_mode != true %} hidden{% endif %}
+                  {% if block.settings.padding > 0 %}style="--info-padding-x:{{ block.settings.padding }}rem;--info-padding-y:{{ block.settings.padding }}rem;"{% endif %}
+                >
+                  {%- if block.settings.panel_heading != blank or block.settings.panel_icon != blank -%}
+                    <h2 class="panel__label flex items-center gap-1 m-0 {{ block.settings.heading_style }} {{ block.settings.heading_text_size }} font-{{ block.settings.heading_text_weight }}">
+                      {%- if block.settings.panel_icon != blank -%}
+                        {%- render 'icon', icon: block.settings.panel_icon -%}
                       {%- endif -%}
+                      {{ block.settings.panel_heading }}
+                    </h2>
                   {%- endif -%}
-
-                {%- elsif is_hidden == false -%}
-                  {%- render 'product-block',
-                      section: section,
-                      block: block,
-                      product: product,
-                      is_featured: false,
-                      product_form_id: product_form_id,
-                      is_in_panel: is_in_panel,
-                      vendor_url: vendor_url,
-                      panel_color_scheme: panel_color_scheme,
-                      info_color_scheme: info_color_scheme
-                  -%}
-                {%- endif -%}
-
               {%- endif -%}
-            {%- endfor -%}
+
+            {%- elsif is_hidden == false -%}
+              {%- render 'product-block',
+                  section: section,
+                  block: block,
+                  product: product,
+                  is_featured: false,
+                  product_form_id: product_form_id,
+                  is_in_panel: is_in_panel,
+                  vendor_url: vendor_url,
+                  panel_color_scheme: panel_color_scheme,
+                  info_color_scheme: info_color_scheme
+              -%}
+            {%- endif -%}
+
+          {%- endif -%}
+        {%- endfor -%}
           </div>
         </product-info>
       </div>
@@ -435,6 +473,38 @@
         });
       });
     </script>
+    
+    <!-- FIX: Begin new script to handle dynamic metafield updates -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const productForm = document.querySelector('#{{ product_form_id }}');
+        const belagsmischungElement = document.getElementById('Belagsmischung-{{ section.id }}');
+
+        if (productForm && belagsmischungElement) {
+          // Listen for a custom event that fires when the selected variant changes.
+          // This is a common pattern in modern Shopify themes.
+          productForm.addEventListener('change', (event) => {
+            const variantId = event.target.value;
+            const variantMetafields = window.productVariantsMetafields[variantId];
+            
+            // FIX: Add a type check to ensure the metafield is a string before using .replace()
+            if (variantMetafields && variantMetafields.custom && typeof variantMetafields.custom.belagsmischung_eigenschaften === 'string') {
+              // Update the content with the new metafield value.
+              // We use replace(/\\n/g, '<br>') to convert newline characters
+              // from the JSON into HTML line breaks.
+              const newContent = variantMetafields.custom.belagsmischung_eigenschaften.replace(/\\n/g, '<br>');
+              belagsmischungElement.innerHTML = newContent;
+              belagsmischungElement.hidden = false;
+            } else {
+              // Hide the element if the metafield is empty, not a string, or not found for this variant.
+              belagsmischungElement.innerHTML = '';
+              belagsmischungElement.hidden = true;
+            }
+          });
+        }
+      });
+    </script>
+    <!-- FIX: End of new script -->
 
     {%- if settings.seo_schema_product != 'none' -%}
       {%- if settings.seo_schema_product == 'shopify' -%}
@@ -592,7 +662,7 @@
       <link rel="stylesheet" href="{{ 'component-popup.css' | asset_url }}" media="print" onload="this.media='all'">
       <link rel="stylesheet" href="{{ 'component-popup-page.css' | asset_url }}" media="print" onload="this.media='all'">
 
-      <custom-popup id="PopupModal-table-upgrade" class="popup-modal p-2 flex justify-center items-center md:justify-start md:items-end" style="--responsive-card-padding: 3.1rem;"
+      <custom-popup id="PopupModal-table-upgrade" class="popup-modal p-2 flex justify-center items-end md:justify-start" style="--responsive-card-padding: 3.1rem;"
         data-popup-id="table-upgrade" data-mode="enabled" data-te-only="true"
       >
         <div role="dialog" aria-modal="true" class="popup-modal__content custom-scrollbar color-scheme-2 gradient">
@@ -655,7 +725,7 @@
           "type": "checkbox",
           "id": "show_in_quickbuy",
           "default": true,
-          "label": "Show in quick add"
+          "label": "Show in quick buy"
         }
       ]
     },
@@ -783,38 +853,26 @@
           "options": [
             {
               "value": "in_stock",
-              "label": "Product is in stock"
+              "label": "In stock"
             },
             {
               "value": "out_of_stock",
-              "label": "Product is out of stock"
-            },
-            {
-              "value": "variant_out_of_stock",
-              "label": "Selected variant is out of stock"
-            },
-            {
-              "value": "variant_in_stock",
-              "label": "Selected variant is in stock"
-            },
-            {
-              "value": "variant_unavailable",
-              "label": "Selected variant doesn't exist"
+              "label": "Out of stock"
             },
             {
               "value": "either",
-              "label": "Show all the time"
+              "label": "Either"
             }
           ],
           "info": "Always shows in the Theme Editor.",
           "default": "either",
-          "label": "Stock condition to show on"
+          "label": "Show for products which are"
         },
         {
           "type": "checkbox",
           "id": "show_in_quickbuy",
           "default": true,
-          "label": "Show in quick add"
+          "label": "Show in quick buy"
         }
       ]
     },
@@ -1542,7 +1600,7 @@
           "type": "checkbox",
           "id": "show_in_quickbuy",
           "default": false,
-          "label": "Show in quick add"
+          "label": "Show in quick buy"
         }
       ]
     },
@@ -1821,7 +1879,6 @@
         {
           "type": "select",
           "id": "popup_style",
-          "visible_if": "{{ block.settings.size_chart_options != blank }}",
           "options": [
             {
               "value": "center",
@@ -1838,7 +1895,6 @@
         {
           "type": "select",
           "id": "size_chart_icon",
-          "visible_if": "{{ block.settings.size_chart_options != blank }}",
           "options": [
             
   {
@@ -2718,7 +2774,6 @@
         {
           "type": "text",
           "id": "size_chart_label",
-          "visible_if": "{{ block.settings.size_chart_options != blank }}",
           "label": "Size chart link text"
         },
         {
@@ -2736,20 +2791,20 @@
           "options": [
             {
               "value": "in_stock",
-              "label": "Product is in stock"
+              "label": "In stock"
             },
             {
               "value": "out_of_stock",
-              "label": "Product is out of stock"
+              "label": "Out of stock"
             },
             {
               "value": "either",
-              "label": "Show all the time"
+              "label": "Either"
             }
           ],
           "info": "Always shows in the Theme Editor.",
           "default": "either",
-          "label": "Stock condition to show on"
+          "label": "Show for products which are"
         }
       ]
     },
@@ -3782,7 +3837,7 @@
           "type": "checkbox",
           "id": "show_in_quickbuy",
           "default": true,
-          "label": "Show in quick add"
+          "label": "Show in quick buy"
         }
       ]
     },
@@ -3875,32 +3930,20 @@
           "options": [
             {
               "value": "in_stock",
-              "label": "Product is in stock"
+              "label": "In stock"
             },
             {
               "value": "out_of_stock",
-              "label": "Product is out of stock"
-            },
-            {
-              "value": "variant_out_of_stock",
-              "label": "Selected variant is out of stock"
-            },
-            {
-              "value": "variant_in_stock",
-              "label": "Selected variant is in stock"
-            },
-            {
-              "value": "variant_unavailable",
-              "label": "Selected variant doesn't exist"
+              "label": "Out of stock"
             },
             {
               "value": "either",
-              "label": "Show all the time"
+              "label": "Either"
             }
           ],
           "info": "Always shows in the Theme Editor.",
           "default": "either",
-          "label": "Stock condition to show on"
+          "label": "Show for products which are"
         }
       ]
     },
@@ -4926,38 +4969,26 @@
           "options": [
             {
               "value": "in_stock",
-              "label": "Product is in stock"
+              "label": "In stock"
             },
             {
               "value": "out_of_stock",
-              "label": "Product is out of stock"
-            },
-            {
-              "value": "variant_out_of_stock",
-              "label": "Selected variant is out of stock"
-            },
-            {
-              "value": "variant_in_stock",
-              "label": "Selected variant is in stock"
-            },
-            {
-              "value": "variant_unavailable",
-              "label": "Selected variant doesn't exist"
+              "label": "Out of stock"
             },
             {
               "value": "either",
-              "label": "Show all the time"
+              "label": "Either"
             }
           ],
           "info": "Always shows in the Theme Editor.",
           "default": "either",
-          "label": "Stock condition to show on"
+          "label": "Show for products which are"
         },
         {
           "type": "checkbox",
           "id": "show_in_quickbuy",
           "default": true,
-          "label": "Show in quick add"
+          "label": "Show in quick buy"
         },
         {
           "type": "header",
@@ -7101,10 +7132,6 @@
         {
           "type": "paragraph",
           "content": "To select complementary products, add the Search & Discovery app. [Learn more](https://help.shopify.com/manual/online-store/search-and-discovery/product-recommendations)"
-        },
-        {
-          "type": "paragraph",
-          "content": "Complementary products will not show in the quick add popup."
         },
         {
           "type": "select",
@@ -9990,86 +10017,21 @@
           "options": [
             {
               "value": "in_stock",
-              "label": "Product is in stock"
+              "label": "In stock"
             },
             {
               "value": "out_of_stock",
-              "label": "Product is out of stock"
-            },
-            {
-              "value": "variant_out_of_stock",
-              "label": "Selected variant is out of stock"
-            },
-            {
-              "value": "variant_in_stock",
-              "label": "Selected variant is in stock"
-            },
-            {
-              "value": "variant_unavailable",
-              "label": "Selected variant doesn't exist"
+              "label": "Out of stock"
             },
             {
               "value": "either",
-              "label": "Show all the time"
+              "label": "Either"
             }
           ],
           "info": "Always shows in the Theme Editor.",
           "default": "either",
-          "label": "Stock condition to show on"
+          "label": "Show for products which are"
         }
-      ]
-    },
-    {
-      "type": "image_single",
-      "name": "Image",
-      "settings": [
-        
-  {
-    "type": "image_picker",
-    "id": "image",
-    "label": "Image"
-  },
-  {
-    "type": "range",
-    "id": "max_width",
-    "min": 60,
-    "max": 1200,
-    "step": 20,
-    "unit": "px",
-    "label": "Maximum width",
-    "default": 1200
-  },
-  {
-    "type": "checkbox",
-    "id": "round_corners",
-    "label": "Rounded corners",
-    "default": true,
-    "info": "As set in [Theme Settings > Appearance](/editor?context=theme&category=appearance)."
-  },
-  {
-    "type": "url",
-    "id": "image_link",
-    "label": "Image link"
-  },
-  {
-    "type": "checkbox",
-    "id": "zoom_on_hover",
-    "visible_if": "{{ block.settings.image_link != blank }}",
-    "default": true,
-    "label": "Zoom effect on hover"
-  },
-  {
-    "type": "header",
-    "content": "Advanced"
-  },
-  {
-    "type": "checkbox",
-    "id": "hide_when_empty",
-    "default": false,
-    "label": "Hide this block when there's no image to show",
-    "info": "This allows metafields to selectively show this section. Always shows in the Theme Editor."
-  }
-
       ]
     },
     {
@@ -10162,26 +10124,6 @@
     "type": "image_picker",
     "id": "image_4",
     "label": "Image 4"
-  },
-  {
-    "type": "url",
-    "id": "image_1_link",
-    "label": "Image 1 link"
-  },
-  {
-    "type": "url",
-    "id": "image_2_link",
-    "label": "Image 2 link"
-  },
-  {
-    "type": "url",
-    "id": "image_3_link",
-    "label": "Image 3 link"
-  },
-  {
-    "type": "url",
-    "id": "image_4_link",
-    "label": "Image 4 link"
   }
 
       ]
@@ -11073,7 +11015,6 @@
   {
     "type": "select",
     "id": "icon_container",
-    "visible_if": "{{ block.settings.icon != '' }}",
     "options": [
       {
         "value": "none",
@@ -11092,13 +11033,12 @@
         "label": "Square"
       }
     ],
-    "default": "rounded",
+    "default": "none",
     "label": "Icon background"
   },
   {
     "type": "range",
     "id": "icon_size",
-    "visible_if": "{{ block.settings.icon != '' }}",
     "min": 2.4,
     "max": 10,
     "step": 0.2,
@@ -11109,997 +11049,13 @@
   {
     "type": "color",
     "id": "icon_color",
-    "visible_if": "{{ block.settings.icon != '' }}",
-    "label": "Icon color",
-    "default": "#ffffff",
-    "info": "Set to transparent to use text color."
-  },
-  {
-    "type": "color",
-    "id": "icon_background_color",
-    "visible_if": "{{ block.settings.icon != '' }}",
-    "default": "#44C3ED",
-    "label": "Background color"
-  },
-  {
-    "type": "color_background",
-    "id": "background_gradient",
-    "default": "linear-gradient(45deg, rgba(54, 149, 250, 1), rgba(68, 195, 237, 1) 100%)",
-    "visible_if": "{{ block.settings.icon != '' }}",
-    "label": "Background gradient",
-    "info": "Background gradient replaces background where possible."
-  }
-
-      ]
-    },
-    {
-      "type": "icon_with_text",
-      "name": "Icon with text",
-      "settings": [
-        
-  {
-    "type": "range",
-    "id": "icon_heading_gap",
-    "min": 0,
-    "max": 8,
-    "step": 0.1,
-    "default": 1.8,
-    "unit": "rem",
-    "label": "Horizontal gap"
-  },
-  {
-    "type": "range",
-    "id": "text_max_width",
-    "min": 140,
-    "max": 1000,
-    "step": 20,
-    "default": 400,
-    "unit": "px",
-    "label": "Maximum width"
-  },
-  {
-    "type": "url",
-    "id": "link",
-    "label": "Link",
-    "info": "Makes the entire block a link. Don't use if this contains links."
-  },
-  {
-    "type": "header",
-    "content": "Icon"
-  },
-  {
-    "type": "select",
-    "id": "icon",
-    "options": [
-      
-  {
-    "label": "None",
-    "value": ""
-  },
-  {
-    "label": "Clothes & Beauty / Brush",
-    "value": "brush"
-  },
-  {
-    "label": "Clothes & Beauty / Dryer",
-    "value": "dryer"
-  },
-  {
-    "label": "Clothes & Beauty / Footsteps",
-    "value": "footsteps"
-  },
-  {
-    "label": "Clothes & Beauty / Glasses",
-    "value": "glasses"
-  },
-  {
-    "label": "Clothes & Beauty / Iron",
-    "value": "iron"
-  },
-  {
-    "label": "Clothes & Beauty / Leather",
-    "value": "leather"
-  },
-  {
-    "label": "Clothes & Beauty / Lipstick",
-    "value": "lipstick"
-  },
-  {
-    "label": "Clothes & Beauty / Pants",
-    "value": "pants"
-  },
-  {
-    "label": "Clothes & Beauty / Perfume",
-    "value": "perfume"
-  },
-  {
-    "label": "Clothes & Beauty / Ruler",
-    "value": "ruler"
-  },
-  {
-    "label": "Clothes & Beauty / Scissors",
-    "value": "scissors"
-  },
-  {
-    "label": "Clothes & Beauty / Shirt 1",
-    "value": "shirt"
-  },
-  {
-    "label": "Clothes & Beauty / Shirt 2",
-    "value": "shirt2"
-  },
-  {
-    "label": "Clothes & Beauty / Shoe",
-    "value": "shoe"
-  },
-  {
-    "label": "Clothes & Beauty / Washing",
-    "value": "washing"
-  },
-  {
-    "label": "Communication / Call",
-    "value": "call"
-  },
-  {
-    "label": "Communication / Chat bubble",
-    "value": "chat_bubble"
-  },
-  {
-    "label": "Communication / Chat bubbles",
-    "value": "chat_bubbles"
-  },
-  {
-    "label": "Communication / Ear",
-    "value": "ear"
-  },
-  {
-    "label": "Communication / Information",
-    "value": "information"
-  },
-  {
-    "label": "Communication / Information circle",
-    "value": "information_circle"
-  },
-  {
-    "label": "Communication / Mail",
-    "value": "mail"
-  },
-  {
-    "label": "Communication / @ symbol",
-    "value": "email-at"
-  },
-  {
-    "label": "Communication / Notification alert",
-    "value": "alert"
-  },
-  {
-    "label": "Communication / Question mark",
-    "value": "help"
-  },
-  {
-    "label": "Communication / Question mark circle",
-    "value": "question_mark"
-  },
-  {
-    "label": "Communication / Warning",
-    "value": "warning"
-  },
-  {
-    "label": "Digital / Apps",
-    "value": "apps"
-  },
-  {
-    "label": "Digital / Arrow right",
-    "value": "arrow_right"
-  },
-  {
-    "label": "Digital / Attach",
-    "value": "attach"
-  },
-  {
-    "label": "Digital / Calendar",
-    "value": "calendar"
-  },
-  {
-    "label": "Digital / Chart",
-    "value": "chart"
-  },
-  {
-    "label": "Digital / Chevron right",
-    "value": "chevron_right"
-  },
-  {
-    "label": "Digital / Clipboard",
-    "value": "clipboard"
-  },
-  {
-    "label": "Digital / Cloud",
-    "value": "cloud"
-  },
-  {
-    "label": "Digital / Cloud done",
-    "value": "cloud_done"
-  },
-  {
-    "label": "Digital / Cloud download",
-    "value": "cloud_download"
-  },
-  {
-    "label": "Digital / Cloud upload",
-    "value": "cloud_upload"
-  },
-  {
-    "label": "Digital / Code slash",
-    "value": "code_slash"
-  },
-  {
-    "label": "Digital / Documents",
-    "value": "documents"
-  },
-  {
-    "label": "Digital / Home",
-    "value": "home"
-  },
-  {
-    "label": "Digital / Images",
-    "value": "images"
-  },
-  {
-    "label": "Digital / Open in new window",
-    "value": "open"
-  },
-  {
-    "label": "Digital / Options",
-    "value": "options"
-  },
-  {
-    "label": "Digital / Plus",
-    "value": "plus"
-  },
-  {
-    "label": "Digital / Plus in circle",
-    "value": "add"
-  },
-  {
-    "label": "Digital / Repeat",
-    "value": "repeat"
-  },
-  {
-    "label": "Digital / Scan",
-    "value": "scan"
-  },
-  {
-    "label": "Digital / Search",
-    "value": "search"
-  },
-  {
-    "label": "Digital / Volume",
-    "value": "volume"
-  },
-
-  {
-    "label": "eCommerce / Bag add",
-    "value": "bag-add"
-  },
-  {
-    "label": "eCommerce / Bag check",
-    "value": "bag-check"
-  },
-  {
-    "label": "eCommerce / Box",
-    "value": "box"
-  },
-  {
-    "label": "eCommerce / Card",
-    "value": "card"
-  },
-  {
-    "label": "eCommerce / Cart",
-    "value": "cart"
-  },
-  {
-    "label": "eCommerce / Clock",
-    "value": "clock"
-  },
-  {
-    "label": "eCommerce / Cash",
-    "value": "cash"
-  },
-  {
-    "label": "eCommerce / Gift",
-    "value": "gift"
-  },
-  {
-    "label": "eCommerce / Price tag",
-    "value": "price_tag"
-  },
-  {
-    "label": "eCommerce / Price tags",
-    "value": "price_tags"
-  },
-  {
-    "label": "eCommerce / Recycle",
-    "value": "recycle"
-  },
-  {
-    "label": "eCommerce / Return",
-    "value": "return"
-  },
-  {
-    "label": "eCommerce / Storefront",
-    "value": "storefront"
-  },
-  {
-    "label": "eCommerce / Truck",
-    "value": "truck"
-  },
-  {
-    "label": "eCommerce / Wallet",
-    "value": "wallet"
-  },
-  {
-    "label": "Food & Beverage / Apple",
-    "value": "apple"
-  },
-  {
-    "label": "Food & Beverage / Banana",
-    "value": "banana"
-  },
-  {
-    "label": "Food & Beverage / Beer",
-    "value": "beer"
-  },
-  {
-    "label": "Food & Beverage / Bottle",
-    "value": "bottle"
-  },
-  {
-    "label": "Food & Beverage / Carrot",
-    "value": "carrot"
-  },
-  {
-    "label": "Food & Beverage / Coffee",
-    "value": "cafe"
-  },
-  {
-    "label": "Food & Beverage / Cutlery",
-    "value": "restaurant"
-  },
-  {
-    "label": "Food & Beverage / Dairy",
-    "value": "dairy"
-  },
-  {
-    "label": "Food & Beverage / Dairy free",
-    "value": "dairy_free"
-  },
-  {
-    "label": "Food & Beverage / Drink",
-    "value": "pint"
-  },
-  {
-    "label": "Food & Beverage / Egg",
-    "value": "egg"
-  },
-  {
-    "label": "Food & Beverage / Fast food",
-    "value": "fast_food"
-  },
-  {
-    "label": "Food & Beverage / Fish",
-    "value": "fish"
-  },
-  {
-    "label": "Food & Beverage / Gluten free",
-    "value": "gluten_free"
-  },
-  {
-    "label": "Food & Beverage / Ice cream",
-    "value": "ice_cream"
-  },
-  {
-    "label": "Food & Beverage / Nut free",
-    "value": "nut_free"
-  },
-  {
-    "label": "Food & Beverage / Pepper",
-    "value": "pepper"
-  },
-  {
-    "label": "Food & Beverage / Pizza",
-    "value": "pizza"
-  },
-  {
-    "label": "Food & Beverage / Serving dish",
-    "value": "serving_dish"
-  },
-  {
-    "label": "Food & Beverage / Vegan",
-    "value": "plant"
-  },
-  {
-    "label": "Food & Beverage / Wine",
-    "value": "wine"
-  },
-  {
-    "label": "Hardware & Tools / Construction",
-    "value": "construction"
-  },
-  {
-    "label": "Hardware & Tools / Cog",
-    "value": "cog"
-  },
-  {
-    "label": "Hardware & Tools / Eyedropper",
-    "value": "eyedropper"
-  },
-  {
-    "label": "Hardware & Tools / Flashlight",
-    "value": "flashlight"
-  },
-  {
-    "label": "Hardware & Tools / Gear",
-    "value": "gear"
-  },
-  {
-    "label": "Hardware & Tools / Hammer",
-    "value": "hammer"
-  },
-  {
-    "label": "Hardware & Tools / Magnet",
-    "value": "magnet"
-  },
-  {
-    "label": "Hardware & Tools / Paint bucket",
-    "value": "paint"
-  },
-  {
-    "label": "Hardware & Tools / Thermometer",
-    "value": "thermometer"
-  },
-  {
-    "label": "Hardware & Tools / Wrench",
-    "value": "build"
-  },
-  {
-    "label": "Logo / Amazon",
-    "value": "logo_amazon"
-  },
-  {
-    "label": "Logo / Android",
-    "value": "logo_android"
-  },
-  {
-    "label": "Logo / Apple",
-    "value": "logo_apple"
-  },
-  {
-    "label": "Logo / Apple Appstore",
-    "value": "logo_apple_appstore"
-  },
-  {
-    "label": "Logo / Discord",
-    "value": "logo_discord"
-  },
-  {
-    "label": "Logo / Facebook",
-    "value": "logo_facebook"
-  },
-  {
-    "label": "Logo / Google",
-    "value": "logo_google"
-  },
-  {
-    "label": "Logo / Google Playstore",
-    "value": "logo_google_playstore"
-  },
-  {
-    "label": "Logo / Instagram",
-    "value": "logo_instagram"
-  },
-  {
-    "label": "Logo / Linkedin",
-    "value": "logo_linkedin"
-  },
-  {
-    "label": "Logo / Microsoft",
-    "value": "logo_microsoft"
-  },
-  {
-    "label": "Logo / Pinterest",
-    "value": "logo_pinterest"
-  },
-  {
-    "label": "Logo / Soundcloud",
-    "value": "logo_soundcloud"
-  },
-  {
-    "label": "Logo / Tiktok",
-    "value": "logo_tiktok"
-  },
-  {
-    "label": "Logo / Tumblr",
-    "value": "logo_tumblr"
-  },
-  {
-    "label": "Logo / Twitch",
-    "value": "logo_twitch"
-  },
-  {
-    "label": "Logo / Wechat",
-    "value": "logo_wechat"
-  },
-  {
-    "label": "Logo / Whatsapp",
-    "value": "logo_whatsapp"
-  },
-  {
-    "label": "Logo / X (aka Twitter)",
-    "value": "logo_x"
-  },
-  {
-    "label": "Logo / YouTube",
-    "value": "logo_youtube"
-  },
-  {
-    "label": "Nature / Bug",
-    "value": "bug"
-  },
-  {
-    "label": "Nature / Earth",
-    "value": "earth"
-  },
-  {
-    "label": "Nature / Fire",
-    "value": "fire"
-  },
-  {
-    "label": "Nature / Flower",
-    "value": "flower"
-  },
-  {
-    "label": "Nature / Globe",
-    "value": "globe"
-  },
-  {
-    "label": "Nature / Leaf",
-    "value": "leaf"
-  },
-  {
-    "label": "Nature / Lightning bolt",
-    "value": "lightning_bolt"
-  },
-  {
-    "label": "Nature / Partly sunny",
-    "value": "partly_sunny"
-  },
-  {
-    "label": "Nature / Paw print",
-    "value": "paw_print"
-  },
-  {
-    "label": "Nature / Rose",
-    "value": "rose"
-  },
-  {
-    "label": "Nature / Snowflake",
-    "value": "snowflake"
-  },
-  {
-    "label": "Nature / Sunny",
-    "value": "sunny"
-  },
-  {
-    "label": "Nature / Thunderstorm",
-    "value": "thunderstorm"
-  },
-  {
-    "label": "Nature / Umbrella",
-    "value": "umbrella"
-  },
-  {
-    "label": "Nature / Water",
-    "value": "water"
-  },
-  {
-    "label": "Other / Balloon",
-    "value": "balloon"
-  },
-  {
-    "label": "Other / Ban",
-    "value": "ban"
-  },
-  {
-    "label": "Other / Bed",
-    "value": "bed"
-  },
-  {
-    "label": "Other / Book",
-    "value": "book"
-  },
-  {
-    "label": "Other / Books",
-    "value": "books"
-  },
-  {
-    "label": "Other / Briefcase",
-    "value": "briefcase"
-  },
-  {
-    "label": "Other / Calculator",
-    "value": "calculator"
-  },
-  {
-    "label": "Other / Color palette",
-    "value": "color_palette"
-  },
-  {
-    "label": "Other / Cube",
-    "value": "cube"
-  },
-  {
-    "label": "Other / Eye",
-    "value": "eye"
-  },
-  {
-    "label": "Other / Film",
-    "value": "film"
-  },
-  {
-    "label": "Other / Horizontal line",
-    "value": "horizontal_line"
-  },
-  {
-    "label": "Other / Hourglass",
-    "value": "hourglass"
-  },
-  {
-    "label": "Other / Magic wand",
-    "value": "magic_wand"
-  },
-  {
-    "label": "Other / Medical",
-    "value": "medical"
-  },
-  {
-    "label": "Other / Puzzle piece",
-    "value": "puzzle"
-  },
-  {
-    "label": "Other / Rocket",
-    "value": "rocket"
-  },
-  {
-    "label": "Other / Ticket",
-    "value": "ticket"
-  },
-  {
-    "label": "People / Female figure",
-    "value": "woman"
-  },
-  {
-    "label": "People / Female symbol",
-    "value": "female"
-  },
-  {
-    "label": "People / Male figure",
-    "value": "man"
-  },
-  {
-    "label": "People / Male symbol",
-    "value": "male"
-  },
-  {
-    "label": "People / People silhouettes",
-    "value": "people"
-  },
-  {
-    "label": "People / Person happy",
-    "value": "person"
-  },
-  {
-    "label": "People / Silhouette",
-    "value": "silhouette"
-  },
-  {
-    "label": "People / Silhouette circle",
-    "value": "silhouette_circle"
-  },
-  {
-    "label": "People / Unisex symbol",
-    "value": "male_female"
-  },
-  {
-    "label": "Sports & Fitness / Barbell",
-    "value": "barbell"
-  },
-  {
-    "label": "Sports & Fitness / Baseball",
-    "value": "baseball"
-  },
-  {
-    "label": "Sports & Fitness / Basketball",
-    "value": "basketball"
-  },
-  {
-    "label": "Sports & Fitness / Heart rate",
-    "value": "fitness"
-  },
-  {
-    "label": "Sports & Fitness / Pulse",
-    "value": "pulse"
-  },
-  {
-    "label": "Sports & Fitness / Scales",
-    "value": "scale"
-  },
-  {
-    "label": "Sports & Fitness / Soccer ball",
-    "value": "soccer_ball"
-  },
-  {
-    "label": "Sports & Fitness / Stopwatch",
-    "value": "stopwatch"
-  },
-  {
-    "label": "Sports & Fitness / Tennis ball",
-    "value": "tennis_ball"
-  },
-  {
-    "label": "Technology / Battery charging",
-    "value": "battery_charging"
-  },
-  {
-    "label": "Technology / Battery empty",
-    "value": "battery_dead"
-  },
-  {
-    "label": "Technology / Battery full",
-    "value": "battery_full"
-  },
-  {
-    "label": "Technology / Battery half",
-    "value": "battery_half"
-  },
-  {
-    "label": "Technology / Bluetooth",
-    "value": "bluetooth"
-  },
-  {
-    "label": "Technology / Bulb",
-    "value": "bulb"
-  },
-  {
-    "label": "Technology / Camera",
-    "value": "camera"
-  },
-  {
-    "label": "Technology / Camera aperture",
-    "value": "camera_aperture"
-  },
-  {
-    "label": "Technology / Cellular",
-    "value": "cellular"
-  },
-  {
-    "label": "Technology / Computer",
-    "value": "computer"
-  },
-  {
-    "label": "Technology / Flash",
-    "value": "flash"
-  },
-  {
-    "label": "Technology / Game controller",
-    "value": "game_controller"
-  },
-  {
-    "label": "Technology / Hardware chip",
-    "value": "hardware_chip"
-  },
-  {
-    "label": "Technology / Headphones",
-    "value": "headset"
-  },
-  {
-    "label": "Technology / Infinite",
-    "value": "infinite"
-  },
-  {
-    "label": "Technology / Laptop",
-    "value": "laptop"
-  },
-  {
-    "label": "Technology / Layers",
-    "value": "layers"
-  },
-  {
-    "label": "Technology / Mic",
-    "value": "mic"
-  },
-  {
-    "label": "Technology / Phone landscape",
-    "value": "phone_landscape"
-  },
-  {
-    "label": "Technology / Phone portrait",
-    "value": "phone_portrait"
-  },
-  {
-    "label": "Technology / Television",
-    "value": "tv"
-  },
-  {
-    "label": "Technology / Timer",
-    "value": "timer"
-  },
-  {
-    "label": "Technology / Videocam",
-    "value": "videocam"
-  },
-  {
-    "label": "Technology / Watch",
-    "value": "watch"
-  },
-  {
-    "label": "Technology / Wifi",
-    "value": "wifi"
-  },
-  {
-    "label": "Technology / Power",
-    "value": "power"
-  },
-  {
-    "label": "Transport / Airplane",
-    "value": "airplane"
-  },
-  {
-    "label": "Transport / Bicycle",
-    "value": "bicycle"
-  },
-  {
-    "label": "Transport / Car",
-    "value": "car"
-  },
-  {
-    "label": "Transport / Map location",
-    "value": "map_pin"
-  },
-  {
-    "label": "Transport / Navigation",
-    "value": "navigation"
-  },
-  {
-    "label": "Transport / Speedometer",
-    "value": "speedometer"
-  },
-  {
-    "label": "Transport / Sports car",
-    "value": "sports_car"
-  },
-  {
-    "label": "Trust / Award",
-    "value": "ribbon"
-  },
-  {
-    "label": "Trust / Check mark",
-    "value": "check_mark_only"
-  },
-  {
-    "label": "Trust / Check mark in square",
-    "value": "check_mark"
-  },
-  {
-    "label": "Trust / Check mark in circle",
-    "value": "check_mark_circle"
-  },
-  {
-    "label": "Trust / Happy",
-    "value": "happy"
-  },
-  {
-    "label": "Trust / Heart",
-    "value": "heart"
-  },
-  {
-    "label": "Trust / Key",
-    "value": "key"
-  },
-  {
-    "label": "Trust / Lock",
-    "value": "lock"
-  },
-  {
-    "label": "Trust / Lock closed",
-    "value": "lock_closed"
-  },
-  {
-    "label": "Trust / Lock open",
-    "value": "lock_open"
-  },
-  {
-    "label": "Trust / Shield",
-    "value": "shield"
-  },
-  {
-    "label": "Trust / Shield checkmark",
-    "value": "shield_checkmark"
-  },
-  {
-    "label": "Trust / Star",
-    "value": "star_filled"
-  },
-  {
-    "label": "Trust / Star outline",
-    "value": "star"
-  },
-  {
-    "label": "Trust / Thumbs up",
-    "value": "thumbs_up"
-  },
-  {
-    "label": "Trust / Trophy",
-    "value": "trophy"
-  }
-
-    ],
-    "default": "rocket",
-    "label": "Icon"
-  },
-  {
-    "type": "select",
-    "id": "icon_container",
-    "options": [
-      {
-        "value": "none",
-        "label": "None"
-      },
-      {
-        "value": "circle",
-        "label": "Circle"
-      },
-      {
-        "value": "rounded",
-        "label": "Rounded"
-      },
-      {
-        "value": "square",
-        "label": "Square"
-      }
-    ],
-    "default": "rounded",
-    "label": "Icon background"
-  },
-  {
-    "type": "range",
-    "id": "icon_size",
-    "min": 2.4,
-    "max": 10,
-    "step": 0.2,
-    "default": 3,
-    "unit": "rem",
-    "label": "Icon size"
-  },
-  {
-    "type": "range",
-    "id": "icon_vertical_position",
-    "min": -1,
-    "max": 3,
-    "step": 0.1,
-    "default": 0,
-    "unit": "rem",
-    "label": "Vertical position"
-  },
-  {
-    "type": "color",
-    "id": "icon_color",
     "label": "Icon color",
     "info": "Set to transparent to use text color."
   },
   {
     "type": "color",
-    "id": "icon_background_color",
     "default": "#EDEDED",
+    "id": "icon_background_color",
     "label": "Background color"
   },
   {
@@ -12107,203 +11063,6 @@
     "id": "background_gradient",
     "label": "Background gradient",
     "info": "Background gradient replaces background where possible."
-  },
-  {
-    "type": "header",
-    "content": "Heading"
-  },
-  {
-    "type": "inline_richtext",
-    "id": "heading",
-    "default": "<strong>Key highlight</strong>",
-    "info": "Enter ++ for a line break. To animate between words enter them in the format: 'We deliver exceptional [products|service|value]'. Ensure [ | and ] characters aren't bold or italic. Keep animated words short and similar in length.",
-    "label": "Heading"
-  },
-  {
-    "type": "select",
-    "id": "heading_italic_convert",
-    "options": [
-      {
-        "value": "",
-        "label": "Off (keep as italics)"
-      },
-      {
-        "value": "light",
-        "label": "Lighter"
-      },
-      {
-        "value": "accent_color",
-        "label": "Accent color"
-      },
-      {
-        "value": "accent",
-        "label": "Accent gradient color"
-      },
-      {
-        "value": "outline",
-        "label": "Outline"
-      },
-      {
-        "value": "outline_accent",
-        "label": "Outline - Accent color"
-      },
-      {
-        "value": "glow",
-        "label": "Glow - Accent color"
-      },
-      {
-        "value": "glow_outline",
-        "label": "Glow with outline - Accent color"
-      },
-      {
-        "value": "glow_pulsating",
-        "label": "Glow - Pulsating accent color (desktop only)"
-      }
-    ],
-    "info": "The colors above can be set in the color schemes. 'Outline' may not work with all fonts.",
-    "default": "",
-    "label": "Convert italic text to"
-  },
-  {
-    "type": "select",
-    "id": "heading_size",
-    "options": [
-      {
-        "value": "h6",
-        "label": "3XS"
-      },
-      {
-        "value": "h5",
-        "label": "2XS"
-      },
-      {
-        "value": "h4",
-        "label": "XS"
-      },
-      {
-        "value": "h3",
-        "label": "S"
-      },
-      {
-        "value": "h2",
-        "label": "M"
-      },
-      {
-        "value": "h1",
-        "label": "L"
-      },
-      {
-        "value": "h0",
-        "label": "XL"
-      },
-      {
-        "value": "hxl",
-        "label": "2XL"
-      },
-      {
-        "value": "custom",
-        "label": "Custom"
-      }
-    ],
-    "default": "h5",
-    "label": "Heading size"
-  },
-  {
-    "type": "range",
-    "id": "heading_size_custom",
-    "visible_if": "{{ block.settings.heading_size == 'custom' }}",
-    "min": 1,
-    "max": 9,
-    "step": 0.2,
-    "unit": "rem",
-    "default": 2.4,
-    "label": "Custom heading size"
-  },
-  {
-    "type": "range",
-    "id": "heading_line_height_custom",
-    "visible_if": "{{ block.settings.heading_size == 'custom' }}",
-    "min": 0.4,
-    "max": 2,
-    "step": 0.1,
-    "unit": "em",
-    "default": 1.2,
-    "label": "Custom line height"
-  },
-  {
-    "type": "select",
-    "id": "heading_tag",
-    "options": [
-      {
-        "value": "h1",
-        "label": "H1"
-      },
-      {
-        "value": "h2",
-        "label": "H2"
-      },
-      {
-        "value": "h3",
-        "label": "H3"
-      },
-      {
-        "value": "h4",
-        "label": "H4"
-      },
-      {
-        "value": "h5",
-        "label": "H5"
-      }
-    ],
-    "default": "h3",
-    "info": "For SEO purposes, there should only be one H1 tag on the page.",
-    "label": "Heading tag"
-  },
-  {
-    "type": "header",
-    "content": "Text"
-  },
-  {
-    "type": "richtext",
-    "id": "text",
-    "default": "<p>Include optional text to provide more information about this highlight.</p>",
-    "label": "Text"
-  },
-  {
-    "type": "select",
-    "id": "text_size",
-    "options": [
-      {
-        "value": "t6",
-        "label": "2XS"
-      },
-      {
-        "value": "t5",
-        "label": "XS"
-      },
-      {
-        "value": "t4",
-        "label": "S"
-      },
-      {
-        "value": "t3",
-        "label": "M"
-      },
-      {
-        "value": "t2",
-        "label": "L"
-      },
-      {
-        "value": "t1",
-        "label": "XL"
-      },
-      {
-        "value": "t0",
-        "label": "2XL"
-      }
-    ],
-    "default": "t3",
-    "label": "Text size"
   }
 
       ]
@@ -12407,7 +11166,7 @@
       },
       {
         "value": "custom",
-        "label": "Custom"
+        "label": "Custom (set below)"
       }
     ],
     "default": "h0",
@@ -12416,7 +11175,6 @@
   {
     "type": "range",
     "id": "stat_size_custom",
-    "visible_if": "{{ block.settings.stat_size == 'custom' }}",
     "min": 1,
     "max": 13,
     "step": 0.2,
@@ -12676,32 +11434,20 @@
           "options": [
             {
               "value": "in_stock",
-              "label": "Product is in stock"
+              "label": "In stock"
             },
             {
               "value": "out_of_stock",
-              "label": "Product is out of stock"
-            },
-            {
-              "value": "variant_out_of_stock",
-              "label": "Selected variant is out of stock"
-            },
-            {
-              "value": "variant_in_stock",
-              "label": "Selected variant is in stock"
-            },
-            {
-              "value": "variant_unavailable",
-              "label": "Selected variant doesn't exist"
+              "label": "Out of stock"
             },
             {
               "value": "either",
-              "label": "Show all the time"
+              "label": "Either"
             }
           ],
           "info": "Always shows in the Theme Editor.",
           "default": "either",
-          "label": "Stock condition to show on"
+          "label": "Show for products which are"
         }
       ]
     },
@@ -12738,14 +11484,12 @@
         {
           "type": "checkbox",
           "id": "row_open",
-          "visible_if": "{{ block.settings.show_as_collapsible }}",
           "default": false,
           "label": "Open collapsible row by default"
         },
         {
           "type": "select",
           "id": "line_separator",
-          "visible_if": "{{ block.settings.show_as_collapsible }}",
           "options": [
             {
               "value": "",
@@ -13816,7 +12560,7 @@
         },
         {
           "type": "paragraph",
-          "content": "Cell 2 could show a metafield of the current variant. To use this, enter the namespace and key of the variant metafield in square brackets, e.g. [custom.storage_size]. This uses the Shopify metafield_tag filter, which currently doesn't support list metafields other than a list of 'Single line text' values. Metaobjects are not currently supported."
+          "content": "Cell 2 could show a metafield of the current variant. To use this, enter the namespace and key of the variant metafield, e.g. custom.storage_size. This uses the [Shopify metafield_tag filter](https://shopify.dev/docs/api/liquid/filters/metafield_tag), which currently doesn't support list metafields other than a list of 'Single line text' values. Metaobjects are not currently supported."
         },
         {
           "type": "header",
@@ -14047,38 +12791,26 @@
           "options": [
             {
               "value": "in_stock",
-              "label": "Product is in stock"
+              "label": "In stock"
             },
             {
               "value": "out_of_stock",
-              "label": "Product is out of stock"
-            },
-            {
-              "value": "variant_out_of_stock",
-              "label": "Selected variant is out of stock"
-            },
-            {
-              "value": "variant_in_stock",
-              "label": "Selected variant is in stock"
-            },
-            {
-              "value": "variant_unavailable",
-              "label": "Selected variant doesn't exist"
+              "label": "Out of stock"
             },
             {
               "value": "either",
-              "label": "Show all the time"
+              "label": "Either"
             }
           ],
           "info": "Always shows in the Theme Editor.",
           "default": "either",
-          "label": "Stock condition to show on"
+          "label": "Show for products which are"
         },
         {
           "type": "checkbox",
           "id": "show_in_quickbuy",
           "default": true,
-          "label": "Show in quick add"
+          "label": "Show in quick buy"
         },
         {
           "type": "header",
@@ -14189,38 +12921,26 @@
           "options": [
             {
               "value": "in_stock",
-              "label": "Product is in stock"
+              "label": "In stock"
             },
             {
               "value": "out_of_stock",
-              "label": "Product is out of stock"
-            },
-            {
-              "value": "variant_out_of_stock",
-              "label": "Selected variant is out of stock"
-            },
-            {
-              "value": "variant_in_stock",
-              "label": "Selected variant is in stock"
-            },
-            {
-              "value": "variant_unavailable",
-              "label": "Selected variant doesn't exist"
+              "label": "Out of stock"
             },
             {
               "value": "either",
-              "label": "Show all the time"
+              "label": "Either"
             }
           ],
           "info": "Always shows in the Theme Editor.",
           "default": "either",
-          "label": "Stock condition to show on"
+          "label": "Show for products which are"
         },
         {
           "type": "checkbox",
           "id": "show_in_quickbuy",
           "default": true,
-          "label": "Show in quick add"
+          "label": "Show in quick buy"
         },
         {
           "type": "header",
@@ -15249,86 +13969,32 @@
           "default": "",
           "label": "Show on"
         },
-        
-  {
-    "type": "checkbox",
-    "id": "show_at_specific_time_of_day",
-    "default": false,
-    "label": "Only show at specific times of the day",
-    "info": "Uses the customers' local time. Always shows in Theme Editor."
-  },
-  {
-    "type": "paragraph",
-    "visible_if": "{{ block.settings.show_at_specific_time_of_day }}",
-    "content": "Lots of hidden content could be harmful for SEO. Don't overuse this."
-  },
-  {
-    "type": "checkbox",
-    "id": "show_time_morning",
-    "visible_if": "{{ block.settings.show_at_specific_time_of_day }}",
-    "default": true,
-    "label": "Show in the morning (5am - 12pm)"
-  },
-  {
-    "type": "checkbox",
-    "id": "show_time_afternoon",
-    "visible_if": "{{ block.settings.show_at_specific_time_of_day }}",
-    "default": true,
-    "label": "Show in the afternoon (12pm - 5pm)"
-  },
-  {
-    "type": "checkbox",
-    "id": "show_time_evening",
-    "visible_if": "{{ block.settings.show_at_specific_time_of_day }}",
-    "default": true,
-    "label": "Show in the evening (5pm - 9pm)"
-  },
-  {
-    "type": "checkbox",
-    "id": "show_time_night",
-    "visible_if": "{{ block.settings.show_at_specific_time_of_day }}",
-    "default": true,
-    "label": "Show at night (9pm - 5am)"
-  }
-,
         {
           "type": "select",
           "id": "stock_visibility",
           "options": [
             {
               "value": "in_stock",
-              "label": "Product is in stock"
+              "label": "In stock"
             },
             {
               "value": "out_of_stock",
-              "label": "Product is out of stock"
-            },
-            {
-              "value": "variant_out_of_stock",
-              "label": "Selected variant is out of stock"
-            },
-            {
-              "value": "variant_in_stock",
-              "label": "Selected variant is in stock"
-            },
-            {
-              "value": "variant_unavailable",
-              "label": "Selected variant doesn't exist"
+              "label": "Out of stock"
             },
             {
               "value": "either",
-              "label": "Show all the time"
+              "label": "Either"
             }
           ],
           "info": "Always shows in the Theme Editor.",
           "default": "either",
-          "label": "Stock condition to show on"
+          "label": "Show for products which are"
         },
         {
           "type": "checkbox",
           "id": "show_in_quickbuy",
           "default": true,
-          "label": "Show in quick add"
+          "label": "Show in quick buy"
         },
         {
           "type": "header",
@@ -15446,32 +14112,20 @@
           "options": [
             {
               "value": "in_stock",
-              "label": "Product is in stock"
+              "label": "In stock"
             },
             {
               "value": "out_of_stock",
-              "label": "Product is out of stock"
-            },
-            {
-              "value": "variant_out_of_stock",
-              "label": "Selected variant is out of stock"
-            },
-            {
-              "value": "variant_in_stock",
-              "label": "Selected variant is in stock"
-            },
-            {
-              "value": "variant_unavailable",
-              "label": "Selected variant doesn't exist"
+              "label": "Out of stock"
             },
             {
               "value": "either",
-              "label": "Show all the time"
+              "label": "Either"
             }
           ],
           "info": "Always shows in the Theme Editor.",
           "default": "either",
-          "label": "Stock condition to show on"
+          "label": "Show for products which are"
         }
       ]
     },
@@ -16376,8 +15030,7 @@
           "type": "richtext",
           "id": "message",
           "label": "Message",
-          "default": "<p>Your message here</p>",
-          "info": "To show a different message per variant, create a variant metafield and enter the namespace and key of the variant metafield in square brackets, e.g. [custom.storage_size]."
+          "default": "<p>Your message here</p>"
         },
         {
           "type": "header",
@@ -16409,38 +15062,26 @@
           "options": [
             {
               "value": "in_stock",
-              "label": "Product is in stock"
+              "label": "In stock"
             },
             {
               "value": "out_of_stock",
-              "label": "Product is out of stock"
-            },
-            {
-              "value": "variant_out_of_stock",
-              "label": "Selected variant is out of stock"
-            },
-            {
-              "value": "variant_in_stock",
-              "label": "Selected variant is in stock"
-            },
-            {
-              "value": "variant_unavailable",
-              "label": "Selected variant doesn't exist"
+              "label": "Out of stock"
             },
             {
               "value": "either",
-              "label": "Show all the time"
+              "label": "Either"
             }
           ],
           "info": "Always shows in the Theme Editor.",
           "default": "either",
-          "label": "Stock condition to show on"
+          "label": "Show for products which are"
         },
         {
           "type": "checkbox",
           "id": "show_in_quickbuy",
           "default": true,
-          "label": "Show in quick add"
+          "label": "Show in quick buy"
         },
         {
           "type": "header",
@@ -16648,38 +15289,26 @@
           "options": [
             {
               "value": "in_stock",
-              "label": "Product is in stock"
+              "label": "In stock"
             },
             {
               "value": "out_of_stock",
-              "label": "Product is out of stock"
-            },
-            {
-              "value": "variant_out_of_stock",
-              "label": "Selected variant is out of stock"
-            },
-            {
-              "value": "variant_in_stock",
-              "label": "Selected variant is in stock"
-            },
-            {
-              "value": "variant_unavailable",
-              "label": "Selected variant doesn't exist"
+              "label": "Out of stock"
             },
             {
               "value": "either",
-              "label": "Show all the time"
+              "label": "Either"
             }
           ],
           "info": "Always shows in the Theme Editor.",
           "default": "either",
-          "label": "Stock condition to show on"
+          "label": "Show for products which are"
         },
         {
           "type": "checkbox",
           "id": "show_in_quickbuy",
           "default": true,
-          "label": "Show in quick add"
+          "label": "Show in quick buy"
         },
         {
           "type": "header",
@@ -17664,7 +16293,7 @@
           "type": "checkbox",
           "id": "show_in_quickbuy",
           "default": true,
-          "label": "Show in quick add"
+          "label": "Show in quick buy"
         },
         {
           "type": "header",
@@ -18653,38 +17282,26 @@
           "options": [
             {
               "value": "in_stock",
-              "label": "Product is in stock"
+              "label": "In stock"
             },
             {
               "value": "out_of_stock",
-              "label": "Product is out of stock"
-            },
-            {
-              "value": "variant_out_of_stock",
-              "label": "Selected variant is out of stock"
-            },
-            {
-              "value": "variant_in_stock",
-              "label": "Selected variant is in stock"
-            },
-            {
-              "value": "variant_unavailable",
-              "label": "Selected variant doesn't exist"
+              "label": "Out of stock"
             },
             {
               "value": "either",
-              "label": "Show all the time"
+              "label": "Either"
             }
           ],
           "info": "Always shows in the Theme Editor.",
           "default": "either",
-          "label": "Stock condition to show on"
+          "label": "Show for products which are"
         },
         {
           "type": "checkbox",
           "id": "show_in_quickbuy",
           "default": false,
-          "label": "Show in quick add"
+          "label": "Show in quick buy"
         },
         {
           "type": "header",
@@ -20832,38 +19449,26 @@
           "options": [
             {
               "value": "in_stock",
-              "label": "Product is in stock"
+              "label": "In stock"
             },
             {
               "value": "out_of_stock",
-              "label": "Product is out of stock"
-            },
-            {
-              "value": "variant_out_of_stock",
-              "label": "Selected variant is out of stock"
-            },
-            {
-              "value": "variant_in_stock",
-              "label": "Selected variant is in stock"
-            },
-            {
-              "value": "variant_unavailable",
-              "label": "Selected variant doesn't exist"
+              "label": "Out of stock"
             },
             {
               "value": "either",
-              "label": "Show all the time"
+              "label": "Either"
             }
           ],
           "info": "Always shows in the Theme Editor.",
           "default": "either",
-          "label": "Stock condition to show on"
+          "label": "Show for products which are"
         },
         {
           "type": "checkbox",
           "id": "show_in_quickbuy",
           "default": true,
-          "label": "Show in quick add"
+          "label": "Show in quick buy"
         },
         {
           "type": "header",
@@ -21000,38 +19605,26 @@
           "options": [
             {
               "value": "in_stock",
-              "label": "Product is in stock"
+              "label": "In stock"
             },
             {
               "value": "out_of_stock",
-              "label": "Product is out of stock"
-            },
-            {
-              "value": "variant_out_of_stock",
-              "label": "Selected variant is out of stock"
-            },
-            {
-              "value": "variant_in_stock",
-              "label": "Selected variant is in stock"
-            },
-            {
-              "value": "variant_unavailable",
-              "label": "Selected variant doesn't exist"
+              "label": "Out of stock"
             },
             {
               "value": "either",
-              "label": "Show all the time"
+              "label": "Either"
             }
           ],
           "info": "Always shows in the Theme Editor.",
           "default": "either",
-          "label": "Stock condition to show on"
+          "label": "Show for products which are"
         },
         {
           "type": "checkbox",
           "id": "show_in_quickbuy",
           "default": true,
-          "label": "Show in quick add"
+          "label": "Show in quick buy"
         }
       ]
     },
@@ -21942,7 +20535,6 @@
   {
     "type": "select",
     "id": "icon_container",
-    "visible_if": "{{ block.settings.icon != '' }}",
     "options": [
       {
         "value": "none",
@@ -21961,13 +20553,12 @@
         "label": "Square"
       }
     ],
-    "default": "rounded",
+    "default": "none",
     "label": "Icon background"
   },
   {
     "type": "range",
     "id": "icon_size",
-    "visible_if": "{{ block.settings.icon != '' }}",
     "min": 2.4,
     "max": 5,
     "step": 0.2,
@@ -21978,23 +20569,18 @@
   {
     "type": "color",
     "id": "icon_color",
-    "visible_if": "{{ block.settings.icon != '' }}",
     "label": "Icon color",
-    "default": "#ffffff",
     "info": "Set to transparent to use text color."
   },
   {
     "type": "color",
+    "default": "#EDEDED",
     "id": "icon_background_color",
-    "visible_if": "{{ block.settings.icon != '' }}",
-    "default": "#44C3ED",
     "label": "Background color"
   },
   {
     "type": "color_background",
     "id": "background_gradient",
-    "default": "linear-gradient(45deg, rgba(54, 149, 250, 1), rgba(68, 195, 237, 1) 100%)",
-    "visible_if": "{{ block.settings.icon != '' }}",
     "label": "Background gradient",
     "info": "Background gradient replaces background where possible."
   }
@@ -22902,7 +21488,6 @@
   {
     "type": "select",
     "id": "icon_2_container",
-    "visible_if": "{{ block.settings.icon != '' }}",
     "options": [
       {
         "value": "none",
@@ -22921,13 +21506,12 @@
         "label": "Square"
       }
     ],
-    "default": "rounded",
+    "default": "none",
     "label": "Icon background"
   },
   {
     "type": "range",
     "id": "icon_2_size",
-    "visible_if": "{{ block.settings.icon != '' }}",
     "min": 2.4,
     "max": 5,
     "step": 0.2,
@@ -22938,23 +21522,18 @@
   {
     "type": "color",
     "id": "icon_2_color",
-    "visible_if": "{{ block.settings.icon != '' }}",
     "label": "Icon color",
-    "default": "#ffffff",
     "info": "Set to transparent to use text color."
   },
   {
     "type": "color",
+    "default": "#EDEDED",
     "id": "icon_2_background_color",
-    "visible_if": "{{ block.settings.icon != '' }}",
-    "default": "#44C3ED",
     "label": "Background color"
   },
   {
     "type": "color_background",
     "id": "background_gradient_2",
-    "default": "linear-gradient(45deg, rgba(54, 149, 250, 1), rgba(68, 195, 237, 1) 100%)",
-    "visible_if": "{{ block.settings.icon != '' }}",
     "label": "Background gradient",
     "info": "Background gradient replaces background where possible."
   }
@@ -23019,7 +21598,7 @@
             },
             {
               "value": "5",
-              "label": "2XL"
+              "label": "XXL"
             }
           ],
           "default": "4",
@@ -23211,38 +21790,26 @@
           "options": [
             {
               "value": "in_stock",
-              "label": "Product is in stock"
+              "label": "In stock"
             },
             {
               "value": "out_of_stock",
-              "label": "Product is out of stock"
-            },
-            {
-              "value": "variant_out_of_stock",
-              "label": "Selected variant is out of stock"
-            },
-            {
-              "value": "variant_in_stock",
-              "label": "Selected variant is in stock"
-            },
-            {
-              "value": "variant_unavailable",
-              "label": "Selected variant doesn't exist"
+              "label": "Out of stock"
             },
             {
               "value": "either",
-              "label": "Show all the time"
+              "label": "Either"
             }
           ],
           "info": "Always shows in the Theme Editor.",
           "default": "either",
-          "label": "Stock condition to show on"
+          "label": "Show for products which are"
         },
         {
           "type": "checkbox",
           "id": "show_in_quickbuy",
           "default": true,
-          "label": "Show in quick add"
+          "label": "Show in quick buy"
         },
         {
           "type": "header",
@@ -23362,7 +21929,7 @@
           "type": "checkbox",
           "id": "show_in_quickbuy",
           "default": true,
-          "label": "Show in quick add"
+          "label": "Show in quick buy"
         },
         {
           "type": "select",
@@ -23370,32 +21937,20 @@
           "options": [
             {
               "value": "in_stock",
-              "label": "Product is in stock"
+              "label": "In stock"
             },
             {
               "value": "out_of_stock",
-              "label": "Product is out of stock"
-            },
-            {
-              "value": "variant_out_of_stock",
-              "label": "Selected variant is out of stock"
-            },
-            {
-              "value": "variant_in_stock",
-              "label": "Selected variant is in stock"
-            },
-            {
-              "value": "variant_unavailable",
-              "label": "Selected variant doesn't exist"
+              "label": "Out of stock"
             },
             {
               "value": "either",
-              "label": "Show all the time"
+              "label": "Either"
             }
           ],
           "info": "Always shows in the Theme Editor.",
           "default": "either",
-          "label": "Stock condition to show on"
+          "label": "Show for products which are"
         }
       ]
     },
@@ -23411,7 +21966,7 @@
           "type": "text",
           "id": "label",
           "label": "Label",
-          "info": "Mandatory. Must not be the same as any other custom property labels. This property will not show if this is empty.",
+          "info": "Must not be the same as any other custom property labels. This property will not show if this is empty.",
           "default": "Text"
         },
         {
@@ -23436,32 +21991,20 @@
           "options": [
             {
               "value": "in_stock",
-              "label": "Product is in stock"
+              "label": "In stock"
             },
             {
               "value": "out_of_stock",
-              "label": "Product is out of stock"
-            },
-            {
-              "value": "variant_out_of_stock",
-              "label": "Selected variant is out of stock"
-            },
-            {
-              "value": "variant_in_stock",
-              "label": "Selected variant is in stock"
-            },
-            {
-              "value": "variant_unavailable",
-              "label": "Selected variant doesn't exist"
+              "label": "Out of stock"
             },
             {
               "value": "either",
-              "label": "Show all the time"
+              "label": "Either"
             }
           ],
           "info": "Always shows in the Theme Editor.",
           "default": "either",
-          "label": "Stock condition to show on"
+          "label": "Show for products which are"
         }
       ]
     },
@@ -23477,7 +22020,7 @@
           "type": "text",
           "id": "label",
           "label": "Label",
-          "info": "Mandatory. Must not be the same as any other custom property labels. This property will not show if this is empty.",
+          "info": "Must not be the same as any other custom property labels. This property will not show if this is empty.",
           "default": "Long text"
         },
         {
@@ -23502,32 +22045,20 @@
           "options": [
             {
               "value": "in_stock",
-              "label": "Product is in stock"
+              "label": "In stock"
             },
             {
               "value": "out_of_stock",
-              "label": "Product is out of stock"
-            },
-            {
-              "value": "variant_out_of_stock",
-              "label": "Selected variant is out of stock"
-            },
-            {
-              "value": "variant_in_stock",
-              "label": "Selected variant is in stock"
-            },
-            {
-              "value": "variant_unavailable",
-              "label": "Selected variant doesn't exist"
+              "label": "Out of stock"
             },
             {
               "value": "either",
-              "label": "Show all the time"
+              "label": "Either"
             }
           ],
           "info": "Always shows in the Theme Editor.",
           "default": "either",
-          "label": "Stock condition to show on"
+          "label": "Show for products which are"
         }
       ]
     },
@@ -23543,7 +22074,7 @@
           "type": "text",
           "id": "label",
           "label": "Label",
-          "info": "Mandatory. Must not be the same as any other custom property labels. This property will not show if this is empty.",
+          "info": "Must not be the same as any other custom property labels. This property will not show if this is empty.",
           "default": "Date"
         },
         {
@@ -23552,164 +22083,11 @@
           "label": "Tip"
         },
         {
-          "type": "header",
-          "content": "Validation"
-        },
-        {
-          "type": "paragraph",
-          "content": "Validation only applies to the 'Add to cart' button. Disable dynamic checkout buttons (in the Buy Buttons block) to enforce validation."
-        },
-        {
           "type": "checkbox",
           "id": "required",
           "label": "Mandatory",
+          "info": "Only applies to the 'Add to cart' button.",
           "default": false
-        },
-        {
-          "type": "checkbox",
-          "id": "show_time",
-          "label": "Allow time to be selected",
-          "default": false
-        },
-        {
-          "type": "checkbox",
-          "id": "enable_validation",
-          "label": "Only allow certain days to be picked",
-          "info": "The built-in browser date picker doesn’t support disabling specific days. Validation will occur after the user selects a date.",
-          "default": false
-        },
-        {
-          "type": "checkbox",
-          "id": "can_pick_past",
-          "visible_if": "{{ block.settings.enable_validation }}",
-          "label": "Days in the past can be picked",
-          "default": true
-        },
-        {
-          "type": "header",
-          "content": "Validation - Mondays"
-        },
-        {
-          "type": "checkbox",
-          "id": "validation_monday",
-          "visible_if": "{{ block.settings.enable_validation }}",
-          "label": "Mondays can be picked",
-          "default": true
-        },
-        {
-          "type": "text",
-          "id": "validation_monday_error",
-          "visible_if": "{{ block.settings.validation_monday == false and block.settings.enable_validation }}",
-          "label": "Error message",
-          "default": "Sorry, you can't pick Mondays."
-        },
-        {
-          "type": "header",
-          "content": "Validation - Tuesdays"
-        },
-        {
-          "type": "checkbox",
-          "id": "validation_tuesday",
-          "visible_if": "{{ block.settings.enable_validation }}",
-          "label": "Tuesdays can be picked",
-          "default": true
-        },
-        {
-          "type": "text",
-          "id": "validation_tuesday_error",
-          "visible_if": "{{ block.settings.validation_tuesday == false and block.settings.enable_validation }}",
-          "label": "Error message",
-          "default": "Sorry, you can't pick Tuesdays."
-        },
-        {
-          "type": "header",
-          "content": "Validation - Wednesdays"
-        },
-        {
-          "type": "checkbox",
-          "id": "validation_wednesday",
-          "visible_if": "{{ block.settings.enable_validation }}",
-          "label": "Wednesdays can be picked",
-          "default": true
-        },
-        {
-          "type": "text",
-          "id": "validation_wednesday_error",
-          "visible_if": "{{ block.settings.validation_wednesday == false and block.settings.enable_validation }}",
-          "label": "Error message",
-          "default": "Sorry, you can't pick Wednesdays."
-        },
-        {
-          "type": "header",
-          "content": "Validation - Thursdays"
-        },
-        {
-          "type": "checkbox",
-          "id": "validation_thursday",
-          "visible_if": "{{ block.settings.enable_validation }}",
-          "label": "Thursdays can be picked",
-          "default": true
-        },
-        {
-          "type": "text",
-          "id": "validation_thursday_error",
-          "visible_if": "{{ block.settings.validation_thursday == false and block.settings.enable_validation }}",
-          "label": "Error message",
-          "default": "Sorry, you can't pick Thursdays."
-        },
-        {
-          "type": "header",
-          "content": "Validation - Fridays"
-        },
-        {
-          "type": "checkbox",
-          "id": "validation_friday",
-          "visible_if": "{{ block.settings.enable_validation }}",
-          "label": "Fridays can be picked",
-          "default": true
-        },
-        {
-          "type": "text",
-          "id": "validation_friday_error",
-          "visible_if": "{{ block.settings.validation_friday == false and block.settings.enable_validation }}",
-          "label": "Error message",
-          "default": "Sorry, you can't pick Fridays."
-        },
-        {
-          "type": "header",
-          "content": "Validation - Saturdays"
-        },
-        {
-          "type": "checkbox",
-          "id": "validation_saturday",
-          "visible_if": "{{ block.settings.enable_validation }}",
-          "label": "Saturdays can be picked",
-          "default": true
-        },
-        {
-          "type": "text",
-          "id": "validation_saturday_error",
-          "visible_if": "{{ block.settings.validation_saturday == false and block.settings.enable_validation }}",
-          "label": "Error message",
-          "default": "Sorry, you can't pick Saturdays."
-        },
-        {
-          "type": "header",
-          "content": "Validation - Sundays"
-        },
-        {
-          "type": "checkbox",
-          "id": "validation_sunday",
-          "visible_if": "{{ block.settings.enable_validation }}",
-          "label": "Sundays can be picked",
-          "default": true
-        },
-        {
-          "type": "text",
-          "id": "validation_sunday_error",
-          "visible_if": "{{ block.settings.validation_sunday == false and block.settings.enable_validation }}",
-          "label": "Error message",
-          "default": "Sorry, you can't pick Sundays."
         },
         {
           "type": "header",
@@ -23721,32 +22099,20 @@
           "options": [
             {
               "value": "in_stock",
-              "label": "Product is in stock"
+              "label": "In stock"
             },
             {
               "value": "out_of_stock",
-              "label": "Product is out of stock"
-            },
-            {
-              "value": "variant_out_of_stock",
-              "label": "Selected variant is out of stock"
-            },
-            {
-              "value": "variant_in_stock",
-              "label": "Selected variant is in stock"
-            },
-            {
-              "value": "variant_unavailable",
-              "label": "Selected variant doesn't exist"
+              "label": "Out of stock"
             },
             {
               "value": "either",
-              "label": "Show all the time"
+              "label": "Either"
             }
           ],
           "info": "Always shows in the Theme Editor.",
           "default": "either",
-          "label": "Stock condition to show on"
+          "label": "Show for products which are"
         }
       ]
     },
@@ -23762,7 +22128,7 @@
           "type": "text",
           "id": "label",
           "label": "Label",
-          "info": "Mandatory. Must not be the same as any other custom property labels. This property will not show if this is empty.",
+          "info": "Must not be the same as any other custom property labels. This property will not show if this is empty.",
           "default": "Dropdown"
         },
         {
@@ -23794,32 +22160,20 @@
           "options": [
             {
               "value": "in_stock",
-              "label": "Product is in stock"
+              "label": "In stock"
             },
             {
               "value": "out_of_stock",
-              "label": "Product is out of stock"
-            },
-            {
-              "value": "variant_out_of_stock",
-              "label": "Selected variant is out of stock"
-            },
-            {
-              "value": "variant_in_stock",
-              "label": "Selected variant is in stock"
-            },
-            {
-              "value": "variant_unavailable",
-              "label": "Selected variant doesn't exist"
+              "label": "Out of stock"
             },
             {
               "value": "either",
-              "label": "Show all the time"
+              "label": "Either"
             }
           ],
           "info": "Always shows in the Theme Editor.",
           "default": "either",
-          "label": "Stock condition to show on"
+          "label": "Show for products which are"
         }
       ]
     },
@@ -23835,7 +22189,7 @@
           "type": "text",
           "id": "label",
           "label": "Label",
-          "info": "Mandatory. Must not be the same as any other custom property labels. This property will not show if this is empty.",
+          "info": "Must not be the same as any other custom property labels. This property will not show if this is empty.",
           "default": "Checkbox"
         },
         {
@@ -23878,32 +22232,20 @@
           "options": [
             {
               "value": "in_stock",
-              "label": "Product is in stock"
+              "label": "In stock"
             },
             {
               "value": "out_of_stock",
-              "label": "Product is out of stock"
-            },
-            {
-              "value": "variant_out_of_stock",
-              "label": "Selected variant is out of stock"
-            },
-            {
-              "value": "variant_in_stock",
-              "label": "Selected variant is in stock"
-            },
-            {
-              "value": "variant_unavailable",
-              "label": "Selected variant doesn't exist"
+              "label": "Out of stock"
             },
             {
               "value": "either",
-              "label": "Show all the time"
+              "label": "Either"
             }
           ],
           "info": "Always shows in the Theme Editor.",
           "default": "either",
-          "label": "Stock condition to show on"
+          "label": "Show for products which are"
         }
       ]
     }
@@ -23988,28 +22330,24 @@
     {
       "type": "checkbox",
       "id": "page_title_vendor",
-      "visible_if": "{{ section.settings.page_title_enabled }}",
       "default": true,
       "label": "Show vendor"
     },
     {
       "type": "checkbox",
       "id": "page_title_price",
-      "visible_if": "{{ section.settings.page_title_enabled }}",
       "default": true,
       "label": "Show price"
     },
     {
       "type": "checkbox",
       "id": "page_title_review_stars",
-      "visible_if": "{{ section.settings.page_title_enabled }}",
       "default": false,
       "label": "Show product rating"
     },
     {
       "type": "select",
       "id": "page_title_size",
-      "visible_if": "{{ section.settings.page_title_enabled }}",
       "options": [
         {
           "value": "h4",
@@ -24038,7 +22376,6 @@
     {
       "type": "select",
       "id": "page_title_visibility",
-      "visible_if": "{{ section.settings.page_title_enabled }}",
       "options": [
         {
           "value": "visible-xs",
@@ -24058,20 +22395,17 @@
     },
     {
       "type": "header",
-      "visible_if": "{{ section.settings.gallery_layout contains 'stack' or section.settings.gallery_layout == 'columns' }}",
       "content": "Stack layout"
     },
     {
       "type": "checkbox",
       "id": "scroll_to_active_variant_on_change",
-      "visible_if": "{{ section.settings.gallery_layout contains 'stack' or section.settings.gallery_layout == 'columns' }}",
       "default": true,
       "label": "Scroll to the active media when changing the variant"
     },
     {
       "type": "checkbox",
       "id": "highlight_active_media",
-      "visible_if": "{{ section.settings.gallery_layout contains 'stack' or section.settings.gallery_layout == 'columns' }}",
       "default": true,
       "label": "Place a border around active media"
     },
@@ -24239,7 +22573,6 @@
     {
       "type": "select",
       "id": "image_zoom_level",
-      "visible_if": "{{ section.settings.image_zoom == 'hover' }}",
       "options": [
         {
           "value": "2x",
@@ -24296,7 +22629,6 @@
     {
       "type": "range",
       "id": "thumbnail_radius",
-      "visible_if": "{{ section.settings.thumbnail_layout != 'none' }}",
       "min": 0,
       "max": 20,
       "step": 1,
@@ -24307,7 +22639,6 @@
     {
       "type": "range",
       "id": "thumbnail_scale",
-      "visible_if": "{{ section.settings.thumbnail_layout != 'none' }}",
       "min": 50,
       "max": 100,
       "step": 1,
@@ -24318,7 +22649,6 @@
     {
       "type": "select",
       "id": "thumbnail_image_ratio",
-      "visible_if": "{{ section.settings.thumbnail_layout != 'none' }}",
       "options": [
         {
           "value": "adapt",
@@ -24351,7 +22681,6 @@
     {
       "type": "checkbox",
       "id": "thumbnail_cover",
-      "visible_if": "{{ section.settings.thumbnail_layout != 'none' }}",
       "default": false,
       "label": "Thumbnail fills available space",
       "info": "This may crop the image."
@@ -24376,7 +22705,6 @@
     {
       "type": "color_scheme",
       "id": "thumbnail_color_scheme",
-      "visible_if": "{{ section.settings.thumbnail_layout != 'none' }}",
       "info": "Only applies when different to the section color scheme.",
       "label": "Thumbnail color scheme",
       "default": "scheme-2"
@@ -24391,7 +22719,6 @@
     {
       "type": "color_scheme",
       "id": "cta_color_scheme",
-      "visible_if": "{{ section.settings.sticky_panel != 'off' }}",
       "label": "Sticky add to cart color scheme",
       "default": "scheme-2"
     },

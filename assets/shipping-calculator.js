@@ -72,8 +72,6 @@ if (!customElements.get('shipping-calculator')) {
     initialize() {
       this.countryField = this.querySelector('.js-shipping-country');
       this.provinceField = this.querySelector('.js-shipping-province');
-      this.cityField = this.querySelector('.js-city-input');
-      this.addressField = this.querySelector('.js-address-input');
       this.zipField = this.querySelector('.js-zip-input');
       this.ratesDisplay = this.querySelector('.js-shipping-rate');
       this.errorDisplay = this.querySelector('.js-shipping-error');
@@ -96,7 +94,7 @@ if (!customElements.get('shipping-calculator')) {
       this.submitButton.classList.add('loading');
       this.submitButton.querySelector('.loading__spinner').classList.remove('hidden', 'spinning-complete');
 
-      const queryParams = `shipping_address[zip]=${this.zipField.value}&shipping_address[country]=${this.countryField.value}&shipping_address[province]=${this.provinceField.value}&shipping_address[city]=${this.cityField?.value}&shipping_address[address1]=${this.addressField?.value}`;
+      const queryParams = `shipping_address[zip]=${this.zipField.value}&shipping_address[country]=${this.countryField.value}&shipping_address[province]=${this.provinceField.value}`;
 
       try {
         const response = await fetch(`${window.routes.cart_url}/shipping_rates.json?${queryParams}`);

@@ -16,10 +16,6 @@
 {%- capture block_content -%}
 
 {%- liquid
-  unless section_name
-    assign section_name = 'anonymous'
-  endunless
-
   unless type
     assign type = block.type
   endunless
@@ -33,15 +29,11 @@
   endif
 %}
 
-{%- if request.visual_preview_mode and section_name != 'anonymous' -%}
-  <div class="max-w-xs">
-{%- endif -%}
-
 {%- case type -%}
   {%- when 'heading' -%}
     {%- if block.settings.heading != blank -%}
       <{{ block.settings.heading_tag }}
-        class="{{ section_name }}__heading inline-richtext section-content__heading color-heading{% if block.settings.heading_italic_convert != blank %} italics-convert italics-{{ block.settings.heading_italic_convert }}{% endif %}{% if block.settings.heading_size == "custom" %} text-size-custom{% else %} {{ block.settings.heading_size }}{% endif %}{% unless heading_ignores_alignment %} self-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment | default: section.settings.content_alignment }} text-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment | default: section.settings.content_alignment }} md:self-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment | default: section.settings.content_alignment }} md:text-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment | default: section.settings.content_alignment }}{% endunless %}{% if animate %} scroll-trigger animate--fade-in{% endif %}{% if class %} {{ class }}{% endif %}"
+        class="{{ section_name }}__heading inline-richtext section-content__heading color-heading{% if block.settings.heading_italic_convert != blank %} italics-convert italics-{{ block.settings.heading_italic_convert }}{% endif %}{% if block.settings.heading_size == "custom" %} text-size-custom{% else %} {{ block.settings.heading_size }}{% endif %}{% unless heading_ignores_alignment %} self-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment }} text-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment }} md:self-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment }} md:text-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment }}{% endunless %}{% if animate %} scroll-trigger animate--fade-in{% endif %}{% if class %} {{ class }}{% endif %}"
         {% if block.settings.heading_size == "custom" %}style="--custom-font-size:{{ block.settings.heading_size_custom }}em;{% if block.settings.heading_line_height_custom != blank %}line-height: {{ block.settings.heading_line_height_custom }}em;{% endif %}"{% endif %}
         {{ block.shopify_attributes }}
         {% if animate %}
@@ -56,7 +48,7 @@
   {%- when 'caption' -%}
     {%- if block.settings.caption != blank -%}
       <p
-        class="{{ section_name }}__text section-content__caption {{ section_name }}__text--caption {{ block.settings.caption_text_style }} {{ block.settings.caption_text_size }}{% if animate %} scroll-trigger animate--fade-in{% endif %} {{ block.settings.caption_text_style }} self-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment | default: section.settings.content_alignment }} text-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment | default: section.settings.content_alignment }} md:self-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment | default: section.settings.content_alignment }} md:text-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment | default: section.settings.content_alignment }}{% if class %} {{ class }}{% endif %}"
+        class="{{ section_name }}__text section-content__caption {{ section_name }}__text--caption {{ block.settings.caption_text_style }} {{ block.settings.caption_text_size }}{% if animate %} scroll-trigger animate--fade-in{% endif %} {{ block.settings.caption_text_style }} self-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment }} text-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment }} md:self-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment }} md:text-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment }}{% if class %} {{ class }}{% endif %}"
         {{ block.shopify_attributes }}
         {% if animate %}
           data-cascade
@@ -88,7 +80,7 @@
         assign button_link_2 = block.settings.button_link_2 | default: default_url
       -%}
       <div
-        class="{{ section_name }}__buttons section-content__buttons justify-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment | default: section.settings.content_alignment }} md:justify-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment | default: section.settings.content_alignment }}{% if block.settings.button_label_1 != blank and block.settings.button_label_2 != blank %} banner__buttons--multiple{% if block.settings.button_style_1 == 'link' or block.settings.button_style_2 == 'link' %} section-content__buttons-with-link{% endif %}{% endif %}{% if animate %} scroll-trigger animate--fade-in{% endif %}{% if class %} {{ class }}{% endif %}"
+        class="{{ section_name }}__buttons section-content__buttons justify-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment }} md:justify-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment }}{% if block.settings.button_label_1 != blank and block.settings.button_label_2 != blank %} banner__buttons--multiple{% if block.settings.button_style_1 == 'link' or block.settings.button_style_2 == 'link' %} section-content__buttons-with-link{% endif %}{% endif %}{% if animate %} scroll-trigger animate--fade-in{% endif %}{% if class %} {{ class }}{% endif %}"
         {{ block.shopify_attributes }}
         {% if animate %}
           data-cascade
@@ -202,202 +194,122 @@
       >
         {%- if block.settings.image_1 != blank -%}
           <div class="section-content__images-image">
-            <{% if block.settings.image_1_link != blank %}a href="{{ block.settings.image_1_link }}"{% else %}div{% endif %} class="flex overflow-hidden w-full relative{% if media_aspect_ratio != 'adapt' %} ratio{% endif %}">
+            <div class="overflow-hidden w-full relative{% if media_aspect_ratio != 'adapt' %} ratio{% endif %}">
               {{ block.settings.image_1
                   | image_url: width: request_width
                   | image_tag: widths: widths, sizes: sizes, loading: 'lazy', class: img_class, style: style
               }}
-            </{% if block.settings.image_1_link %}a{% else %}div{% endif %}>
+            </div>
           </div>
         {%- endif -%}
 
         {%- if block.settings.image_2 != blank -%}
           <div class="section-content__images-image">
-            <{% if block.settings.image_2_link != blank %}a href="{{ block.settings.image_2_link }}"{% else %}div{% endif %} class="flex overflow-hidden w-full relative{% if media_aspect_ratio != 'adapt' %} ratio{% endif %}">
+            <div class="overflow-hidden w-full relative{% if media_aspect_ratio != 'adapt' %} ratio{% endif %}">
               {{ block.settings.image_2
                 | image_url: width: request_width
                 | image_tag: widths: widths, sizes: sizes, loading: 'lazy', class: img_class, style: style
               }}
-            </{% if block.settings.image_2_link %}a{% else %}div{% endif %}>
+            </div>
           </div>
         {%- endif -%}
 
         {%- if block.settings.image_3 != blank -%}
           <div class="section-content__images-image">
-            <{% if block.settings.image_3_link != blank %}a href="{{ block.settings.image_3_link }}"{% else %}div{% endif %} class="flex overflow-hidden w-full relative{% if media_aspect_ratio != 'adapt' %} ratio{% endif %}">
+            <div class="overflow-hidden w-full relative{% if media_aspect_ratio != 'adapt' %} ratio{% endif %}">
               {{ block.settings.image_3
                 | image_url: width: request_width
                 | image_tag: widths: widths, sizes: sizes, loading: 'lazy', class: img_class, style: style
               }}
-            </{% if block.settings.image_3_link %}a{% else %}div{% endif %}>
+            </div>
           </div>
         {%- endif -%}
 
         {%- if block.settings.image_4 != blank -%}
           <div class="section-content__images-image">
-            <{% if block.settings.image_4_link != blank %}a href="{{ block.settings.image_4_link }}"{% else %}div{% endif %} class="flex overflow-hidden w-full relative{% if media_aspect_ratio != 'adapt' %} ratio{% endif %}">
+            <div class="overflow-hidden w-full relative{% if media_aspect_ratio != 'adapt' %} ratio{% endif %}">
               {{ block.settings.image_4
                 | image_url: width: request_width
                 | image_tag: widths: widths, sizes: sizes, loading: 'lazy', class: img_class, style: style
               }}
-            </{% if block.settings.image_4_link %}a{% else %}div{% endif %}>
+            </div>
           </div>
         {%- endif -%}
       </div>
     {% endif %}
 
   {%- when 'email_form' -%}
-    {%- if dont_render_customer_form -%}
-      <div class="section-content__email-form customer-form{% if animate %} scroll-trigger animate--fade-in{% endif %}{% if class %} {{ class }}{% endif %}"
-              {{ block.shopify_attributes }}
-              {% if animate %}
-                data-cascade
-                style="--animation-order: {{ forloop.index | default: 1 }};"
+    <div class="section-content__email-form customer-form{% if animate %} scroll-trigger animate--fade-in{% endif %}{% if class %} {{ class }}{% endif %}"
+        {{ block.shopify_attributes }}
+        {% if animate %}
+          data-cascade
+          style="--animation-order: {{ forloop.index | default: 1 }};"
+        {% endif %}
+    >
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <div class="form__field-wrapper inline-flex">
+        <div class="field">
+          <input
+              id="NewsletterForm--{{ section.id }}"
+              type="email"
+              name="contact[email]"
+              class="field__input"
+              value="{{ form.email }}"
+              aria-required="true"
+              autocorrect="off"
+              autocapitalize="off"
+              autocomplete="email"
+              {% if form.errors %}
+                autofocus
+                aria-invalid="true"
+                aria-describedby="Newsletter-error--{{ section.id }}"
+              {% elsif form.posted_successfully? %}
+                aria-describedby="Newsletter-success--{{ section.id }}"
               {% endif %}
-      >
-        <input type="hidden" name="contact[tags]" value="newsletter">
-        <div class="form__field-wrapper inline-flex">
-          <div class="field">
-            <input
-                    id="NewsletterForm--{{ section.id }}"
-                    type="email"
-                    name="contact[email]"
-                    class="field__input"
-                    value="{{ form.email }}"
-                    aria-required="true"
-                    autocorrect="off"
-                    autocapitalize="off"
-                    autocomplete="email"
-                    {% if form.errors %}
-                      autofocus
-                      aria-invalid="true"
-                      aria-describedby="Newsletter-error--{{ section.id }}"
-                    {% elsif form.posted_successfully? %}
-                      aria-describedby="Newsletter-success--{{ section.id }}"
-                    {% endif %}
-                    placeholder="{{ 'newsletter.label' | t }}"
-                    required
-            >
+              placeholder="{{ 'newsletter.label' | t }}"
+              required
+          >
 
-            <div class="form-icon flex items-center justify-end self-center">
-              {% render 'icon-email' %}
-            </div>
-
-            <label class="field__label" for="NewsletterForm--{{ section.id }}">
-              {{ 'newsletter.label' | t }}
-            </label>
-
-            <button
-                    type="submit"
-                    class="newsletter-form__button field__button{% if settings.button_text_font_weight == 'bold' %} font-bold{% endif %}"
-                    name="commit"
-                    id="Subscribe-{{ section.id }}"
-                    aria-label="{{ 'newsletter.button_label' | t }}"
-            >
-              {% render 'icon-arrow' %}
-            </button>
+          <div class="form-icon flex items-center justify-end self-center">
+            {% render 'icon-email' %}
           </div>
-          {%- if form.errors -%}
-            <small class="newsletter-form__message form__message" id="Newsletter-error--{{ section.id }}">
-              {%- render 'icon-error' -%}
-              {{- form.errors.translated_fields.email | capitalize }}
-              {{ form.errors.messages.email -}}
-            </small>
-          {%- endif -%}
+
+          <label class="field__label" for="NewsletterForm--{{ section.id }}">
+            {{ 'newsletter.label' | t }}
+          </label>
+
+          <button
+              type="submit"
+              class="newsletter-form__button field__button{% if settings.button_text_font_weight == 'bold' %} font-bold{% endif %}"
+              name="commit"
+              id="Subscribe"
+              aria-label="{{ 'newsletter.button_label' | t }}"
+          >
+            {% render 'icon-arrow' %}
+          </button>
         </div>
-        {%- if form.posted_successfully? or preview_success -%}
-          <div class="w-full justify-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment | default: section.settings.content_alignment }} md:justify-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment | default: section.settings.content_alignment }}">
-            <h3
-                    class="newsletter-form__message newsletter-form__message--success items-center form__message text-body"
-                    id="Newsletter-success--{{ section.id }}"
-                    tabindex="-1"
-                    autofocus
-            >
-              {% render 'icon-success' -%}
-              {{- 'newsletter.success' | t }}
-            </h3>
-          </div>
+        {%- if form.errors -%}
+          <small class="newsletter-form__message form__message" id="Newsletter-error--{{ section.id }}">
+            {%- render 'icon-error' -%}
+            {{- form.errors.translated_fields.email | capitalize }}
+            {{ form.errors.messages.email -}}
+          </small>
         {%- endif -%}
       </div>
-    {%- else -%}
-      {%- assign form_id = 'subscribe-' | append: section.id -%}
-      {%- form 'customer', id: form_id, return_to: 'back' -%}
-        <div class="section-content__email-form customer-form justify-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment | default: section.settings.compare_text_alignment }} md:justify-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment | default: section.settings.compare_text_alignment }}{% if animate %} scroll-trigger animate--fade-in{% endif %}{% if class %} {{ class }}{% endif %}"
-             id="{{ form_id }}"
-                {{ block.shopify_attributes }}
-                {% if animate %}
-                  data-cascade
-                  style="--animation-order: {{ forloop.index | default: 1 }};"
-                {% endif %}
-        >
-          <div>
-            <input type="hidden" name="contact[tags]" value="newsletter">
-            <div class="form__field-wrapper inline-flex" style="max-width:{{ block.settings.signup_max_width }}px;">
-              <div class="field" style="">
-                <input
-                        id="NewsletterForm--{{ section.id }}"
-                        type="email"
-                        name="contact[email]"
-                        class="field__input"
-                        value="{{ form.email }}"
-                        aria-required="true"
-                        autocorrect="off"
-                        autocapitalize="off"
-                        autocomplete="email"
-                        {% if form.errors %}
-                          autofocus
-                          aria-invalid="true"
-                          aria-describedby="Newsletter-error--{{ section.id }}"
-                        {% elsif form.posted_successfully? %}
-                          aria-describedby="Newsletter-success--{{ section.id }}"
-                        {% endif %}
-                        placeholder="{{ 'newsletter.label' | t }}"
-                        required
-                >
-
-                <div class="form-icon flex items-center justify-end self-center">
-                  {% render 'icon-email' %}
-                </div>
-
-                <label class="field__label" for="NewsletterForm--{{ section.id }}">
-                  {{ 'newsletter.label' | t }}
-                </label>
-
-                <button
-                        type="submit"
-                        class="newsletter-form__button field__button{% if settings.button_text_font_weight == 'bold' %} font-bold{% endif %}"
-                        name="commit"
-                        id="Subscribe-{{ section.id }}"
-                        aria-label="{{ 'newsletter.button_label' | t }}"
-                >
-                  {% render 'icon-arrow' %}
-                </button>
-              </div>
-              {%- if form.errors -%}
-                <small class="newsletter-form__message form__message" id="Newsletter-error--{{ section.id }}">
-                  {%- render 'icon-error' -%}
-                  {{- form.errors.translated_fields.email | capitalize }}
-                  {{ form.errors.messages.email -}}
-                </small>
-              {%- endif -%}
-            </div>
-            {%- if form.posted_successfully? or preview_success -%}
-              <div class="w-full justify-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment | default: section.settings.content_alignment }} md:justify-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment | default: section.settings.content_alignment }}">
-                <h3
-                        class="newsletter-form__message newsletter-form__message--success items-center form__message text-body"
-                        id="Newsletter-success--{{ section.id }}"
-                        tabindex="-1"
-                        autofocus
-                >
-                  {% render 'icon-success' -%}
-                  {% if block.settings.signup_success_message != blank %}{{ block.settings.signup_success_message }}{% else %}{{- 'newsletter.success' | t }}{% endif %}
-                </h3>
-              </div>
-            {%- endif -%}
-          </div>
+      {%- if form.posted_successfully? or preview_success -%}
+        <div class="w-full justify-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment }} md:justify-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment }}">
+          <h3
+              class="newsletter-form__message newsletter-form__message--success items-center form__message text-body"
+              id="Newsletter-success--{{ section.id }}"
+              tabindex="-1"
+              autofocus
+          >
+            {% render 'icon-success' -%}
+            {{- 'newsletter.success' | t }}
+          </h3>
         </div>
-      {%- endform -%}
-    {%- endif -%}
+      {%- endif -%}
+    </div>
 
   {%- when 'spacer' -%}
     <hr class="{{ section_name }}__spacer {% if block.settings.line_separator_style == 'dashed' %}spacer--dashed{% endif %} {% if animate %} scroll-trigger animate--fade-in{% endif %}{% unless block.settings.show_line_separator %} visibility-hidden{% endunless %}{% if block.settings.spacer_visibility == "mobile" %} visible-xs{% elsif block.settings.spacer_visibility == "desktop" %} hidden-xs{% endif %}{% if class %} {{ class }}{% endif %}"
@@ -481,8 +393,8 @@
           {% if is_stat_section %}
             mt-1 mb-1 last-child:mb-0 justify-{{ section.settings.column_alignment }}
           {% else %}
-            justify-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment | default: section.settings.content_alignment }}
-            md:justify-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment | default: section.settings.content_alignment }}
+            justify-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment }}
+            md:justify-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment }}
           {% endif %}
           {% if block.settings.stat_size == "custom" or section.settings.stat_size == "custom" %}
             text-size-custom
@@ -554,7 +466,7 @@
         <link rel="stylesheet" href="{{ 'component-discount-code.css' | asset_url }}" media="print" onload="this.media='all'">
       {%- endif -%}
 
-      <div class="flex {{ section_name }}__discount-code{% if animate %} scroll-trigger animate--fade-in{% endif %} justify-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment | default: section.settings.content_alignment }} md:justify-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment | default: section.settings.content_alignment }}"
+      <div class="flex {{ section_name }}__discount-code{% if animate %} scroll-trigger animate--fade-in{% endif %} justify-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment }} md:justify-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment }}"
           {{ block.shopify_attributes }}
           {% if animate %}
             data-cascade
@@ -617,7 +529,7 @@
         {% endif %}
     >
       {%- capture countdown_class -%}
-        justify-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment | default: section.settings.content_alignment }} md:justify-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment | default: section.settings.content_alignment }}
+        justify-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment }} md:justify-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment }}
       {%- endcapture -%}
 
       <div class="{{ section_name }}__countdown{% if class %} {{ class }}{% endif %}">
@@ -642,14 +554,6 @@
 
   {%- when 'quick_filter' -%}
     {%- if block.settings.filter_menu != blank -%}
-      {%- if block.settings.max_width > 0 -%}
-        {%- style -%}
-          .section-content-{{ section.id }} {
-            --quick-filter-max-width: {{ block.settings.max_width }}px
-          }
-        {%- endstyle -%}
-      {%- endif -%}
-
       {%# Level 1 %}
       {%- capture level_1_options -%}
         {%- for level_1_link in block.settings.filter_menu.links -%}
@@ -684,12 +588,12 @@
       {%- endcapture -%}
 
       {% unless section.index < 4 or section.location == 'header' or request.design_mode %}<template class="deferred block lazy-template" data-observe-margin="600px">{% endunless %}
-      <quick-filter class="hidden-during-load inline-block mt-0 md:w-full justify-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment | default: section.settings.content_alignment }} md:justify-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment | default: section.settings.content_alignment }}"
+      <quick-filter class="hidden-during-load inline-block mt-0 md:w-full justify-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment }} md:justify-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment }}"
           data-search-min-items="{{ block.settings.min_items_for_search }}"
           {% if block.settings.auto_open_next_dropdown %} data-auto-open-next-dropdown="true"{% endif %}
           {% if block.settings.preselect %} data-preselect="{{ request.path }}"{% endif %}
           {{ block.shopify_attributes }}>
-        <div class="quick-filter__inner {{ block.settings.text_size }} inline-flex w-full gap-1 justify-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment | default: section.settings.content_alignment }} md:justify-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment | default: section.settings.content_alignment }}">
+        <div class="quick-filter__inner {{ block.settings.text_size }} inline-flex w-full gap-1 justify-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment }} md:justify-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment }}">
           {%- if level_1_options != blank -%}
             <div class="quick-filter__select-container {% if animate %} scroll-trigger animate--fade-in{% endif %}"
               {% if animate %}
@@ -776,119 +680,7 @@
       {% unless section.index < 4 or section.location == 'header' or request.design_mode %}</template>{% endunless %}
     {%- endif -%}
 
-  {%- when 'image_single' -%}
-    {%- liquid
-      assign preload = false
-      assign fetch_priority = 'auto'
-      if section.index == 1 or request.design_mode
-        assign fetch_priority = 'high'
-        assign preload = true
-      endif
-
-      assign show_placeholder = false
-      if block.settings.image == blank and request.design_mode or block.settings.hide_when_empty == false
-        assign show_placeholder = true
-      endif
-    -%}
-
-    {%- if block.settings.image != blank or show_placeholder -%}
-      <div class="{{ section_name }}__image-single flex justify-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment | default: section.settings.content_alignment }} md:justify-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment | default: section.settings.content_alignment }}" {{ block.shopify_attributes }}>
-        <{% if block.settings.image_link != blank %}a href="{{ block.settings.image_link }}"{% else %}div{% endif %}
-          class="block font-size-0
-            {% if block.settings.round_corners %}border-radius-media overflow-hidden{% endif %}
-            {% if block.settings.image_link != blank and block.settings.zoom_on_hover %}hover-zoom{% endif %}
-            {% if show_placeholder %} placeholder w-full{% endif %}"
-          style="max-width: {{ block.settings.max_width }}px;"
-        >
-          {%- if block.settings.image != blank -%}
-            {%- assign widths = '535, 750, 1070, 1500' -%}
-            {%- capture sizes -%}
-              (min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px,
-              (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)
-            {%- endcapture -%}
-            {{
-            block.settings.image
-              | image_url: width: block.settings.image.width
-              | image_tag: sizes: sizes, widths: widths, fetchpriority: fetch_priority, class: 'max-w-100 h-auto'
-            }}
-          {%- elsif show_placeholder -%}
-            {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
-          {%- endif -%}
-        </{% if block.settings.image_link != blank %}a{% else %}div{% endif %}>
-      </div>
-    {%- endif -%}
-
-    {%- when 'icon_with_text' -%}
-      {%- if block.settings.heading != blank or block.settings.text != blank -%}
-        <div class="last-child-inner:mb-0{% if animate %} scroll-trigger animate--fade-in{% endif %}"
-          {{ block.shopify_attributes }}
-          {% if animate %}
-            data-cascade
-            style="--animation-order: {{ forloop.index | default: 1 }};"
-          {% endif %}
-        >
-          <{% if block.settings.link != blank %}a href="{{ block.settings.link }}"{% else %}div{% endif %} class="flex full-unstyled-link responsive-gap justify-{{ section.settings.mobile_content_alignment | default: block.settings.mobile_content_alignment | default: section.settings.content_alignment }} md:justify-{{ section.settings.desktop_content_alignment | default: block.settings.desktop_content_alignment | default: section.settings.content_alignment }}"
-               style="--responsive-gap: {{ block.settings.icon_heading_gap }}rem;"
-          >
-            <div class="shrink-0">
-              {%- liquid
-                assign icon = block.settings.icon
-                unless icon_container
-                  assign icon_container = block.settings.icon_container
-                endunless
-
-                unless icon_size
-                  assign icon_size = block.settings.icon_size
-                endunless
-
-                unless icon_background_color
-                  assign icon_background_color = block.settings.icon_background_color
-                endunless
-
-                unless icon_color
-                  assign icon_color = block.settings.icon_color
-                endunless
-
-                unless background_gradient
-                  assign background_gradient = block.settings.background_gradient
-                endunless
-            -%}
-              {%- if icon != blank -%}
-                <div class="{{ section_name }}__icon icon-container icon-container--{{ icon_container }}{% if icon_container != 'none' %} icon--has-container{% endif %}{% if class %} {{ class }}{% endif %}"
-                   style="margin-top: {{ block.settings.icon_vertical_position }}rem;--icon-size: {{ icon_size | default: section.settings.icon_size }}rem;--icon-background-color: {{ icon_background_color.rgb }};{% if icon_color != blank and icon_color.alpha != 0 %} --color-icon: {{ icon_color.rgb }};{% endif %}{% if background_gradient != empty -%}--icon-gradient-background: {{ background_gradient }};{% endif %}"
-              >
-                {%- liquid
-                  assign class = section_name | plus: '__icon'
-                  render 'icon', class: class, icon: icon
-                -%}
-              </div>
-              {%- endif -%}
-            </div>
-
-            <div>
-              <{{ block.settings.heading_tag }}
-                class="{{ section_name }}__heading text-left {% if block.settings.text == blank %}m-0{% else %}mt-0 mb-1{% endif %} inline-richtext section-content__heading color-heading{% if block.settings.heading_italic_convert != blank %} italics-convert italics-{{ block.settings.heading_italic_convert }}{% endif %}{% if block.settings.heading_size == "custom" %} text-size-custom{% else %} {{ block.settings.heading_size }}{% endif %}{% if animate %} scroll-trigger animate--fade-in{% endif %}{% if class %} {{ class }}{% endif %}"
-                style="max-width:{{ block.settings.text_max_width }}px;{% if block.settings.heading_size == "custom" %}--custom-font-size:{{ block.settings.heading_size_custom }}em;{% if block.settings.heading_line_height_custom != blank %}line-height: {{ block.settings.heading_line_height_custom }}em;{% endif %}{% endif %}"
-              >
-                {%- render 'animated-text' with block.settings.heading -%}
-              </{{ block.settings.heading_tag }}>
-
-              {%- if block.settings.text -%}
-                <div class="rte text-left whitespace-normal {{ block.settings.text_size }}" style="max-width:{% if request.visual_preview_mode %}300px{% else %}{{ block.settings.text_max_width }}px{% endif %}">
-                  {{ block.settings.text }}
-                </div>
-              {%- endif -%}
-            </div>
-          </{% if block.settings.link != blank %}a{% else %}div{% endif %}>
-        </div>
-      {%- endif -%}
-
 {%- endcase -%}
-
-{%- if request.visual_preview_mode and section_name != 'anonymous' -%}
- </div>
-{%- endif -%}
-
 {%- endcapture -%}
 
 {{- block_content | strip -}}

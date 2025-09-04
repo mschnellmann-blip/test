@@ -69,7 +69,7 @@
     endif
 
     assign show_mobile_slider = false
-    if section.settings.mobile_layout == 'carousel' and products_exist == false or product_count > 1 or section.settings.collection.all_products_count > 1
+    if section.settings.mobile_layout == 'carousel' and product_count > 1 or section.settings.collection.all_products_count > 1
       assign show_mobile_slider = true
     endif
 
@@ -90,7 +90,7 @@
     assign columns_desktop_scale = true
   -%}
 
-  <div class="color-{{ section.settings.color_scheme }} isolate gradient {{ section.settings.line_separator }} {{ section.settings.visibility }} {%- render 'class-time-of-day-to-show' -%}">
+  <div class="color-{{ section.settings.color_scheme }} isolate gradient {{ section.settings.line_separator }} {{ section.settings.visibility }}">
     <div class="collection collection-quick-add-bulk section__inner {{ section.settings.top_padding }} {{ section.settings.bottom_padding }}
       {% if section.settings.full_width %} section-grid-wrapper--full-width{% endif %}"
      id="collection-{{ section.id }}"
@@ -201,7 +201,7 @@
                 {% endif %}
             >
               <a href="{% if is_product_list %}{{ section.settings.view_all_link }}{% else %}{{ section.settings.collection.url }}{% endif %}"
-                 class="flex flex-col items-center decoration-none justify-center text-center w-full h-full border-radius-product-card color-{{ section.settings.view_all_color_scheme }} isolate gradient bg-scroll"
+                 class="flex flex-col items-center decoration-none justify-center text-center w-full h-full border-radius-product-card color-{{ section.settings.view_all_color_scheme }} isolate gradient"
                  aria-label="{{ 'sections.featured_collection.view_all_label' | t: collection_name: section.settings.collection.title | escape }}"
               >
                 <div class="card--view-more p-2 {{ section.settings.view_all_text_size }}">

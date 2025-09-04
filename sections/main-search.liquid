@@ -231,7 +231,7 @@
             {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
               <aside
                 aria-label="{{ 'products.facets.filter_by_label' | t }}"
-                class="facets-wrapper{% if section.settings.enable_filtering == false or results.filters.size == 0 %} facets-wrapper--no-filters{% endif %}{% if section.settings.filter_type != 'vertical' %} page-width{% if section.settings.full_width %} page-width--wide{% endif %}{% endif %}"
+                class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% if section.settings.full_width %} page-width--wide{% endif %}{% endif %}"
                 id="main-search-filters"
                 data-id="{{ section.id }}"
               >

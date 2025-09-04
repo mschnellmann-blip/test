@@ -97,7 +97,7 @@ function publish(eventName, data) {
 window.sectionInstances = new WeakMap();
 
 window.initScriptOnDemand = function (element, callback, threshold = 300) {
-  if (document.body.dataset.lazyLoadJs === 'true' && 'IntersectionObserver' in window && window.self === window.top) {
+  if (document.body.dataset.lazyLoadJs === 'true' && 'IntersectionObserver' in window) {
     const interSectionObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -304,7 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Load templates immediately if IntersectionObserver is not supported
-  if (!("IntersectionObserver" in window) || window.self !== window.top) {
+  if (!("IntersectionObserver" in window)) {
     document.querySelectorAll("template.lazy-template").forEach(template => {
       window.loadTemplateContent(template.parentNode);
     });
@@ -1006,7 +1006,6 @@ class CustomPopup extends ModalDialog {
   constructor() {
     super();
     this.delaySeconds = parseInt(this.dataset.delaySeconds);
-    this.timeToShow = this.dataset.timeOfDayToShow;
 
     if (Shopify.designMode) {
       if (!this.dataset.teOnly) {
@@ -1043,30 +1042,9 @@ class CustomPopup extends ModalDialog {
         }
       }
     } else {
-      const now = new Date();
-      const hour = now.getHours();
-      let timeOfDay = "";
-
-      if (hour >= 5 && hour < 12) {
-        timeOfDay = "morning";
-      } else if (hour >= 12 && hour < 17) {
-        timeOfDay = "afternoon";
-      } else if (hour >= 17 && hour < 21) {
-        timeOfDay = "evening";
-      } else {
-        timeOfDay = "night";
-      }
-
-      if (
-          (
-              (this.dataset.visibility === "mobile" && window.matchMedia('(max-width: 749px)').matches) ||
-              (this.dataset.visibility === "desktop" && window.matchMedia('(min-width: 750px)').matches) ||
-              (this.dataset.visibility === "both")
-          ) &&
-          (
-              !this.timeToShow || this.timeToShow.split(',').map(s => s.trim()).includes(timeOfDay)
-          )
-      )  {
+      if ((this.dataset.visibility === "mobile" && window.matchMedia('(max-width: 749px)').matches) ||
+        (this.dataset.visibility === "desktop" && window.matchMedia('(min-width: 750px)').matches) ||
+        (this.dataset.visibility === "both")) {
 
         const closedElements = JSON.parse(localStorage.getItem('theme-closed-elements')) || [];
         if (this.dataset.mode === "test" || (this.dataset.trigger && this.dataset.trigger === 'click') || !closedElements.includes(this.dataset.popupId)) {
@@ -1279,7 +1257,6 @@ class CustomVideo extends HTMLElement {
     if (this.playButton) this.playButton.setAttribute('data-state', 'ended');
 
     if (this.dataset.endState === 'pause_and_cover') {
-      this.closest('deferred-media')?.classList.remove('deferred-media__poster-button--active');
       const stateElem = this.closest('[data-state]');
       if (stateElem) {
         stateElem.setAttribute('data-state', 'ended');
@@ -2433,7 +2410,6 @@ class VariantSelects extends HTMLElement {
         // prevent unnecessary ui changes from abandoned selections
         if (this.currentVariant.id !== requestedVariantId) return;
 
-        responseText = responseText.replace(/<template\b[^>]*>|<\/template>/g, '');
         const html = new DOMParser().parseFromString(responseText, 'text/html');
         const destination = document.getElementById(`price-${this.dataset.section}`);
         const source = html.getElementById(
@@ -2529,13 +2505,11 @@ class VariantSelects extends HTMLElement {
       addButton.setAttribute('disabled', 'disabled');
       if (text) addButtonText.textContent = `${text}${price ? ' - ' + price : ''}`;
       this.updateCtaButton(text, true);
-      if (text === window.variantStrings.soldOut) this.closest('.product')?.setAttribute('data-variant-status', 'out-of-stock');
     } else {
       addButton.removeAttribute('disabled');
       const buttonText = addButton.dataset.isPreorder ? window.variantStrings.preorder : window.variantStrings.addToCart;
       addButtonText.textContent = `${buttonText}${price ? ' - ' + price : ''}`;
       this.updateCtaButton(window.variantStrings.addToCart, false);
-      this.closest('.product')?.setAttribute('data-variant-status', 'in-stock');
     }
 
     if (!modifyClass) return;
@@ -2565,8 +2539,6 @@ class VariantSelects extends HTMLElement {
     if (volumeNote) volumeNote.classList.add('hidden');
     if (volumeTable) volumeTable.classList.add('hidden');
     if (qtyRules) qtyRules.classList.add('hidden');
-
-    this.closest('.product')?.setAttribute('data-variant-status', 'unavailable');
   }
 
   getVariantData() {
@@ -2734,7 +2706,7 @@ class LazyScript extends HTMLElement {
   constructor() {
     super();
     this.scriptLoaded = false;
-    this.isEnabled = document.body.dataset.lazyLoadJs === 'true' && window.self === window.top;
+    this.isEnabled = document.body.dataset.lazyLoadJs === 'true';
   }
 
   connectedCallback() {
@@ -3048,9 +3020,6 @@ class HeaderMenu extends DetailsDisclosure {
       this.addEventListener('mouseleave', this.mouseLeaveHandler);
       this.summary.addEventListener('mouseleave', this.mouseLeaveSummaryHandler);
       this.summary.addEventListener('mouseover', this.mouseOverSummaryHandler);
-    } else if(this.header) {
-      this.clickHandler = this.onClick.bind(this);
-      this.addEventListener('click', this.clickHandler);
     }
   }
 
@@ -3065,10 +3034,6 @@ class HeaderMenu extends DetailsDisclosure {
       this.removeEventListener('mouseleave', this.mouseLeaveHandler);
       this.summary.removeEventListener('mouseleave', this.mouseLeaveSummaryHandler);
       this.summary.removeEventListener('mouseover', this.mouseOverSummaryHandler);
-    }
-
-    if (this.clickHandler) {
-      this.removeEventListener('click', this.clickHandler);
     }
   }
 
@@ -3090,24 +3055,12 @@ class HeaderMenu extends DetailsDisclosure {
     document.querySelector('.drawer-menu--on-scroll')?.classList.remove('drawer-menu--on-scroll--paused');
   }
 
-  closeAnyOpenMenus(exceptThisOne) {
-    this.header.querySelectorAll('details[open]').forEach(menu => {
-      if (menu === exceptThisOne) return;
-      const headerMenu = menu.closest('header-menu');
-      if (headerMenu) headerMenu.summary.click();
-    });
-  }
-
   closeAnyOpenMegaMenus() {
     this.header.querySelectorAll('.mega-menu[open]').forEach(megaMenu => {
       const headerMenu = megaMenu.closest('header-menu');
       if (headerMenu) headerMenu.summary.click();
     });
     document.querySelector('.drawer-menu--on-scroll')?.classList.remove('drawer-menu--on-scroll--paused');
-  }
-
-  onClick(evt) {
-    this.closeAnyOpenMenus(evt.target.closest('details'));
   }
 
   onMouseEnter() {
@@ -3364,28 +3317,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
-
-  // Smooth scroll to the relevant section when appropriate
-  const url = new URL(window.location.href);
-  if (url.search.includes('customer_posted')) {
-    const anchor = url.hash;
-
-    if (anchor) {
-      // Wait a bit to let browser finish any native scrolling first
-      setTimeout(() => {
-        const target = document.querySelector(anchor);
-        if (target) {
-          const offset = 200;
-          const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
-
-          window.scrollTo({
-            top: targetPosition,
-            behavior: 'smooth'
-          });
-        }
-      }, 500);
-    }
-  }
 });
 
 // Util to prevent form submit on .js-prevent-enter-submit elements
@@ -3401,17 +3332,18 @@ document.addEventListener('click', function (event) {
   const anchor = event.target.closest('a[href^="#"]:not(.no-scroll)');
   if (!anchor) return;
 
+  // Prevent the default anchor behavior
+  event.preventDefault();
+
+  // Get the target element from the href attribute
   const targetId = anchor.getAttribute('href').slice(1);
   const targetElement = document.getElementById(targetId);
 
   // If the target element exists, perform smooth scrolling
   if (targetElement) {
-    // Prevent the default anchor behavior
-    event.preventDefault();
-
     // Get the header height from the CSS variable, defaulting to 0 if not set
     const headerHeight = parseFloat(
-        getComputedStyle(document.documentElement).getPropertyValue('--header-height-live') || '0'
+      getComputedStyle(document.documentElement).getPropertyValue('--header-height-live') || '0'
     );
 
     window.scrollTo({

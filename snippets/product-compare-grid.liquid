@@ -151,7 +151,7 @@
               <li
                 id="Slide-{{ section.id }}-{{ forloop.index }}"
                 class="grid__item
-                  {% if section.settings.card_color_scheme != section.settings.color_scheme %}color-{{ section.settings.card_color_scheme }} gradient bg-scroll compare-card{% endif %}
+                  {% if section.settings.card_color_scheme != section.settings.color_scheme %}color-{{ section.settings.card_color_scheme }} gradient compare-card{% endif %}
                   {% if show_mobile_slider or show_desktop_slider %} slider__slide{% endif %}
                   {% if settings.animations_reveal_on_scroll and section_index > 2 %} scroll-trigger animate--slide-in{% endif %}"
                 {% if settings.animations_reveal_on_scroll and section_index > 2 %}
